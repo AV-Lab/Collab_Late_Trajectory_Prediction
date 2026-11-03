@@ -120,7 +120,7 @@ class AggregatingIV(BasicIV):
         if config["type"] == "gp_vector":
             return GPFuserVector(workers=config.get("workers", 1))
         if config["type"] == "linear_fusion":
-            if self.certificate is None:
+            if self.certificate is None and getattr(self, "gt_control_mode", None) != "exact-risk":
                 raise ValueError("Linear fusion requires this vehicle's local certificate.")
             return LinearFusion(ego_source_id=self.name,
                                 gate_ratio=config.get("gate_ratio", 1.0),
@@ -129,7 +129,7 @@ class AggregatingIV(BasicIV):
         if config["type"] == "linear_fusion_cross":
             from intelligent_vehicles.fusion.linear_fusion_cross import LinearFusionCross
 
-            if self.certificate is None:
+            if self.certificate is None and getattr(self, "gt_control_mode", None) != "exact-risk":
                 raise ValueError("Linear fusion requires this vehicle's local certificate.")
             return LinearFusionCross(ego_source_id=self.name,
                                      gate_ratio=config.get("gate_ratio", 1.0))
@@ -259,6 +259,14 @@ class AggregatingIV(BasicIV):
                     "timestamp_ms": broadcasting_timestamp,
                 }
             shared_predictions = payload["predictions"]
+
+            if getattr(self, "gt_control_mode", None) == "covariance":
+                for prediction in shared_predictions:
+                    forecast = prediction["prediction"]
+                    native = deepcopy({key: value for key, value in forecast.items()
+                                       if key != "gt_native_forecast"})
+                    native["category"] = prediction["category"]
+                    forecast["gt_native_forecast"] = native
 
             shared_predictions = PredictionTimeAligner.prepare(
                 shared_predictions,

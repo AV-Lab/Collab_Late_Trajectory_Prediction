@@ -6,21 +6,41 @@ CoLTP framework - Collaborative Multi-Agent Trajectory Prediction with Late Fusi
 ```bash
 python -m data.preprocess.preprocess_OPV2V /path/to/OPV2V
 python -m data.preprocess.preprocess_DeepAccident /path/to/DeepAccident
-python -m data.preprocess.preprocess_V2V4Real /path/to/V2V4Real
 ```
 
-All three preprocessors write world states in the shared `waymo_v1` convention
-with positions in metres, headings in radians and velocities in m/s. OPV2V and
-DeepAccident reflect the native world Y axis; V2V4Real keeps its world axes.
-LiDAR files and sensor-local axes stay native. DeepAccident recovers the released
-object velocity convention and reads ego world velocity from the label header;
-V2V4Real derives ego/object velocities from timed world positions before range
-filtering. Numeric frame gaps are retained in DeepAccident and V2V4Real.
+Both preprocessors write world states in the shared `waymo_v1` convention
+with positions in metres, headings in radians and velocities in m/s. Both reflect
+the native world Y axis. LiDAR files and sensor-local axes stay native.
+DeepAccident recovers the released object velocity convention and reads ego
+world velocity from the label header. Numeric frame gaps are retained in
+DeepAccident.
 
 Reconversion invalidates derived `tmp/vehicle_*.pkl` files so initialization
 rebuilds them from the updated dataset.
 
 Trajectory predictors are trained externally. COLTP consumes pretrained predictors for inference.
+
+### Excluded dataset
+
+We excluded V2V4Real from our COLTP evaluation because our audit identified
+temporal annotation jitter and inconsistent cross-vehicle trajectory references
+in the inspected recordings. One vehicle annotation jumps 0.61 m between
+consecutive labels nominally 0.1 s apart; its annotated trajectory accumulates
+2.37 m of movement despite only 0.11 m net displacement. For another matched
+vehicle, annotations transformed using the supplied poses disagree by a median
+0.54 m, reaching 0.95 m. Matching frame indices do not establish exact sensor
+synchronization, and the contributions of localization, timing and object
+annotation errors remain unresolved. Our repair pilot did not establish
+reliable corrected ground truth. These uncertainties would confound comparisons
+of prediction accuracy and uncertainty calibration, motivating exclusion from
+these experiments.
+
+Historical audit outputs, including the
+[trajectory comparisons](outputs/v2v4real_own_gt_clean_cross_20261027/random_10_visualizations/index.html),
+are retained as exclusion evidence. V2V4Real preprocessing, configurations and
+local model/data copies have been removed from the active project.
+Dataset-specific scripts and configurations are archived with the
+[removal manifest](outputs/excluded_datasets/V2V4Real/manifest.json).
 
 ### Calibration certificates
 
@@ -31,7 +51,7 @@ The CLI, runtime lookup and metrics remain at the package root.
 Put TrajZoo's `trajzoo-code` on `PYTHONPATH`. Calibration archives and checkpoints
 must use the shared Waymo coordinate convention. Observation length, future
 horizon and sampling rate come from their metadata; the same commands apply to
-OPV2V, V2V4Real and DeepAccident.
+OPV2V and DeepAccident.
 
 Fit either the unbinned category/horizon bootstrap or the motion/covariance
 certificate (10 trace-quantile bins by default):
@@ -54,7 +74,7 @@ python -m calibration.data.history_errors --histories /path/to/paired_histories 
 python -m calibration.certificate fit --method motion_covariance --histories gaussian --noise-model data/noise/DATASET/noise_parameters.json --checkpoint /path/to/best.pth --dataset /path/to/heldout.pkl --device cpu --output outputs/calibration/model/motion_covariance_gaussian/certificate.json
 ```
 
-Replace `DATASET` with `OPV2V`, `V2V4Real`, or `DeepAccident`. The existing OPV2V
+Replace `DATASET` with `OPV2V` or `DeepAccident`. The existing OPV2V
 parameters are stored at `data/noise/OPV2V/noise_parameters.json`.
 
 Noise parameters retain category/observed-length frequencies, measured bias and

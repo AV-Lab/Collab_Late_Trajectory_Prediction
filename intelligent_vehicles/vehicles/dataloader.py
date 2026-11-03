@@ -169,6 +169,7 @@ class TrajDataloader:
         
         self.loaded_frames = {}
         self.current_frame = 0
+        self._timestamp_ms_to_index = {}
         
         with open(self.data_file, 'rb') as f:
             dataset = pickle.load(f)
@@ -214,9 +215,50 @@ class TrajDataloader:
             self.loaded_frames[t] = loaded
     
         self.timestamps = sorted(self.loaded_frames.keys())
+        self._timestamp_ms_to_index = {
+            int(round(timestamp * 1000)): index
+            for index, timestamp in enumerate(self.timestamps)
+        }
         self.trajectories = self._compute_trajectories()
         
         return True
+
+    def ground_truth_positions(self, gt_id, timestamps_ms, origin_ms):
+        """Return exact receiver GT positions from the current continuous segment."""
+        if not 0 < self.current_frame <= len(self.timestamps):
+            return {}
+        current_index = self.current_frame - 1
+        current_labels = self.loaded_frames[self.timestamps[current_index]]['labels']
+        matches = [label for label in current_labels if str(label['obj_id']) == str(gt_id)]
+        if len(matches) != 1:
+            return {}
+        category = matches[0]['label']
+        offset = int(origin_ms) - int(round(self.timestamps[current_index] * 1000))
+        wanted = {}
+        for timestamp in timestamps_ms:
+            index = self._timestamp_ms_to_index.get(int(timestamp) - offset)
+            if index is not None:
+                wanted[index] = int(timestamp)
+        if not wanted:
+            return {}
+
+        def point_at(index):
+            labels = self.loaded_frames[self.timestamps[index]]['labels']
+            matches = [label for label in labels if str(label['obj_id']) == str(gt_id)]
+            if len(matches) != 1 or matches[0]['label'] != category:
+                return None
+            point = np.asarray([matches[0]['x'], matches[0]['y']], dtype=np.float64)
+            return point if np.isfinite(point).all() else None
+
+        result = {}
+        for stop, step in ((min(wanted) - 1, -1), (max(wanted) + 1, 1)):
+            for index in range(current_index, stop, step):
+                point = point_at(index)
+                if point is None:
+                    break
+                if index in wanted:
+                    result[wanted[index]] = point
+        return result
 
     def _compute_trajectories(self):
         """Share full world-frame segments across per-frame past/future views.

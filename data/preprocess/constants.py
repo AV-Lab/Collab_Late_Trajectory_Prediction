@@ -33,6 +33,3 @@ class Constants:
     OPV2V_FPS = 10
     OPV2V_STEP = 1.0 / OPV2V_FPS
 
-    # V2V4Real
-    V2V4REAL_FPS = 10
-    V2V4REAL_STEP = 1.0 / V2V4REAL_FPS

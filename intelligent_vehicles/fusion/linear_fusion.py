@@ -398,7 +398,7 @@ class LinearFusion:
                 else:
                     inverse_relative = averages.min() / averages
                     weights = inverse_relative / inverse_relative.sum()
-                upper = float(np.sum(weights ** 2 * averages))
+                upper = self._upper_bound(risks, weights)
                 lower = float(np.mean([row["ego_lower"] for row in rows]))
                 if not np.isfinite([upper, lower]).all():
                     raise FloatingPointError("Nonfinite mean risk.")
@@ -411,6 +411,11 @@ class LinearFusion:
                         gate_threshold=self.gate_ratio * lower,
                         reason="accepted" if accepted else "interval_bound_failed")
         return accepted
+
+    @staticmethod
+    def _upper_bound(risks, weights):
+        """Diagonal bound, assuming zero cross-source error moments."""
+        return float(np.sum(weights ** 2 * risks.mean(axis=0)))
 
     def _fused_points(self, times, prepared, interval):
         """Validate every output before applying an interval to the ego copy."""

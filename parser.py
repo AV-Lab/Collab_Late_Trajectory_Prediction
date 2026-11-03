@@ -408,13 +408,16 @@ def validate_dataset_block(dataset_block: dict) -> dict:
     return data
     
 
-def parse_config(config: dict) -> dict:
+def parse_config(config: dict, *, gt_control=None) -> dict:
     """
     Parses and validates a DeepAccident YAML configuration, returning
     a dictionary with all parameters (dataset, ego_vehicle, vehicles, etc.).
     
     Raises ValueError if any required field is missing or invalid.
     """
+
+    if gt_control not in (None, "exact-risk", "covariance"):
+        raise ValueError("gt_control must be 'exact-risk' or 'covariance'.")
 
     ########################## Validate dataset block
     if "dataset" not in config:
@@ -456,7 +459,8 @@ def parse_config(config: dict) -> dict:
     for vehicle_id, vehicle in vehicles_dict.items():
         predictor = vehicle["predictor"]
         certificate_path = predictor.get("calibration_certificate")
-        required = linear_fusion and vehicle["type"] in ("aggregating", "broadcasting", "hybrid")
+        required = (gt_control != "exact-risk" and linear_fusion
+                    and vehicle["type"] in ("aggregating", "broadcasting", "hybrid"))
         if required and certificate_path is None:
             raise ValueError(f"vehicles.{vehicle_id}.predictor.calibration_certificate: required for linear fusion")
         if certificate_path is not None:
