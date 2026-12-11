@@ -38,6 +38,15 @@ def parse_meta(meta_path):
     return fps, max_vehicles, scenarios
 
 
+def vehicle_slot(vehicle_id):
+    """Return the zero-based physical dataset slot for a vehicle_N ID."""
+    prefix, separator, number = vehicle_id.rpartition("_")
+    if (prefix != "vehicle" or separator != "_" or not number.isdecimal()
+            or str(int(number)) != number or int(number) < 1):
+        raise ValueError(f"Vehicle ID must be vehicle_N with a positive integer N: {vehicle_id!r}.")
+    return int(number) - 1
+
+
 def extract_vehicles_sensors_data(data, vehicle_count):
     
     meta_file = data["meta_file"]
@@ -159,14 +168,13 @@ def initialize_vehicles(config, clock_step, channel_root, visualize=False):
     vehicles = config["vehicles"]
     ego_vehicle = config["ego_vehicle"]
     data = config["data"]
-    scenarios, sensors_data_paths = extract_vehicles_sensors_data(data, len(vehicles))
-    n = min(len(sensors_data_paths), len(vehicles))
-    vehicles_upd = {k: vehicles[k] for k in list(vehicles.keys())[:n]}
+    slots = {vehicle_id: vehicle_slot(vehicle_id) for vehicle_id in vehicles}
+    scenarios, sensors_data_paths = extract_vehicles_sensors_data(data, max(slots.values()) + 1)
     ivs = []
     
-    for i, (veh_id, veh_params) in enumerate(vehicles_upd.items()):
+    for veh_id, veh_params in vehicles.items():
         veh_params["parameters"]["fps"] = data["fps"]
-        iv = initialize_vehicle(sensors_data_paths[i],
+        iv = initialize_vehicle(sensors_data_paths[slots[veh_id]],
                                 veh_id,
                                 veh_params, 
                                 clock_step, 

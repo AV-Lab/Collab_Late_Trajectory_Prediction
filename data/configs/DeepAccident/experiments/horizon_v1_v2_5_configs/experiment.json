@@ -1,0 +1,1453 @@
+{
+  "schema_version": 1,
+  "id": "deepaccident_horizon_v1_v2_5_configs",
+  "prepared_utc_date": "2026-11-12",
+  "status": "generated_validated_not_run",
+  "reference_experiment": {
+    "path": "data/configs/DeepAccident/experiments/valid_10_20/experiment.json",
+    "sha256": "113a553f76c612d77e3d0a70bb2c3a3b0abc948a5176be98f9f5b4d3aeefcd27",
+    "bytes": 59548
+  },
+  "source_runtime_config": {
+    "path": "data/configs/DeepAccident/experiments/valid_10_20/homogeneous/config_01.yaml",
+    "sha256": "c0d6fbf46199928f45568e83355a610415f6422445733fab78e03a1ec03acd87",
+    "bytes": 3915
+  },
+  "shared_selection_source": {
+    "path": "data/configs/OPV2V/experiments/horizon_v1_v2_5_configs/experiment.json",
+    "sha256": "3462fe37f37d36c3103e97f57413faf077e10d294b8aa8865298e91282131cf9",
+    "bytes": 37920
+  },
+  "selection": {
+    "seed": 42,
+    "algorithm": "Python random.Random(seed).sample(range(10), 5)",
+    "sampling": "Five existing historical random assignments, sampled without replacement; both physical slots retained",
+    "candidate_pool": "The ten random assignments in source configs 02 through 11; additional homogeneous baseline excluded",
+    "sampled_candidate_indices_zero_based": [
+      1,
+      0,
+      4,
+      9,
+      6
+    ],
+    "display_order": "Original candidate order, ascending",
+    "selected_candidate_indices_zero_based": [
+      0,
+      1,
+      4,
+      6,
+      9
+    ],
+    "selected_original_random_assignment_numbers": [
+      1,
+      2,
+      5,
+      7,
+      10
+    ],
+    "candidates": [
+      {
+        "original_random_assignment": 1,
+        "source_config": "config_02",
+        "path": "data/configs/OPV2V/experiments/test_v1_10_20/config_02.yaml",
+        "sha256": "b493db081da9e9cbdf783c5e1d5b75c8835ee41fdd4dd8e12d252d8666c4079d",
+        "assignment": {
+          "vehicle_1": "grip_plus_plus",
+          "vehicle_2": "lstm"
+        }
+      },
+      {
+        "original_random_assignment": 2,
+        "source_config": "config_03",
+        "path": "data/configs/OPV2V/experiments/test_v1_10_20/config_03.yaml",
+        "sha256": "dca8c9ee8a52523fafa5cd6c8bfda0b03acdd653a278701439f5a324940a3918",
+        "assignment": {
+          "vehicle_1": "gan",
+          "vehicle_2": "grip_plus_plus"
+        }
+      },
+      {
+        "original_random_assignment": 3,
+        "source_config": "config_04",
+        "path": "data/configs/OPV2V/experiments/test_v1_10_20/config_04.yaml",
+        "sha256": "4d79dc1260d2090398d3f87d93ded72075174fc939a2788f13e722cde78a31d1",
+        "assignment": {
+          "vehicle_1": "gcn",
+          "vehicle_2": "gat"
+        }
+      },
+      {
+        "original_random_assignment": 4,
+        "source_config": "config_05",
+        "path": "data/configs/OPV2V/experiments/test_v1_10_20/config_05.yaml",
+        "sha256": "d0031a16647f11d06e04ce2f3d0b45444c7952ee207a6f03ae43630a3969aa8b",
+        "assignment": {
+          "vehicle_1": "gcn",
+          "vehicle_2": "gcn"
+        }
+      },
+      {
+        "original_random_assignment": 5,
+        "source_config": "config_06",
+        "path": "data/configs/OPV2V/experiments/test_v1_10_20/config_06.yaml",
+        "sha256": "6335c80f5a9b382bbb8b0127f3438d90ea763a4457ba1c4b22ad5d4befb0599d",
+        "assignment": {
+          "vehicle_1": "grip_plus_plus",
+          "vehicle_2": "gcn"
+        }
+      },
+      {
+        "original_random_assignment": 6,
+        "source_config": "config_07",
+        "path": "data/configs/OPV2V/experiments/test_v1_10_20/config_07.yaml",
+        "sha256": "74462bfffe1fae4da1bac547af337cc2c279d3bb44b54c54b4ba778d5ca5d20f",
+        "assignment": {
+          "vehicle_1": "trajectron_plus_plus",
+          "vehicle_2": "trajectron_plus_plus"
+        }
+      },
+      {
+        "original_random_assignment": 7,
+        "source_config": "config_08",
+        "path": "data/configs/OPV2V/experiments/test_v1_10_20/config_08.yaml",
+        "sha256": "f8b4a29939aec13e6f2780654197e78278ca11eb2676e7c91c70401a34658eaa",
+        "assignment": {
+          "vehicle_1": "gat",
+          "vehicle_2": "transformer"
+        }
+      },
+      {
+        "original_random_assignment": 8,
+        "source_config": "config_09",
+        "path": "data/configs/OPV2V/experiments/test_v1_10_20/config_09.yaml",
+        "sha256": "da04dcbca3aba137a2ba0c45c7478b16319b35240fe6d0892a0151dc37f56bf8",
+        "assignment": {
+          "vehicle_1": "lstm",
+          "vehicle_2": "lstm"
+        }
+      },
+      {
+        "original_random_assignment": 9,
+        "source_config": "config_10",
+        "path": "data/configs/OPV2V/experiments/test_v1_10_20/config_10.yaml",
+        "sha256": "73565fcf2ddba52198b28fa55317ebe1476d912a76e1f1f8761880f2c56337c0",
+        "assignment": {
+          "vehicle_1": "gcn",
+          "vehicle_2": "transformer"
+        }
+      },
+      {
+        "original_random_assignment": 10,
+        "source_config": "config_11",
+        "path": "data/configs/OPV2V/experiments/test_v1_10_20/config_11.yaml",
+        "sha256": "3aea00135e9ac3c0a4381c0b2a66ab1d19c39914d71e1bc9a9fc3f764d657f12",
+        "assignment": {
+          "vehicle_1": "lstm",
+          "vehicle_2": "gat"
+        }
+      }
+    ]
+  },
+  "selection_reused_without_redraw": true,
+  "dataset": {
+    "name": "DeepAccident",
+    "split": "valid",
+    "fps": 10,
+    "ego": "vehicle_1",
+    "sharing": [
+      "vehicle_2"
+    ],
+    "configured_vehicle_slots": 2,
+    "physical_slot_mapping": {
+      "vehicle_1": "ego_vehicle",
+      "vehicle_2": "ego_vehicle_behind"
+    },
+    "coordinate_convention": "waymo_v1",
+    "coordinate_frame": "world",
+    "units": "meters",
+    "meta": {
+      "path": "data/preprocess/preprocessed/DeepAccident/valid/meta.txt",
+      "sha256": "b102fb5faa7e062c33a2d9cfc5579c31952cca0a5a83735a8396f9ae6d8a3046",
+      "bytes": 9359
+    },
+    "scenarios": [
+      {
+        "name": "DeepAccident_val_01/type1_subtype1_accident/Town01_type001_subtype0001_scenario00004",
+        "duration_s": 5.1,
+        "vehicles_in_source_scene": 4,
+        "active_vehicles": 2
+      },
+      {
+        "name": "DeepAccident_val_01/type1_subtype1_accident/Town01_type001_subtype0001_scenario00010",
+        "duration_s": 5.5,
+        "vehicles_in_source_scene": 4,
+        "active_vehicles": 2
+      },
+      {
+        "name": "DeepAccident_val_01/type1_subtype1_accident/Town01_type001_subtype0001_scenario00014",
+        "duration_s": 5.3,
+        "vehicles_in_source_scene": 4,
+        "active_vehicles": 2
+      },
+      {
+        "name": "DeepAccident_val_01/type1_subtype1_accident/Town03_type001_subtype0001_scenario00006",
+        "duration_s": 7.8,
+        "vehicles_in_source_scene": 4,
+        "active_vehicles": 2
+      },
+      {
+        "name": "DeepAccident_val_01/type1_subtype1_accident/Town03_type001_subtype0001_scenario00009",
+        "duration_s": 6.9,
+        "vehicles_in_source_scene": 4,
+        "active_vehicles": 2
+      },
+      {
+        "name": "DeepAccident_val_01/type1_subtype1_accident/Town04_type001_subtype0001_scenario00007",
+        "duration_s": 5.2,
+        "vehicles_in_source_scene": 4,
+        "active_vehicles": 2
+      },
+      {
+        "name": "DeepAccident_val_01/type1_subtype1_accident/Town04_type001_subtype0001_scenario00039",
+        "duration_s": 6.1,
+        "vehicles_in_source_scene": 4,
+        "active_vehicles": 2
+      },
+      {
+        "name": "DeepAccident_val_01/type1_subtype1_accident/Town05_type001_subtype0001_scenario00009",
+        "duration_s": 6.1,
+        "vehicles_in_source_scene": 4,
+        "active_vehicles": 2
+      },
+      {
+        "name": "DeepAccident_val_01/type1_subtype1_accident/Town07_type001_subtype0001_scenario00006",
+        "duration_s": 6.1,
+        "vehicles_in_source_scene": 4,
+        "active_vehicles": 2
+      },
+      {
+        "name": "DeepAccident_val_01/type1_subtype1_accident/Town07_type001_subtype0001_scenario00014",
+        "duration_s": 6.3,
+        "vehicles_in_source_scene": 4,
+        "active_vehicles": 2
+      },
+      {
+        "name": "DeepAccident_val_01/type1_subtype1_accident/Town07_type001_subtype0001_scenario00030",
+        "duration_s": 6.7,
+        "vehicles_in_source_scene": 4,
+        "active_vehicles": 2
+      },
+      {
+        "name": "DeepAccident_val_01/type1_subtype1_accident/Town10HD_type001_subtype0001_scenario00020",
+        "duration_s": 6.8,
+        "vehicles_in_source_scene": 4,
+        "active_vehicles": 2
+      },
+      {
+        "name": "DeepAccident_val_01/type1_subtype1_accident/Town10HD_type001_subtype0001_scenario00022",
+        "duration_s": 6.7,
+        "vehicles_in_source_scene": 4,
+        "active_vehicles": 2
+      },
+      {
+        "name": "DeepAccident_val_01/type1_subtype1_accident/Town10HD_type001_subtype0001_scenario00034",
+        "duration_s": 8.3,
+        "vehicles_in_source_scene": 4,
+        "active_vehicles": 2
+      },
+      {
+        "name": "DeepAccident_val_01/type1_subtype1_accident/Town10HD_type001_subtype0001_scenario00035",
+        "duration_s": 3.8,
+        "vehicles_in_source_scene": 4,
+        "active_vehicles": 2
+      },
+      {
+        "name": "DeepAccident_val_01/type1_subtype1_normal/Town01_type001_subtype0001_scenario00010",
+        "duration_s": 10.0,
+        "vehicles_in_source_scene": 4,
+        "active_vehicles": 2
+      },
+      {
+        "name": "DeepAccident_val_01/type1_subtype1_normal/Town01_type001_subtype0001_scenario00014",
+        "duration_s": 10.0,
+        "vehicles_in_source_scene": 4,
+        "active_vehicles": 2
+      },
+      {
+        "name": "DeepAccident_val_01/type1_subtype1_normal/Town03_type001_subtype0001_scenario00006",
+        "duration_s": 10.0,
+        "vehicles_in_source_scene": 4,
+        "active_vehicles": 2
+      },
+      {
+        "name": "DeepAccident_val_01/type1_subtype1_normal/Town03_type001_subtype0001_scenario00021",
+        "duration_s": 7.8,
+        "vehicles_in_source_scene": 4,
+        "active_vehicles": 2
+      },
+      {
+        "name": "DeepAccident_val_01/type1_subtype1_normal/Town04_type001_subtype0001_scenario00019",
+        "duration_s": 10.0,
+        "vehicles_in_source_scene": 4,
+        "active_vehicles": 2
+      },
+      {
+        "name": "DeepAccident_val_01/type1_subtype1_normal/Town04_type001_subtype0001_scenario00039",
+        "duration_s": 10.0,
+        "vehicles_in_source_scene": 4,
+        "active_vehicles": 2
+      },
+      {
+        "name": "DeepAccident_val_01/type1_subtype1_normal/Town07_type001_subtype0001_scenario00006",
+        "duration_s": 10.0,
+        "vehicles_in_source_scene": 4,
+        "active_vehicles": 2
+      },
+      {
+        "name": "DeepAccident_val_01/type1_subtype1_normal/Town07_type001_subtype0001_scenario00029",
+        "duration_s": 10.0,
+        "vehicles_in_source_scene": 4,
+        "active_vehicles": 2
+      },
+      {
+        "name": "DeepAccident_val_01/type1_subtype1_normal/Town07_type001_subtype0001_scenario00033",
+        "duration_s": 10.0,
+        "vehicles_in_source_scene": 4,
+        "active_vehicles": 2
+      },
+      {
+        "name": "DeepAccident_val_01/type1_subtype1_normal/Town10HD_type001_subtype0001_scenario00034",
+        "duration_s": 10.0,
+        "vehicles_in_source_scene": 4,
+        "active_vehicles": 2
+      },
+      {
+        "name": "DeepAccident_val_01/type1_subtype2_accident/Town03_type001_subtype0002_scenario00004",
+        "duration_s": 4.3,
+        "vehicles_in_source_scene": 4,
+        "active_vehicles": 2
+      },
+      {
+        "name": "DeepAccident_val_01/type1_subtype2_accident/Town03_type001_subtype0002_scenario00028",
+        "duration_s": 8.1,
+        "vehicles_in_source_scene": 4,
+        "active_vehicles": 2
+      },
+      {
+        "name": "DeepAccident_val_01/type1_subtype2_accident/Town03_type001_subtype0002_scenario00030",
+        "duration_s": 6.8,
+        "vehicles_in_source_scene": 4,
+        "active_vehicles": 2
+      },
+      {
+        "name": "DeepAccident_val_01/type1_subtype2_accident/Town04_type001_subtype0002_scenario00020",
+        "duration_s": 8.0,
+        "vehicles_in_source_scene": 4,
+        "active_vehicles": 2
+      },
+      {
+        "name": "DeepAccident_val_01/type1_subtype2_accident/Town04_type001_subtype0002_scenario00024",
+        "duration_s": 5.1,
+        "vehicles_in_source_scene": 4,
+        "active_vehicles": 2
+      },
+      {
+        "name": "DeepAccident_val_01/type1_subtype2_accident/Town04_type001_subtype0002_scenario00025",
+        "duration_s": 3.8,
+        "vehicles_in_source_scene": 4,
+        "active_vehicles": 2
+      },
+      {
+        "name": "DeepAccident_val_01/type1_subtype2_accident/Town04_type001_subtype0002_scenario00034",
+        "duration_s": 8.9,
+        "vehicles_in_source_scene": 4,
+        "active_vehicles": 2
+      },
+      {
+        "name": "DeepAccident_val_01/type1_subtype2_accident/Town04_type001_subtype0002_scenario00038",
+        "duration_s": 8.3,
+        "vehicles_in_source_scene": 4,
+        "active_vehicles": 2
+      },
+      {
+        "name": "DeepAccident_val_01/type1_subtype2_accident/Town05_type001_subtype0002_scenario00004",
+        "duration_s": 4.1,
+        "vehicles_in_source_scene": 4,
+        "active_vehicles": 2
+      },
+      {
+        "name": "DeepAccident_val_01/type1_subtype2_accident/Town05_type001_subtype0002_scenario00035",
+        "duration_s": 4.8,
+        "vehicles_in_source_scene": 4,
+        "active_vehicles": 2
+      },
+      {
+        "name": "DeepAccident_val_01/type1_subtype2_accident/Town07_type001_subtype0002_scenario00010",
+        "duration_s": 4.8,
+        "vehicles_in_source_scene": 4,
+        "active_vehicles": 2
+      },
+      {
+        "name": "DeepAccident_val_01/type1_subtype2_accident/Town07_type001_subtype0002_scenario00028",
+        "duration_s": 10.0,
+        "vehicles_in_source_scene": 4,
+        "active_vehicles": 2
+      },
+      {
+        "name": "DeepAccident_val_01/type1_subtype2_normal/Town03_type001_subtype0002_scenario00004",
+        "duration_s": 10.0,
+        "vehicles_in_source_scene": 4,
+        "active_vehicles": 2
+      },
+      {
+        "name": "DeepAccident_val_01/type1_subtype2_normal/Town03_type001_subtype0002_scenario00011",
+        "duration_s": 10.0,
+        "vehicles_in_source_scene": 4,
+        "active_vehicles": 2
+      },
+      {
+        "name": "DeepAccident_val_01/type1_subtype2_normal/Town04_type001_subtype0002_scenario00024",
+        "duration_s": 10.0,
+        "vehicles_in_source_scene": 4,
+        "active_vehicles": 2
+      },
+      {
+        "name": "DeepAccident_val_01/type1_subtype2_normal/Town04_type001_subtype0002_scenario00034",
+        "duration_s": 10.0,
+        "vehicles_in_source_scene": 4,
+        "active_vehicles": 2
+      },
+      {
+        "name": "DeepAccident_val_01/type1_subtype2_normal/Town04_type001_subtype0002_scenario00038",
+        "duration_s": 10.0,
+        "vehicles_in_source_scene": 4,
+        "active_vehicles": 2
+      },
+      {
+        "name": "DeepAccident_val_01/type1_subtype2_normal/Town05_type001_subtype0002_scenario00035",
+        "duration_s": 10.0,
+        "vehicles_in_source_scene": 4,
+        "active_vehicles": 2
+      },
+      {
+        "name": "DeepAccident_val_01/type1_subtype2_normal/Town07_type001_subtype0002_scenario00001",
+        "duration_s": 10.0,
+        "vehicles_in_source_scene": 4,
+        "active_vehicles": 2
+      },
+      {
+        "name": "DeepAccident_val_01/type1_subtype2_normal/Town07_type001_subtype0002_scenario00019",
+        "duration_s": 10.0,
+        "vehicles_in_source_scene": 4,
+        "active_vehicles": 2
+      },
+      {
+        "name": "DeepAccident_val_01/type1_subtype2_normal/Town07_type001_subtype0002_scenario00027",
+        "duration_s": 9.0,
+        "vehicles_in_source_scene": 4,
+        "active_vehicles": 2
+      },
+      {
+        "name": "DeepAccident_val_01/type1_subtype2_normal/Town07_type001_subtype0002_scenario00028",
+        "duration_s": 9.1,
+        "vehicles_in_source_scene": 4,
+        "active_vehicles": 2
+      },
+      {
+        "name": "DeepAccident_val_01/type1_subtype2_normal/Town07_type001_subtype0002_scenario00031",
+        "duration_s": 10.0,
+        "vehicles_in_source_scene": 4,
+        "active_vehicles": 2
+      },
+      {
+        "name": "DeepAccident_val_01/type1_subtype2_normal/Town07_type001_subtype0002_scenario00037",
+        "duration_s": 10.0,
+        "vehicles_in_source_scene": 4,
+        "active_vehicles": 2
+      },
+      {
+        "name": "DeepAccident_val_01/type1_subtype2_normal/Town10HD_type001_subtype0002_scenario00010",
+        "duration_s": 10.0,
+        "vehicles_in_source_scene": 4,
+        "active_vehicles": 2
+      },
+      {
+        "name": "DeepAccident_val_02/type1_subtype1_accident/Town01_type001_subtype0001_scenario00006",
+        "duration_s": 5.2,
+        "vehicles_in_source_scene": 4,
+        "active_vehicles": 2
+      },
+      {
+        "name": "DeepAccident_val_02/type1_subtype1_accident/Town03_type001_subtype0001_scenario00012",
+        "duration_s": 3.7,
+        "vehicles_in_source_scene": 4,
+        "active_vehicles": 2
+      },
+      {
+        "name": "DeepAccident_val_02/type1_subtype1_accident/Town03_type001_subtype0001_scenario00021",
+        "duration_s": 3.9,
+        "vehicles_in_source_scene": 4,
+        "active_vehicles": 2
+      },
+      {
+        "name": "DeepAccident_val_02/type1_subtype1_accident/Town03_type001_subtype0001_scenario00027",
+        "duration_s": 5.3,
+        "vehicles_in_source_scene": 4,
+        "active_vehicles": 2
+      },
+      {
+        "name": "DeepAccident_val_02/type1_subtype1_accident/Town04_type001_subtype0001_scenario00017",
+        "duration_s": 4.5,
+        "vehicles_in_source_scene": 4,
+        "active_vehicles": 2
+      },
+      {
+        "name": "DeepAccident_val_02/type1_subtype1_accident/Town04_type001_subtype0001_scenario00019",
+        "duration_s": 3.8,
+        "vehicles_in_source_scene": 4,
+        "active_vehicles": 2
+      },
+      {
+        "name": "DeepAccident_val_02/type1_subtype1_accident/Town04_type001_subtype0001_scenario00036",
+        "duration_s": 5.4,
+        "vehicles_in_source_scene": 4,
+        "active_vehicles": 2
+      },
+      {
+        "name": "DeepAccident_val_02/type1_subtype1_accident/Town04_type001_subtype0001_scenario00038",
+        "duration_s": 7.8,
+        "vehicles_in_source_scene": 4,
+        "active_vehicles": 2
+      },
+      {
+        "name": "DeepAccident_val_02/type1_subtype1_accident/Town05_type001_subtype0001_scenario00017",
+        "duration_s": 4.1,
+        "vehicles_in_source_scene": 4,
+        "active_vehicles": 2
+      },
+      {
+        "name": "DeepAccident_val_02/type1_subtype1_accident/Town05_type001_subtype0001_scenario00025",
+        "duration_s": 5.1,
+        "vehicles_in_source_scene": 4,
+        "active_vehicles": 2
+      },
+      {
+        "name": "DeepAccident_val_02/type1_subtype1_accident/Town07_type001_subtype0001_scenario00033",
+        "duration_s": 9.5,
+        "vehicles_in_source_scene": 4,
+        "active_vehicles": 2
+      },
+      {
+        "name": "DeepAccident_val_02/type1_subtype1_normal/Town01_type001_subtype0001_scenario00004",
+        "duration_s": 10.0,
+        "vehicles_in_source_scene": 4,
+        "active_vehicles": 2
+      },
+      {
+        "name": "DeepAccident_val_02/type1_subtype1_normal/Town01_type001_subtype0001_scenario00006",
+        "duration_s": 9.4,
+        "vehicles_in_source_scene": 4,
+        "active_vehicles": 2
+      },
+      {
+        "name": "DeepAccident_val_02/type1_subtype1_normal/Town03_type001_subtype0001_scenario00009",
+        "duration_s": 10.0,
+        "vehicles_in_source_scene": 4,
+        "active_vehicles": 2
+      },
+      {
+        "name": "DeepAccident_val_02/type1_subtype1_normal/Town03_type001_subtype0001_scenario00012",
+        "duration_s": 10.0,
+        "vehicles_in_source_scene": 4,
+        "active_vehicles": 2
+      },
+      {
+        "name": "DeepAccident_val_02/type1_subtype1_normal/Town03_type001_subtype0001_scenario00027",
+        "duration_s": 10.0,
+        "vehicles_in_source_scene": 4,
+        "active_vehicles": 2
+      },
+      {
+        "name": "DeepAccident_val_02/type1_subtype1_normal/Town04_type001_subtype0001_scenario00007",
+        "duration_s": 8.2,
+        "vehicles_in_source_scene": 4,
+        "active_vehicles": 2
+      },
+      {
+        "name": "DeepAccident_val_02/type1_subtype1_normal/Town04_type001_subtype0001_scenario00017",
+        "duration_s": 6.0,
+        "vehicles_in_source_scene": 4,
+        "active_vehicles": 2
+      },
+      {
+        "name": "DeepAccident_val_02/type1_subtype1_normal/Town04_type001_subtype0001_scenario00038",
+        "duration_s": 10.0,
+        "vehicles_in_source_scene": 4,
+        "active_vehicles": 2
+      },
+      {
+        "name": "DeepAccident_val_02/type1_subtype1_normal/Town05_type001_subtype0001_scenario00017",
+        "duration_s": 10.0,
+        "vehicles_in_source_scene": 4,
+        "active_vehicles": 2
+      },
+      {
+        "name": "DeepAccident_val_02/type1_subtype1_normal/Town05_type001_subtype0001_scenario00025",
+        "duration_s": 10.0,
+        "vehicles_in_source_scene": 4,
+        "active_vehicles": 2
+      },
+      {
+        "name": "DeepAccident_val_02/type1_subtype1_normal/Town07_type001_subtype0001_scenario00014",
+        "duration_s": 10.0,
+        "vehicles_in_source_scene": 4,
+        "active_vehicles": 2
+      },
+      {
+        "name": "DeepAccident_val_02/type1_subtype1_normal/Town07_type001_subtype0001_scenario00030",
+        "duration_s": 10.0,
+        "vehicles_in_source_scene": 4,
+        "active_vehicles": 2
+      },
+      {
+        "name": "DeepAccident_val_02/type1_subtype1_normal/Town10HD_type001_subtype0001_scenario00020",
+        "duration_s": 10.0,
+        "vehicles_in_source_scene": 4,
+        "active_vehicles": 2
+      },
+      {
+        "name": "DeepAccident_val_02/type1_subtype1_normal/Town10HD_type001_subtype0001_scenario00022",
+        "duration_s": 10.0,
+        "vehicles_in_source_scene": 4,
+        "active_vehicles": 2
+      },
+      {
+        "name": "DeepAccident_val_02/type1_subtype1_normal/Town10HD_type001_subtype0001_scenario00035",
+        "duration_s": 10.0,
+        "vehicles_in_source_scene": 4,
+        "active_vehicles": 2
+      },
+      {
+        "name": "DeepAccident_val_02/type1_subtype2_accident/Town03_type001_subtype0002_scenario00005",
+        "duration_s": 7.4,
+        "vehicles_in_source_scene": 4,
+        "active_vehicles": 2
+      },
+      {
+        "name": "DeepAccident_val_02/type1_subtype2_accident/Town03_type001_subtype0002_scenario00011",
+        "duration_s": 6.2,
+        "vehicles_in_source_scene": 4,
+        "active_vehicles": 2
+      },
+      {
+        "name": "DeepAccident_val_02/type1_subtype2_accident/Town03_type001_subtype0002_scenario00017",
+        "duration_s": 5.0,
+        "vehicles_in_source_scene": 4,
+        "active_vehicles": 2
+      },
+      {
+        "name": "DeepAccident_val_02/type1_subtype2_accident/Town04_type001_subtype0002_scenario00010",
+        "duration_s": 4.7,
+        "vehicles_in_source_scene": 4,
+        "active_vehicles": 2
+      },
+      {
+        "name": "DeepAccident_val_02/type1_subtype2_accident/Town04_type001_subtype0002_scenario00014",
+        "duration_s": 6.8,
+        "vehicles_in_source_scene": 4,
+        "active_vehicles": 2
+      },
+      {
+        "name": "DeepAccident_val_02/type1_subtype2_accident/Town04_type001_subtype0002_scenario00021",
+        "duration_s": 3.9,
+        "vehicles_in_source_scene": 4,
+        "active_vehicles": 2
+      },
+      {
+        "name": "DeepAccident_val_02/type1_subtype2_accident/Town05_type001_subtype0002_scenario00033",
+        "duration_s": 6.9,
+        "vehicles_in_source_scene": 4,
+        "active_vehicles": 2
+      },
+      {
+        "name": "DeepAccident_val_02/type1_subtype2_accident/Town07_type001_subtype0002_scenario00001",
+        "duration_s": 5.4,
+        "vehicles_in_source_scene": 4,
+        "active_vehicles": 2
+      },
+      {
+        "name": "DeepAccident_val_02/type1_subtype2_accident/Town07_type001_subtype0002_scenario00019",
+        "duration_s": 5.4,
+        "vehicles_in_source_scene": 4,
+        "active_vehicles": 2
+      },
+      {
+        "name": "DeepAccident_val_02/type1_subtype2_accident/Town07_type001_subtype0002_scenario00027",
+        "duration_s": 6.0,
+        "vehicles_in_source_scene": 4,
+        "active_vehicles": 2
+      },
+      {
+        "name": "DeepAccident_val_02/type1_subtype2_accident/Town07_type001_subtype0002_scenario00031",
+        "duration_s": 5.8,
+        "vehicles_in_source_scene": 4,
+        "active_vehicles": 2
+      },
+      {
+        "name": "DeepAccident_val_02/type1_subtype2_accident/Town07_type001_subtype0002_scenario00037",
+        "duration_s": 7.7,
+        "vehicles_in_source_scene": 4,
+        "active_vehicles": 2
+      },
+      {
+        "name": "DeepAccident_val_02/type1_subtype2_accident/Town10HD_type001_subtype0002_scenario00010",
+        "duration_s": 5.0,
+        "vehicles_in_source_scene": 4,
+        "active_vehicles": 2
+      },
+      {
+        "name": "DeepAccident_val_02/type1_subtype2_normal/Town03_type001_subtype0002_scenario00005",
+        "duration_s": 10.0,
+        "vehicles_in_source_scene": 4,
+        "active_vehicles": 2
+      },
+      {
+        "name": "DeepAccident_val_02/type1_subtype2_normal/Town03_type001_subtype0002_scenario00017",
+        "duration_s": 9.5,
+        "vehicles_in_source_scene": 4,
+        "active_vehicles": 2
+      },
+      {
+        "name": "DeepAccident_val_02/type1_subtype2_normal/Town03_type001_subtype0002_scenario00028",
+        "duration_s": 9.3,
+        "vehicles_in_source_scene": 4,
+        "active_vehicles": 2
+      },
+      {
+        "name": "DeepAccident_val_02/type1_subtype2_normal/Town03_type001_subtype0002_scenario00030",
+        "duration_s": 10.0,
+        "vehicles_in_source_scene": 4,
+        "active_vehicles": 2
+      },
+      {
+        "name": "DeepAccident_val_02/type1_subtype2_normal/Town04_type001_subtype0002_scenario00010",
+        "duration_s": 10.0,
+        "vehicles_in_source_scene": 4,
+        "active_vehicles": 2
+      },
+      {
+        "name": "DeepAccident_val_02/type1_subtype2_normal/Town04_type001_subtype0002_scenario00014",
+        "duration_s": 10.0,
+        "vehicles_in_source_scene": 4,
+        "active_vehicles": 2
+      },
+      {
+        "name": "DeepAccident_val_02/type1_subtype2_normal/Town04_type001_subtype0002_scenario00020",
+        "duration_s": 10.0,
+        "vehicles_in_source_scene": 4,
+        "active_vehicles": 2
+      },
+      {
+        "name": "DeepAccident_val_02/type1_subtype2_normal/Town04_type001_subtype0002_scenario00021",
+        "duration_s": 10.0,
+        "vehicles_in_source_scene": 4,
+        "active_vehicles": 2
+      },
+      {
+        "name": "DeepAccident_val_02/type1_subtype2_normal/Town04_type001_subtype0002_scenario00025",
+        "duration_s": 10.0,
+        "vehicles_in_source_scene": 4,
+        "active_vehicles": 2
+      },
+      {
+        "name": "DeepAccident_val_02/type1_subtype2_normal/Town05_type001_subtype0002_scenario00004",
+        "duration_s": 10.0,
+        "vehicles_in_source_scene": 4,
+        "active_vehicles": 2
+      },
+      {
+        "name": "DeepAccident_val_02/type1_subtype2_normal/Town05_type001_subtype0002_scenario00033",
+        "duration_s": 10.0,
+        "vehicles_in_source_scene": 4,
+        "active_vehicles": 2
+      },
+      {
+        "name": "DeepAccident_val_02/type1_subtype2_normal/Town07_type001_subtype0002_scenario00010",
+        "duration_s": 10.0,
+        "vehicles_in_source_scene": 4,
+        "active_vehicles": 2
+      }
+    ]
+  },
+  "protocol": {
+    "seed": 42,
+    "listener_seed": 0,
+    "assignment_policy": "Reuse the frozen seeded random five-pair selection from OPV2V unchanged in both DeepAccident settings",
+    "assignment_provenance_sha256": "d6c8eeb477dde701243168a8627b11cfdd8ce1cd3811168942deb78d42485190",
+    "detector": "Saved CenterPoint detections",
+    "detector_reflect_lidar_y": false,
+    "detector_range_m": 50.0,
+    "tracker": "distance_association",
+    "calibration": "clean motion_covariance",
+    "covariance_bins": 10,
+    "category_l_fusion": "linear_fusion",
+    "cross_error_bound": true,
+    "gate_ratio": 1.0,
+    "category_s_enabled": true,
+    "category_s_fusion": "gp_vector",
+    "category_s_execution": "sequential CPU",
+    "association_distance_m": 0.2,
+    "new_s_max_range_m": 50.0,
+    "new_s_max_l_rotated_bev_iou": 0.1,
+    "alignment_min_points": 10,
+    "evaluation_iou_threshold": 0.7,
+    "evaluation_iou_geometry": "axis_aligned_BEV",
+    "visualization": null,
+    "resources": {
+      "physical_gpu": 1,
+      "logical_device": "cuda:0",
+      "cpu_cores": 1,
+      "numerical_threads": 1,
+      "allocation_limit_bytes": 3221225472,
+      "rss_stop_bytes": 3758096384,
+      "torch_gpu_allocator_fraction": 0.25
+    },
+    "repeatability": "Seeds and assignments are fixed; asynchronous ZMQ arrival and hardware/runtime differences can change the associated population",
+    "tracking_buffer_s": 2.0,
+    "broadcasting_interval_s": 0.1,
+    "active_vehicle_count": 2,
+    "ego": "vehicle_1",
+    "sharing_vehicles": [
+      "vehicle_2"
+    ],
+    "settings": [
+      {
+        "id": "obs_10_pred_20",
+        "observed_steps": 10,
+        "prediction_steps": 20,
+        "observed_past_s": 1.0,
+        "prediction_horizon_s": 2.0
+      },
+      {
+        "id": "obs_20_pred_30",
+        "observed_steps": 20,
+        "prediction_steps": 30,
+        "observed_past_s": 2.0,
+        "prediction_horizon_s": 3.0
+      }
+    ],
+    "reporting": {
+      "error_metrics": [
+        "MSE_2D",
+        "ADE",
+        "FDE"
+      ],
+      "error_population": "GT-matched ego-local forecasts, including ego fallback for rejected fusion and ego-local objects without a sharing candidate",
+      "before_source": "ego_observed_before",
+      "after_source": "ego_observed_after",
+      "category_s_runtime_enabled": true,
+      "category_s_in_horizon_table": false,
+      "improvement_percent": "100 * (aggregate_ego_error - aggregate_after_error) / aggregate_ego_error",
+      "zero_ego_error": "N/A",
+      "cross_setting_origin_key": [
+        "scenario",
+        "gt_id",
+        "prediction_timestamp_ms"
+      ],
+      "cross_setting_gt_future_policy": "Intersection of GT-object/query-time origins with complete native 20- and 30-step futures, including unchanged ego fallback",
+      "sample_counts": "Record per-setting full/partial counts and common-origin counts; scenes without common eligible origins remain in the declared scenario cohort"
+    }
+  },
+  "pairs": [
+    {
+      "id": "config_01",
+      "original_random_assignment": 1,
+      "source_config": "config_02",
+      "source_config_path": "data/configs/OPV2V/experiments/test_v1_10_20/config_02.yaml",
+      "source_config_sha256": "1666b0e845a0a33351640fe9446d5bd9384c289d0bc8e9dfd43e610e84635d35",
+      "assignment": {
+        "vehicle_1": "grip_plus_plus",
+        "vehicle_2": "lstm"
+      }
+    },
+    {
+      "id": "config_02",
+      "original_random_assignment": 2,
+      "source_config": "config_03",
+      "source_config_path": "data/configs/OPV2V/experiments/test_v1_10_20/config_03.yaml",
+      "source_config_sha256": "28e3f778e1cc31afc9215915089a1acc3c7f212461d2acc2551d8c31d4f192de",
+      "assignment": {
+        "vehicle_1": "gan",
+        "vehicle_2": "grip_plus_plus"
+      }
+    },
+    {
+      "id": "config_03",
+      "original_random_assignment": 5,
+      "source_config": "config_06",
+      "source_config_path": "data/configs/OPV2V/experiments/test_v1_10_20/config_06.yaml",
+      "source_config_sha256": "2c5c562199a4530db8102c1528d5497b4a98c1ed71bacbe72b954973e4eedaf3",
+      "assignment": {
+        "vehicle_1": "grip_plus_plus",
+        "vehicle_2": "gcn"
+      }
+    },
+    {
+      "id": "config_04",
+      "original_random_assignment": 7,
+      "source_config": "config_08",
+      "source_config_path": "data/configs/OPV2V/experiments/test_v1_10_20/config_08.yaml",
+      "source_config_sha256": "8ddaaaeef3977cb844a2855c8a3c3b357c69154f04445b98b9d66c9a2cc2357d",
+      "assignment": {
+        "vehicle_1": "gat",
+        "vehicle_2": "transformer"
+      }
+    },
+    {
+      "id": "config_05",
+      "original_random_assignment": 10,
+      "source_config": "config_11",
+      "source_config_path": "data/configs/OPV2V/experiments/test_v1_10_20/config_11.yaml",
+      "source_config_sha256": "8c405e034954a7da7d1ee4d54f217d7b61abc1bf236fdebdd51cfee87c5ce766",
+      "assignment": {
+        "vehicle_1": "lstm",
+        "vehicle_2": "gat"
+      }
+    }
+  ],
+  "configuration_count": 10,
+  "models_by_setting": {
+    "obs_10_pred_20": {
+      "gan": {
+        "layout": "track",
+        "checkpoint": {
+          "path": "checkpoints/DeepAccident/10_20/gan_bivariate/best.pth",
+          "sha256": "bbde733e708c351d24372abab15c95fd1207ae44d5667f3adba742c359fabf5f",
+          "bytes": 11533928
+        },
+        "certificate": {
+          "path": "/media/nadya/86bf701c-9a26-47cf-89c1-3a952cb40cc1/coltp_datasets/DeepAccident/certificates/10_20/model/clean/gan.json",
+          "sha256": "581744b3631e7395d4abbc1e5d814611e8869dad9bff360434bbc7a45d1a9767",
+          "bytes": 4501706
+        },
+        "certificate_source": {
+          "path": "/media/nadya/86bf701c-9a26-47cf-89c1-3a952cb40cc1/coltp_datasets/DeepAccident/certificates/10_20/model/clean/gan.json",
+          "sha256": "581744b3631e7395d4abbc1e5d814611e8869dad9bff360434bbc7a45d1a9767",
+          "bytes": 4501706
+        }
+      },
+      "gat": {
+        "layout": "scene",
+        "checkpoint": {
+          "path": "checkpoints/DeepAccident/10_20/gat_bivariate/best.pth",
+          "sha256": "6ad7337b023475d8b1dcebe00da8ff5ed1abccbad94b354623a5d56b2634b33f",
+          "bytes": 30871881
+        },
+        "certificate": {
+          "path": "/media/nadya/86bf701c-9a26-47cf-89c1-3a952cb40cc1/coltp_datasets/DeepAccident/certificates/10_20/model/clean/gat.json",
+          "sha256": "d12fa50801aaeea140b5b62fb2f6e0aaf44844e251e2e7b0b8ab36b02c615711",
+          "bytes": 3802819
+        },
+        "certificate_source": {
+          "path": "/media/nadya/86bf701c-9a26-47cf-89c1-3a952cb40cc1/coltp_datasets/DeepAccident/certificates/10_20/model/clean/gat.json",
+          "sha256": "d12fa50801aaeea140b5b62fb2f6e0aaf44844e251e2e7b0b8ab36b02c615711",
+          "bytes": 3802819
+        }
+      },
+      "gcn": {
+        "layout": "scene",
+        "checkpoint": {
+          "path": "checkpoints/DeepAccident/10_20/gcn_bivariate/best.pth",
+          "sha256": "5aa14a0c38e91c573005ebf5051cbb4be16815e2927d0cf28b6516ab57b2c553",
+          "bytes": 29278068
+        },
+        "certificate": {
+          "path": "/media/nadya/86bf701c-9a26-47cf-89c1-3a952cb40cc1/coltp_datasets/DeepAccident/certificates/10_20/model/clean/gcn.json",
+          "sha256": "f2309a8bba32f4ab92166d2325de4e0b7360ca37f8b54e26e7fa115f7d995d2a",
+          "bytes": 3898620
+        },
+        "certificate_source": {
+          "path": "/media/nadya/86bf701c-9a26-47cf-89c1-3a952cb40cc1/coltp_datasets/DeepAccident/certificates/10_20/model/clean/gcn.json",
+          "sha256": "f2309a8bba32f4ab92166d2325de4e0b7360ca37f8b54e26e7fa115f7d995d2a",
+          "bytes": 3898620
+        }
+      },
+      "grip_plus_plus": {
+        "layout": "scene",
+        "checkpoint": {
+          "path": "checkpoints/DeepAccident/10_20/grip_plus_plus_bivariate/best.pth",
+          "sha256": "1576239bd7c29520b44c81a0d2275e5ee245adbc873228e0a104630435551d4f",
+          "bytes": 5534876
+        },
+        "certificate": {
+          "path": "/media/nadya/86bf701c-9a26-47cf-89c1-3a952cb40cc1/coltp_datasets/DeepAccident/certificates/10_20/model/clean/grip_plus_plus.json",
+          "sha256": "9eb7d2eb624992d49de23f660206a6cc7d0c6b84df6a660eeaa9b73e476cc097",
+          "bytes": 3845489
+        },
+        "certificate_source": {
+          "path": "/media/nadya/86bf701c-9a26-47cf-89c1-3a952cb40cc1/coltp_datasets/DeepAccident/certificates/10_20/model/clean/grip_plus_plus.json",
+          "sha256": "9eb7d2eb624992d49de23f660206a6cc7d0c6b84df6a660eeaa9b73e476cc097",
+          "bytes": 3845489
+        }
+      },
+      "lstm": {
+        "layout": "track",
+        "checkpoint": {
+          "path": "checkpoints/DeepAccident/10_20/lstm_bivariate_relative/best.pth",
+          "sha256": "e0837fa354c148e68e5b574cc39b5f32e6fb630552c058a5cb860f12d9a200f6",
+          "bytes": 27677876
+        },
+        "certificate": {
+          "path": "/media/nadya/86bf701c-9a26-47cf-89c1-3a952cb40cc1/coltp_datasets/DeepAccident/certificates/10_20/model/clean/lstm.json",
+          "sha256": "0bd0110c8a278c8adc0828e7e51f90f0e72fd59430ef47782e6e1c9d4824bfcd",
+          "bytes": 3784172
+        },
+        "certificate_source": {
+          "path": "/media/nadya/86bf701c-9a26-47cf-89c1-3a952cb40cc1/coltp_datasets/DeepAccident/certificates/10_20/model/clean/lstm.json",
+          "sha256": "0bd0110c8a278c8adc0828e7e51f90f0e72fd59430ef47782e6e1c9d4824bfcd",
+          "bytes": 3784172
+        }
+      },
+      "transformer": {
+        "layout": "track",
+        "checkpoint": {
+          "path": "checkpoints/DeepAccident/10_20/transformer_bivariate/best.pth",
+          "sha256": "266a28cfe6e6c4eb7b4599c1d000194c100578af3f26b7c9b4b9397ccb8ac116",
+          "bytes": 16832450
+        },
+        "certificate": {
+          "path": "/media/nadya/86bf701c-9a26-47cf-89c1-3a952cb40cc1/coltp_datasets/DeepAccident/certificates/10_20/model/clean/transformer.json",
+          "sha256": "27e7303a67656a99fd1b54d58d0e1adf629ae42f356511b06e95e24994bef663",
+          "bytes": 3634112
+        },
+        "certificate_source": {
+          "path": "/media/nadya/86bf701c-9a26-47cf-89c1-3a952cb40cc1/coltp_datasets/DeepAccident/certificates/10_20/model/clean/transformer.json",
+          "sha256": "27e7303a67656a99fd1b54d58d0e1adf629ae42f356511b06e95e24994bef663",
+          "bytes": 3634112
+        }
+      }
+    },
+    "obs_20_pred_30": {
+      "gan": {
+        "layout": "track",
+        "checkpoint": {
+          "path": "checkpoints/DeepAccident/20_30/gan_bivariate/best.pth",
+          "sha256": "54cc4aa4b97627f45c753d4325bece5565dd693b3c98b2f6d14485736bba13d5",
+          "bytes": 11533928
+        },
+        "certificate": {
+          "path": "/media/nadya/86bf701c-9a26-47cf-89c1-3a952cb40cc1/coltp_datasets/DeepAccident/certificates/20_30/model/clean/gan.json",
+          "sha256": "2baf79136e0187e5453983bc91c9d3288bfb1554f904e2208cefa81db86b5923",
+          "bytes": 5628171
+        },
+        "certificate_source": {
+          "path": "/media/nadya/86bf701c-9a26-47cf-89c1-3a952cb40cc1/coltp_datasets/DeepAccident/certificates/20_30/model/clean/gan.json",
+          "sha256": "2baf79136e0187e5453983bc91c9d3288bfb1554f904e2208cefa81db86b5923",
+          "bytes": 5628171
+        }
+      },
+      "gat": {
+        "layout": "scene",
+        "checkpoint": {
+          "path": "checkpoints/DeepAccident/20_30/gat_bivariate/best.pth",
+          "sha256": "5dc77730458907df200c79e800a8bbc23131b370edb9244e7b5a5b06c161e823",
+          "bytes": 38766921
+        },
+        "certificate": {
+          "path": "/media/nadya/86bf701c-9a26-47cf-89c1-3a952cb40cc1/coltp_datasets/DeepAccident/certificates/20_30/model/clean/gat.json",
+          "sha256": "2425a887194e163181d5f93732ab1f53dedb97739a149b436323d131dc8d6317",
+          "bytes": 5008336
+        },
+        "certificate_source": {
+          "path": "/media/nadya/86bf701c-9a26-47cf-89c1-3a952cb40cc1/coltp_datasets/DeepAccident/certificates/20_30/model/clean/gat.json",
+          "sha256": "2425a887194e163181d5f93732ab1f53dedb97739a149b436323d131dc8d6317",
+          "bytes": 5008336
+        }
+      },
+      "gcn": {
+        "layout": "scene",
+        "checkpoint": {
+          "path": "checkpoints/DeepAccident/20_30/gcn_bivariate/best.pth",
+          "sha256": "a2a05bb20f8619c51569b37ff1ed5f3d94b012c2483386ca6762f555d05704d0",
+          "bytes": 37173108
+        },
+        "certificate": {
+          "path": "/media/nadya/86bf701c-9a26-47cf-89c1-3a952cb40cc1/coltp_datasets/DeepAccident/certificates/20_30/model/clean/gcn.json",
+          "sha256": "a1cd4a3c73a99657386a112115de77eaee2dd4018a3360575885833bfc518674",
+          "bytes": 5073049
+        },
+        "certificate_source": {
+          "path": "/media/nadya/86bf701c-9a26-47cf-89c1-3a952cb40cc1/coltp_datasets/DeepAccident/certificates/20_30/model/clean/gcn.json",
+          "sha256": "a1cd4a3c73a99657386a112115de77eaee2dd4018a3360575885833bfc518674",
+          "bytes": 5073049
+        }
+      },
+      "grip_plus_plus": {
+        "layout": "scene",
+        "checkpoint": {
+          "path": "checkpoints/DeepAccident/20_30/grip_plus_plus_bivariate/best.pth",
+          "sha256": "bd0896973e9fe8a295c57b5c0378e0be930cead18e56a76dd567c365619b55a5",
+          "bytes": 5534876
+        },
+        "certificate": {
+          "path": "/media/nadya/86bf701c-9a26-47cf-89c1-3a952cb40cc1/coltp_datasets/DeepAccident/certificates/20_30/model/clean/grip_plus_plus.json",
+          "sha256": "a75651e618b2444821c939bdb030b914095939d86cb1fbb97b2ec207d0569fd1",
+          "bytes": 5483843
+        },
+        "certificate_source": {
+          "path": "/media/nadya/86bf701c-9a26-47cf-89c1-3a952cb40cc1/coltp_datasets/DeepAccident/certificates/20_30/model/clean/grip_plus_plus.json",
+          "sha256": "a75651e618b2444821c939bdb030b914095939d86cb1fbb97b2ec207d0569fd1",
+          "bytes": 5483843
+        }
+      },
+      "lstm": {
+        "layout": "track",
+        "checkpoint": {
+          "path": "checkpoints/DeepAccident/20_30/lstm_bivariate_relative/best.pth",
+          "sha256": "ed678933ed0962f071cc4c2919ccb9e51c30ccb6b0cabe1e220ef7261c63d265",
+          "bytes": 35572916
+        },
+        "certificate": {
+          "path": "/media/nadya/86bf701c-9a26-47cf-89c1-3a952cb40cc1/coltp_datasets/DeepAccident/certificates/20_30/model/clean/lstm.json",
+          "sha256": "9968332950bc25361b21f450ac5fe7b75555637c438178a6126300b2c715c9da",
+          "bytes": 5103430
+        },
+        "certificate_source": {
+          "path": "/media/nadya/86bf701c-9a26-47cf-89c1-3a952cb40cc1/coltp_datasets/DeepAccident/certificates/20_30/model/clean/lstm.json",
+          "sha256": "9968332950bc25361b21f450ac5fe7b75555637c438178a6126300b2c715c9da",
+          "bytes": 5103430
+        }
+      },
+      "transformer": {
+        "layout": "track",
+        "checkpoint": {
+          "path": "checkpoints/DeepAccident/20_30/transformer_bivariate/best.pth",
+          "sha256": "8416b0a949250ef2ac9ff5ee2afd9833aa31f542e9d8fa928597df62eb948ca4",
+          "bytes": 16863170
+        },
+        "certificate": {
+          "path": "/media/nadya/86bf701c-9a26-47cf-89c1-3a952cb40cc1/coltp_datasets/DeepAccident/certificates/20_30/model/clean/transformer.json",
+          "sha256": "5810b44bb480782913c89192f00b8a7c0f37b92b099dd68b45e41b4daf009ed7",
+          "bytes": 5117715
+        },
+        "certificate_source": {
+          "path": "/media/nadya/86bf701c-9a26-47cf-89c1-3a952cb40cc1/coltp_datasets/DeepAccident/certificates/20_30/model/clean/transformer.json",
+          "sha256": "5810b44bb480782913c89192f00b8a7c0f37b92b099dd68b45e41b4daf009ed7",
+          "bytes": 5117715
+        }
+      }
+    }
+  },
+  "configs": [
+    {
+      "id": "obs_10_pred_20/config_01",
+      "pair_id": "config_01",
+      "setting": "obs_10_pred_20",
+      "observed_steps": 10,
+      "prediction_steps": 20,
+      "assignment": {
+        "vehicle_1": "grip_plus_plus",
+        "vehicle_2": "lstm"
+      },
+      "ego_vehicle": "vehicle_1",
+      "status": "generated_not_run",
+      "path": "data/configs/DeepAccident/experiments/horizon_v1_v2_5_configs/obs_10_pred_20/config_01.yaml",
+      "sha256": "f6d333b5325aa26ee5d20ffa2d50a3e8fb54ab171c3b55a763a74566e8a84b40",
+      "bytes": 2432
+    },
+    {
+      "id": "obs_10_pred_20/config_02",
+      "pair_id": "config_02",
+      "setting": "obs_10_pred_20",
+      "observed_steps": 10,
+      "prediction_steps": 20,
+      "assignment": {
+        "vehicle_1": "gan",
+        "vehicle_2": "grip_plus_plus"
+      },
+      "ego_vehicle": "vehicle_1",
+      "status": "generated_not_run",
+      "path": "data/configs/DeepAccident/experiments/horizon_v1_v2_5_configs/obs_10_pred_20/config_02.yaml",
+      "sha256": "fe0ab57107a50d6d974be02dc5e895cddf84b8f967f1f86cf858738fdee7eebe",
+      "bytes": 2420
+    },
+    {
+      "id": "obs_10_pred_20/config_03",
+      "pair_id": "config_03",
+      "setting": "obs_10_pred_20",
+      "observed_steps": 10,
+      "prediction_steps": 20,
+      "assignment": {
+        "vehicle_1": "grip_plus_plus",
+        "vehicle_2": "gcn"
+      },
+      "ego_vehicle": "vehicle_1",
+      "status": "generated_not_run",
+      "path": "data/configs/DeepAccident/experiments/horizon_v1_v2_5_configs/obs_10_pred_20/config_03.yaml",
+      "sha256": "a84dc35fd3f103ec341c4fd8381071b42470781c8f63d3cfca1d41546a1bb2eb",
+      "bytes": 2420
+    },
+    {
+      "id": "obs_10_pred_20/config_04",
+      "pair_id": "config_04",
+      "setting": "obs_10_pred_20",
+      "observed_steps": 10,
+      "prediction_steps": 20,
+      "assignment": {
+        "vehicle_1": "gat",
+        "vehicle_2": "transformer"
+      },
+      "ego_vehicle": "vehicle_1",
+      "status": "generated_not_run",
+      "path": "data/configs/DeepAccident/experiments/horizon_v1_v2_5_configs/obs_10_pred_20/config_04.yaml",
+      "sha256": "006d5efb60615bf54f9cf8049c5aaa1431214ef70fb51041db536df4309b47f0",
+      "bytes": 2411
+    },
+    {
+      "id": "obs_10_pred_20/config_05",
+      "pair_id": "config_05",
+      "setting": "obs_10_pred_20",
+      "observed_steps": 10,
+      "prediction_steps": 20,
+      "assignment": {
+        "vehicle_1": "lstm",
+        "vehicle_2": "gat"
+      },
+      "ego_vehicle": "vehicle_1",
+      "status": "generated_not_run",
+      "path": "data/configs/DeepAccident/experiments/horizon_v1_v2_5_configs/obs_10_pred_20/config_05.yaml",
+      "sha256": "84e2b7f33f064d107b3b9e499429b05b927cf4bb18971a6466a1e15bae5c2e22",
+      "bytes": 2400
+    },
+    {
+      "id": "obs_20_pred_30/config_01",
+      "pair_id": "config_01",
+      "setting": "obs_20_pred_30",
+      "observed_steps": 20,
+      "prediction_steps": 30,
+      "assignment": {
+        "vehicle_1": "grip_plus_plus",
+        "vehicle_2": "lstm"
+      },
+      "ego_vehicle": "vehicle_1",
+      "status": "generated_not_run",
+      "path": "data/configs/DeepAccident/experiments/horizon_v1_v2_5_configs/obs_20_pred_30/config_01.yaml",
+      "sha256": "723432c83d6d946a3b5436d370822ac69f844d9a5b822120575f44a9106b6675",
+      "bytes": 2432
+    },
+    {
+      "id": "obs_20_pred_30/config_02",
+      "pair_id": "config_02",
+      "setting": "obs_20_pred_30",
+      "observed_steps": 20,
+      "prediction_steps": 30,
+      "assignment": {
+        "vehicle_1": "gan",
+        "vehicle_2": "grip_plus_plus"
+      },
+      "ego_vehicle": "vehicle_1",
+      "status": "generated_not_run",
+      "path": "data/configs/DeepAccident/experiments/horizon_v1_v2_5_configs/obs_20_pred_30/config_02.yaml",
+      "sha256": "384e3928b88ce056cc64c6eb9bfd3e0db6171cefb2f8ad8e2fd2b02c8990b3d6",
+      "bytes": 2420
+    },
+    {
+      "id": "obs_20_pred_30/config_03",
+      "pair_id": "config_03",
+      "setting": "obs_20_pred_30",
+      "observed_steps": 20,
+      "prediction_steps": 30,
+      "assignment": {
+        "vehicle_1": "grip_plus_plus",
+        "vehicle_2": "gcn"
+      },
+      "ego_vehicle": "vehicle_1",
+      "status": "generated_not_run",
+      "path": "data/configs/DeepAccident/experiments/horizon_v1_v2_5_configs/obs_20_pred_30/config_03.yaml",
+      "sha256": "19c29476df1c130177fffb9ea2c4d72ee2c21132f9496201d12d71375dcb276c",
+      "bytes": 2420
+    },
+    {
+      "id": "obs_20_pred_30/config_04",
+      "pair_id": "config_04",
+      "setting": "obs_20_pred_30",
+      "observed_steps": 20,
+      "prediction_steps": 30,
+      "assignment": {
+        "vehicle_1": "gat",
+        "vehicle_2": "transformer"
+      },
+      "ego_vehicle": "vehicle_1",
+      "status": "generated_not_run",
+      "path": "data/configs/DeepAccident/experiments/horizon_v1_v2_5_configs/obs_20_pred_30/config_04.yaml",
+      "sha256": "a46b827844043bb6ccdba48fe277d0e4c3131c36c25639be25a214cc0768855e",
+      "bytes": 2411
+    },
+    {
+      "id": "obs_20_pred_30/config_05",
+      "pair_id": "config_05",
+      "setting": "obs_20_pred_30",
+      "observed_steps": 20,
+      "prediction_steps": 30,
+      "assignment": {
+        "vehicle_1": "lstm",
+        "vehicle_2": "gat"
+      },
+      "ego_vehicle": "vehicle_1",
+      "status": "generated_not_run",
+      "path": "data/configs/DeepAccident/experiments/horizon_v1_v2_5_configs/obs_20_pred_30/config_05.yaml",
+      "sha256": "5039c01f05a183fbdc3f9015a88b9d4daa06d0270da64a340222872290085b4f",
+      "bytes": 2400
+    }
+  ],
+  "certificate_fit_audit": {
+    "path": "outputs/deepaccident_20_30_certificates_20261112/independent_validation.json",
+    "sha256": "6ea41057d26b29b00e2dd93ed325acfa11b046bca6da8bda1b114a76cea2038b",
+    "bytes": 11742
+  },
+  "certificate_copy_policy": "Reference byte-identical certificates in shared physical dataset storage; no bundle copies. Embedded fitting provenance is preserved.",
+  "reporting_status": "Protocol specified; no DeepAccident horizon results have been computed",
+  "execution": {
+    "started": false,
+    "runs_complete": 0,
+    "total_runs": 10
+  },
+  "generator": {
+    "path": "tests/prepare_deepaccident_horizon_configs.py",
+    "sha256": "ce3ddbeb6b4af834ec1e017d5fade224c4413cb51841cd32c74ada0afb4ecd83",
+    "bytes": 18032
+  },
+  "storage_path_migration": {
+    "date": "2026-11-13",
+    "reason": "Use the dataset detection folders directly; remove local detection aliases.",
+    "previous_manifest": {
+      "path": ".archive/2026-11-13_detection_paths/before/data/configs/DeepAccident/experiments/horizon_v1_v2_5_configs/experiment.json",
+      "sha256": "57754e420c5a412fe5c346e5ebb2b5394fc9bc6f19f1db5816b016712716d2ba",
+      "bytes": 48697
+    },
+    "change_scope": "Detection directory strings and dependent current configuration/source identities only.",
+    "completed_run_provenance": "Prior execution manifests and results retain their recorded identities; reruns require fresh output directories."
+  },
+  "calibration_storage_migration": {
+    "date": "2026-11-13",
+    "change": "Use the same held-out data from dataset storage; remove duplicate local snapshots.",
+    "previous_manifest": {
+      "path": ".archive/2026-11-13_calibration_sets/before/data/configs/DeepAccident/experiments/horizon_v1_v2_5_configs/experiment.json",
+      "sha256": "b6d9bb6b1171aeb4168ee2128365ae42124ecab97bb1401b2a2581197af36afd",
+      "bytes": 49386
+    },
+    "record": ".archive/2026-11-13_calibration_sets/migration.json",
+    "calibration_population_changed": false,
+    "certificate_refitted": false
+  },
+  "certificate_implementation_revision": {
+    "date": "2026-11-13",
+    "supported_method": "motion_covariance",
+    "estimator_module": "calibration/motion_cov_certificate.py",
+    "archived_source_manifest": {
+      "path": ".archive/2026-11-13_single_certificate/before/data/configs/DeepAccident/experiments/horizon_v1_v2_5_configs/experiment.json",
+      "sha256": "7832b781954d388ab2dcbecda42c37e215848ac203138fee26fe943502e05046",
+      "bytes": 49980
+    },
+    "behavior": "Retire other certificate methods; preserve current motion/covariance fitting and runtime calculations.",
+    "fitted_certificate_json_modified": false,
+    "completed_results": "Original recorded source/configuration identities retained; use fresh output directories for reruns."
+  },
+  "certificate_diagnostics_removal": {
+    "date": "2026-11-13",
+    "removed_module": "calibration/metrics.py",
+    "removed_command": "calibration.certificate evaluate",
+    "fitting_and_runtime_unchanged": true,
+    "previous_manifest": {
+      "path": ".archive/2026-11-13_remove_calibration_metrics/before/data/configs/DeepAccident/experiments/horizon_v1_v2_5_configs/experiment.json",
+      "sha256": "40f3d21e21f032e024cfa60a5f7b413f6d751ebd3d56615b80db9279f560366f",
+      "bytes": 50817
+    },
+    "completed_results": "Original provenance retained; reruns require fresh output directories."
+  },
+  "certificate_package_flattening": {
+    "date": "2026-11-13",
+    "module": "calibration/motion_cov_certificate.py",
+    "helpers_included": true,
+    "fitting_and_runtime_calculations_unchanged": true,
+    "sparse_matrix_import": "Loaded only when fitting; runtime motion imports remain NumPy-only.",
+    "previous_manifest": {
+      "path": ".archive/2026-11-13_flatten_certificate/before/data/configs/DeepAccident/experiments/horizon_v1_v2_5_configs/experiment.json",
+      "sha256": "f1c1edf2f2029642fd5a62ef2dfc61465d639f6394ebae30ec6f6a0bb563e876",
+      "bytes": 51423
+    },
+    "completed_results": "Original provenance retained; reruns require fresh output directories."
+  },
+  "certificate_filename_revision": {
+    "date": "2026-11-16",
+    "renamed_modules": {
+      "calibration/certificate.py": "calibration/create_certificate.py",
+      "calibration/runtime.py": "calibration/lookup.py"
+    },
+    "behavior_unchanged": true,
+    "previous_manifest": {
+      "path": ".archive/2026-11-16_certificate_filenames/before/data/configs/DeepAccident/experiments/horizon_v1_v2_5_configs/experiment.json",
+      "sha256": "9c8549d08a9ca01a7111cf9ade94ec09442877bd5bde803813e5eb8ae9517fbc",
+      "bytes": 52042
+    },
+    "completed_results": "Original provenance retained; use fresh output directories for reruns."
+  },
+  "gaussian_module_revision": {
+    "date": "2026-11-16",
+    "module": "calibration/data/gaussian.py",
+    "combined_sources": [
+      "calibration/data/history_errors.py",
+      "calibration/data/history_noise.py"
+    ],
+    "behavior_unchanged": true,
+    "previous_manifest": {
+      "path": ".archive/2026-11-16_gaussian_module/before/data/configs/DeepAccident/experiments/horizon_v1_v2_5_configs/experiment.json",
+      "sha256": "ce7fcb76a0b650ed82822d0e4e8baa125bbdf533373faf28f6ab66447e65e81f",
+      "bytes": 52684
+    },
+    "completed_results": "Original provenance retained; use fresh output directories for reruns."
+  },
+  "calibration_loader_revision": {
+    "date": "2026-11-16",
+    "loader": "calibration/data/load_calibration_set.py",
+    "prediction_execution": "calibration/create_certificate.py",
+    "behavior_unchanged": true,
+    "previous_manifest": {
+      "path": ".archive/2026-11-16_calibration_loader/before/data/configs/DeepAccident/experiments/horizon_v1_v2_5_configs/experiment.json",
+      "sha256": "7b46640934a4d94360c371b4011d8df198f1ec20cc219351e01bed8ec249a598",
+      "bytes": 53319
+    },
+    "completed_results": "Original provenance retained; use fresh output directories for reruns."
+  },
+  "gt_cov_fitting_revision": {
+    "date": "2026-11-16",
+    "new_module": "calibration/gt_cov_certificate.py",
+    "covariance_sources": [
+      "model",
+      "gt"
+    ],
+    "default_covariance_source": "model",
+    "evaluation_wiring_modified": false,
+    "existing_estimator_modified": false,
+    "previous_manifest": {
+      "path": ".archive/2026-11-16_gt_cov_fitting/before/data/configs/DeepAccident/experiments/horizon_v1_v2_5_configs/experiment.json",
+      "sha256": "822fbaf3d90271b3382c06bbb0b09a783f565df5acb7902b1671115d3d54089e",
+      "bytes": 53918
+    },
+    "completed_results": "Original provenance retained; use fresh output directories for reruns."
+  },
+  "certificate_storage_migration": {
+    "date": "2026-11-16",
+    "dataset_root": "/media/nadya/86bf701c-9a26-47cf-89c1-3a952cb40cc1/coltp_datasets",
+    "registry": "/media/nadya/86bf701c-9a26-47cf-89c1-3a952cb40cc1/coltp_datasets/certificates/index.json",
+    "certificate_bytes_unchanged": true,
+    "absolute_certificate_paths": true,
+    "no_local_certificate_copies": true,
+    "previous_manifest": {
+      "path": ".archive/2026-11-16_certificate_storage/before/data/configs/DeepAccident/experiments/horizon_v1_v2_5_configs/experiment.json",
+      "sha256": "8ca715a5ad58bec585cbf472468452e98f28eac0d3417230662f20ee5d18773c",
+      "bytes": 54595
+    },
+    "completed_results": "Recorded original source/configuration provenance retained; use fresh output directories for reruns."
+  }
+}

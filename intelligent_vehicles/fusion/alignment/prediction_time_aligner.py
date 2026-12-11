@@ -5,7 +5,7 @@ from copy import deepcopy
 
 import numpy as np
 
-from calibration.runtime import valid_bounds
+from calibration.lookup import valid_bounds
 
 
 class PredictionTimeAligner:

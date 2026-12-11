@@ -1,0 +1,961 @@
+{
+  "schema_version": 1,
+  "id": "opv2v_test_horizon_v1_v2_5_configs",
+  "prepared_utc_date": "2026-11-12",
+  "status": "configs_generated_not_run",
+  "reference_experiment": {
+    "path": "data/configs/OPV2V/experiments/test_v1_10_20/experiment.json",
+    "sha256": "a65914e1d6fec2b36db4da70428115a149e2dc7f81399188b700ed8a4fffc7d3",
+    "bytes": 44433
+  },
+  "selection": {
+    "seed": 42,
+    "algorithm": "Python random.Random(seed).sample(range(10), 5)",
+    "sampling": "Five existing historical random assignments, sampled without replacement; both physical slots retained",
+    "candidate_pool": "The ten random assignments in source configs 02 through 11; additional homogeneous baseline excluded",
+    "sampled_candidate_indices_zero_based": [
+      1,
+      0,
+      4,
+      9,
+      6
+    ],
+    "display_order": "Original candidate order, ascending",
+    "selected_candidate_indices_zero_based": [
+      0,
+      1,
+      4,
+      6,
+      9
+    ],
+    "selected_original_random_assignment_numbers": [
+      1,
+      2,
+      5,
+      7,
+      10
+    ],
+    "candidates": [
+      {
+        "original_random_assignment": 1,
+        "source_config": "config_02",
+        "path": "data/configs/OPV2V/experiments/test_v1_10_20/config_02.yaml",
+        "sha256": "b493db081da9e9cbdf783c5e1d5b75c8835ee41fdd4dd8e12d252d8666c4079d",
+        "assignment": {
+          "vehicle_1": "grip_plus_plus",
+          "vehicle_2": "lstm"
+        }
+      },
+      {
+        "original_random_assignment": 2,
+        "source_config": "config_03",
+        "path": "data/configs/OPV2V/experiments/test_v1_10_20/config_03.yaml",
+        "sha256": "dca8c9ee8a52523fafa5cd6c8bfda0b03acdd653a278701439f5a324940a3918",
+        "assignment": {
+          "vehicle_1": "gan",
+          "vehicle_2": "grip_plus_plus"
+        }
+      },
+      {
+        "original_random_assignment": 3,
+        "source_config": "config_04",
+        "path": "data/configs/OPV2V/experiments/test_v1_10_20/config_04.yaml",
+        "sha256": "4d79dc1260d2090398d3f87d93ded72075174fc939a2788f13e722cde78a31d1",
+        "assignment": {
+          "vehicle_1": "gcn",
+          "vehicle_2": "gat"
+        }
+      },
+      {
+        "original_random_assignment": 4,
+        "source_config": "config_05",
+        "path": "data/configs/OPV2V/experiments/test_v1_10_20/config_05.yaml",
+        "sha256": "d0031a16647f11d06e04ce2f3d0b45444c7952ee207a6f03ae43630a3969aa8b",
+        "assignment": {
+          "vehicle_1": "gcn",
+          "vehicle_2": "gcn"
+        }
+      },
+      {
+        "original_random_assignment": 5,
+        "source_config": "config_06",
+        "path": "data/configs/OPV2V/experiments/test_v1_10_20/config_06.yaml",
+        "sha256": "6335c80f5a9b382bbb8b0127f3438d90ea763a4457ba1c4b22ad5d4befb0599d",
+        "assignment": {
+          "vehicle_1": "grip_plus_plus",
+          "vehicle_2": "gcn"
+        }
+      },
+      {
+        "original_random_assignment": 6,
+        "source_config": "config_07",
+        "path": "data/configs/OPV2V/experiments/test_v1_10_20/config_07.yaml",
+        "sha256": "74462bfffe1fae4da1bac547af337cc2c279d3bb44b54c54b4ba778d5ca5d20f",
+        "assignment": {
+          "vehicle_1": "trajectron_plus_plus",
+          "vehicle_2": "trajectron_plus_plus"
+        }
+      },
+      {
+        "original_random_assignment": 7,
+        "source_config": "config_08",
+        "path": "data/configs/OPV2V/experiments/test_v1_10_20/config_08.yaml",
+        "sha256": "f8b4a29939aec13e6f2780654197e78278ca11eb2676e7c91c70401a34658eaa",
+        "assignment": {
+          "vehicle_1": "gat",
+          "vehicle_2": "transformer"
+        }
+      },
+      {
+        "original_random_assignment": 8,
+        "source_config": "config_09",
+        "path": "data/configs/OPV2V/experiments/test_v1_10_20/config_09.yaml",
+        "sha256": "da04dcbca3aba137a2ba0c45c7478b16319b35240fe6d0892a0151dc37f56bf8",
+        "assignment": {
+          "vehicle_1": "lstm",
+          "vehicle_2": "lstm"
+        }
+      },
+      {
+        "original_random_assignment": 9,
+        "source_config": "config_10",
+        "path": "data/configs/OPV2V/experiments/test_v1_10_20/config_10.yaml",
+        "sha256": "73565fcf2ddba52198b28fa55317ebe1476d912a76e1f1f8761880f2c56337c0",
+        "assignment": {
+          "vehicle_1": "gcn",
+          "vehicle_2": "transformer"
+        }
+      },
+      {
+        "original_random_assignment": 10,
+        "source_config": "config_11",
+        "path": "data/configs/OPV2V/experiments/test_v1_10_20/config_11.yaml",
+        "sha256": "3aea00135e9ac3c0a4381c0b2a66ab1d19c39914d71e1bc9a9fc3f764d657f12",
+        "assignment": {
+          "vehicle_1": "lstm",
+          "vehicle_2": "gat"
+        }
+      }
+    ]
+  },
+  "dataset": {
+    "name": "OPV2V",
+    "split": "test",
+    "fps": 10,
+    "ego": "vehicle_1",
+    "configured_vehicle_slots": 2,
+    "active_vehicles": "Only physical V1 and V2; V1 is ego and V2 is the sole sharing vehicle",
+    "coordinate_convention": "waymo_v1",
+    "coordinate_frame": "world",
+    "units": "meters",
+    "scenarios": [
+      {
+        "name": "2021_08_18_19_48_05",
+        "duration_s": 17.8,
+        "vehicles_in_source_scene": 2,
+        "active_vehicles": 2
+      },
+      {
+        "name": "2021_08_20_21_10_24",
+        "duration_s": 9.9,
+        "vehicles_in_source_scene": 3,
+        "active_vehicles": 2
+      },
+      {
+        "name": "2021_08_21_09_28_12",
+        "duration_s": 14.7,
+        "vehicles_in_source_scene": 3,
+        "active_vehicles": 2
+      },
+      {
+        "name": "2021_08_22_07_52_02",
+        "duration_s": 16.7,
+        "vehicles_in_source_scene": 5,
+        "active_vehicles": 2
+      },
+      {
+        "name": "2021_08_22_09_08_29",
+        "duration_s": 15.1,
+        "vehicles_in_source_scene": 2,
+        "active_vehicles": 2
+      },
+      {
+        "name": "2021_08_22_21_41_24",
+        "duration_s": 7.1,
+        "vehicles_in_source_scene": 3,
+        "active_vehicles": 2
+      },
+      {
+        "name": "2021_08_23_12_58_19",
+        "duration_s": 10.4,
+        "vehicles_in_source_scene": 2,
+        "active_vehicles": 2
+      },
+      {
+        "name": "2021_08_23_15_19_19",
+        "duration_s": 16.7,
+        "vehicles_in_source_scene": 2,
+        "active_vehicles": 2
+      },
+      {
+        "name": "2021_08_23_16_06_26",
+        "duration_s": 13.4,
+        "vehicles_in_source_scene": 3,
+        "active_vehicles": 2
+      },
+      {
+        "name": "2021_08_23_17_22_47",
+        "duration_s": 10.2,
+        "vehicles_in_source_scene": 3,
+        "active_vehicles": 2
+      },
+      {
+        "name": "2021_08_23_21_07_10",
+        "duration_s": 14.1,
+        "vehicles_in_source_scene": 3,
+        "active_vehicles": 2
+      },
+      {
+        "name": "2021_08_23_21_47_19",
+        "duration_s": 7.7,
+        "vehicles_in_source_scene": 3,
+        "active_vehicles": 2
+      },
+      {
+        "name": "2021_08_24_07_45_41",
+        "duration_s": 13.5,
+        "vehicles_in_source_scene": 4,
+        "active_vehicles": 2
+      },
+      {
+        "name": "2021_08_24_11_37_54",
+        "duration_s": 10.4,
+        "vehicles_in_source_scene": 3,
+        "active_vehicles": 2
+      },
+      {
+        "name": "2021_08_24_20_09_18",
+        "duration_s": 22.0,
+        "vehicles_in_source_scene": 2,
+        "active_vehicles": 2
+      },
+      {
+        "name": "2021_08_24_20_49_54",
+        "duration_s": 17.4,
+        "vehicles_in_source_scene": 2,
+        "active_vehicles": 2
+      },
+      {
+        "name": "2021_09_03_09_32_17",
+        "duration_s": 9.0,
+        "vehicles_in_source_scene": 2,
+        "active_vehicles": 2
+      },
+      {
+        "name": "2021_09_03_10_53_32",
+        "duration_s": 11.8,
+        "vehicles_in_source_scene": 2,
+        "active_vehicles": 2
+      },
+      {
+        "name": "2021_09_03_20_08_37",
+        "duration_s": 13.5,
+        "vehicles_in_source_scene": 3,
+        "active_vehicles": 2
+      },
+      {
+        "name": "2021_09_03_22_43_57",
+        "duration_s": 20.7,
+        "vehicles_in_source_scene": 3,
+        "active_vehicles": 2
+      }
+    ],
+    "sharing": [
+      "vehicle_2"
+    ]
+  },
+  "protocol": {
+    "seed": 42,
+    "listener_seed": 0,
+    "assignment_policy": "Seeded random subset of five frozen historical V1/V2 assignments, identical in both settings",
+    "assignment_provenance_sha256": "d6c8eeb477dde701243168a8627b11cfdd8ce1cd3811168942deb78d42485190",
+    "detector": "Saved CenterPoint detections",
+    "detector_reflect_lidar_y": true,
+    "detector_range_m": 50.0,
+    "tracker": "distance_association",
+    "calibration": "clean motion_covariance",
+    "covariance_bins": 10,
+    "category_l_fusion": "linear_fusion",
+    "cross_error_bound": true,
+    "gate_ratio": 1.0,
+    "category_s_enabled": true,
+    "category_s_fusion": "gp_vector",
+    "category_s_execution": "sequential CPU",
+    "association_distance_m": 0.2,
+    "new_s_max_range_m": 50.0,
+    "new_s_max_l_rotated_bev_iou": 0.1,
+    "alignment_min_points": 10,
+    "evaluation_iou_threshold": 0.7,
+    "evaluation_iou_geometry": "axis_aligned_BEV",
+    "visualization": null,
+    "resources": {
+      "physical_gpu": 1,
+      "logical_device": "cuda:0",
+      "cpu_cores": 1,
+      "numerical_threads": 1,
+      "allocation_limit_bytes": 3221225472,
+      "rss_stop_bytes": 3758096384,
+      "torch_gpu_allocator_fraction": 0.25
+    },
+    "repeatability": "Seeds and assignments are fixed; asynchronous ZMQ arrival and hardware/runtime differences can change the associated population",
+    "tracking_buffer_s": 2.0,
+    "broadcasting_interval_s": 0.1,
+    "active_vehicle_count": 2,
+    "ego": "vehicle_1",
+    "sharing_vehicles": [
+      "vehicle_2"
+    ],
+    "settings": [
+      {
+        "id": "obs_10_pred_20",
+        "observed_steps": 10,
+        "prediction_steps": 20,
+        "observed_past_s": 1.0,
+        "prediction_horizon_s": 2.0
+      },
+      {
+        "id": "obs_20_pred_30",
+        "observed_steps": 20,
+        "prediction_steps": 30,
+        "observed_past_s": 2.0,
+        "prediction_horizon_s": 3.0
+      }
+    ],
+    "reporting": {
+      "error_metrics": [
+        "MSE_2D",
+        "ADE",
+        "FDE"
+      ],
+      "error_population": "GT-matched ego-local forecasts, including ego fallback for rejected fusion and ego-local objects without a sharing candidate",
+      "before_source": "ego_observed_before",
+      "after_source": "ego_observed_after",
+      "category_s_runtime_enabled": true,
+      "category_s_in_horizon_table": false,
+      "improvement_percent": "100 * (aggregate_ego_error - aggregate_after_error) / aggregate_ego_error",
+      "zero_ego_error": "N/A",
+      "cross_setting_origin_key": [
+        "scenario",
+        "gt_id",
+        "prediction_timestamp_ms"
+      ],
+      "cross_setting_gt_future_policy": "Not yet selected: complete future versus available capped future; this reporting decision does not alter these runtime YAMLs",
+      "sample_counts": "Retain per-setting full/partial sample counts and common-origin counts for the eventual comparison"
+    }
+  },
+  "pairs": [
+    {
+      "id": "config_01",
+      "original_random_assignment": 1,
+      "source_config": "config_02",
+      "source_config_path": "data/configs/OPV2V/experiments/test_v1_10_20/config_02.yaml",
+      "source_config_sha256": "1666b0e845a0a33351640fe9446d5bd9384c289d0bc8e9dfd43e610e84635d35",
+      "assignment": {
+        "vehicle_1": "grip_plus_plus",
+        "vehicle_2": "lstm"
+      }
+    },
+    {
+      "id": "config_02",
+      "original_random_assignment": 2,
+      "source_config": "config_03",
+      "source_config_path": "data/configs/OPV2V/experiments/test_v1_10_20/config_03.yaml",
+      "source_config_sha256": "28e3f778e1cc31afc9215915089a1acc3c7f212461d2acc2551d8c31d4f192de",
+      "assignment": {
+        "vehicle_1": "gan",
+        "vehicle_2": "grip_plus_plus"
+      }
+    },
+    {
+      "id": "config_03",
+      "original_random_assignment": 5,
+      "source_config": "config_06",
+      "source_config_path": "data/configs/OPV2V/experiments/test_v1_10_20/config_06.yaml",
+      "source_config_sha256": "2c5c562199a4530db8102c1528d5497b4a98c1ed71bacbe72b954973e4eedaf3",
+      "assignment": {
+        "vehicle_1": "grip_plus_plus",
+        "vehicle_2": "gcn"
+      }
+    },
+    {
+      "id": "config_04",
+      "original_random_assignment": 7,
+      "source_config": "config_08",
+      "source_config_path": "data/configs/OPV2V/experiments/test_v1_10_20/config_08.yaml",
+      "source_config_sha256": "8ddaaaeef3977cb844a2855c8a3c3b357c69154f04445b98b9d66c9a2cc2357d",
+      "assignment": {
+        "vehicle_1": "gat",
+        "vehicle_2": "transformer"
+      }
+    },
+    {
+      "id": "config_05",
+      "original_random_assignment": 10,
+      "source_config": "config_11",
+      "source_config_path": "data/configs/OPV2V/experiments/test_v1_10_20/config_11.yaml",
+      "source_config_sha256": "8c405e034954a7da7d1ee4d54f217d7b61abc1bf236fdebdd51cfee87c5ce766",
+      "assignment": {
+        "vehicle_1": "lstm",
+        "vehicle_2": "gat"
+      }
+    }
+  ],
+  "configuration_count": 10,
+  "models_by_setting": {
+    "obs_10_pred_20": {
+      "gan": {
+        "layout": "track",
+        "checkpoint": {
+          "path": "checkpoints/OPV2V/10_20/gan_bivariate/best.pth",
+          "sha256": "63b868a9b3d1bf54808b7cabf506541bba9d77b96984e1fbd6c02db942e1e26e",
+          "bytes": 11533864
+        },
+        "certificate": {
+          "path": "/media/nadya/86bf701c-9a26-47cf-89c1-3a952cb40cc1/coltp_datasets/OPV2V/certificates/10_20/model/clean/gan.json",
+          "sha256": "a8e8763045bf3d6ef0e38361317afefbfd46773bccaa2aee0e73452751fa0fbf",
+          "bytes": 892803
+        },
+        "certificate_source": {
+          "path": "/media/nadya/86bf701c-9a26-47cf-89c1-3a952cb40cc1/coltp_datasets/OPV2V/certificates/10_20/model/clean/gan.json",
+          "sha256": "a8e8763045bf3d6ef0e38361317afefbfd46773bccaa2aee0e73452751fa0fbf",
+          "bytes": 892803
+        }
+      },
+      "gat": {
+        "layout": "scene",
+        "checkpoint": {
+          "path": "checkpoints/OPV2V/10_20/gat_bivariate/best.pth",
+          "sha256": "6d5ff833c658fb01fd40dfd78cb3840a976280390d56584cd13f16a32b3a732b",
+          "bytes": 30871817
+        },
+        "certificate": {
+          "path": "/media/nadya/86bf701c-9a26-47cf-89c1-3a952cb40cc1/coltp_datasets/OPV2V/certificates/10_20/model/clean/gat.json",
+          "sha256": "56d69515575fa9de2f1c00aabba049c2402332bc1850b3fc4ec26064fbdec1c5",
+          "bytes": 685553
+        },
+        "certificate_source": {
+          "path": "/media/nadya/86bf701c-9a26-47cf-89c1-3a952cb40cc1/coltp_datasets/OPV2V/certificates/10_20/model/clean/gat.json",
+          "sha256": "56d69515575fa9de2f1c00aabba049c2402332bc1850b3fc4ec26064fbdec1c5",
+          "bytes": 685553
+        }
+      },
+      "gcn": {
+        "layout": "scene",
+        "checkpoint": {
+          "path": "checkpoints/OPV2V/10_20/gcn_bivariate/best.pth",
+          "sha256": "d16ee74ae61afa044b291db4bfc6126eb8e1cff41af04e744b2b9ce4e957cf66",
+          "bytes": 29278004
+        },
+        "certificate": {
+          "path": "/media/nadya/86bf701c-9a26-47cf-89c1-3a952cb40cc1/coltp_datasets/OPV2V/certificates/10_20/model/clean/gcn.json",
+          "sha256": "c6591fc8cb30cb8f2c8ddf6660645aee632c848a1c401e1cdf84a8588c41ee41",
+          "bytes": 721736
+        },
+        "certificate_source": {
+          "path": "/media/nadya/86bf701c-9a26-47cf-89c1-3a952cb40cc1/coltp_datasets/OPV2V/certificates/10_20/model/clean/gcn.json",
+          "sha256": "c6591fc8cb30cb8f2c8ddf6660645aee632c848a1c401e1cdf84a8588c41ee41",
+          "bytes": 721736
+        }
+      },
+      "grip_plus_plus": {
+        "layout": "scene",
+        "checkpoint": {
+          "path": "checkpoints/OPV2V/10_20/grip_plus_plus_bivariate/best.pth",
+          "sha256": "727c547ebecf52c9c7ba1c9fa684495e0059f2937e390c1dce440853bb906f8a",
+          "bytes": 5534812
+        },
+        "certificate": {
+          "path": "/media/nadya/86bf701c-9a26-47cf-89c1-3a952cb40cc1/coltp_datasets/OPV2V/certificates/10_20/model/clean/grip_plus_plus.json",
+          "sha256": "122955d94a86cb11a2b8314bd0b11dab8c8a76e0433163101424160a63cf0a28",
+          "bytes": 710249
+        },
+        "certificate_source": {
+          "path": "/media/nadya/86bf701c-9a26-47cf-89c1-3a952cb40cc1/coltp_datasets/OPV2V/certificates/10_20/model/clean/grip_plus_plus.json",
+          "sha256": "122955d94a86cb11a2b8314bd0b11dab8c8a76e0433163101424160a63cf0a28",
+          "bytes": 710249
+        }
+      },
+      "lstm": {
+        "layout": "track",
+        "checkpoint": {
+          "path": "checkpoints/OPV2V/10_20/lstm_bivariate_relative/best.pth",
+          "sha256": "666c982839a039f87189a7cdaade3260abbeede143d6131d9551f927b718e0b7",
+          "bytes": 27677812
+        },
+        "certificate": {
+          "path": "/media/nadya/86bf701c-9a26-47cf-89c1-3a952cb40cc1/coltp_datasets/OPV2V/certificates/10_20/model/clean/lstm.json",
+          "sha256": "11f1d37947b15999019c3fdd4602d2f6bc539f17462096d2789cf9db5867f1fe",
+          "bytes": 737510
+        },
+        "certificate_source": {
+          "path": "/media/nadya/86bf701c-9a26-47cf-89c1-3a952cb40cc1/coltp_datasets/OPV2V/certificates/10_20/model/clean/lstm.json",
+          "sha256": "11f1d37947b15999019c3fdd4602d2f6bc539f17462096d2789cf9db5867f1fe",
+          "bytes": 737510
+        }
+      },
+      "transformer": {
+        "layout": "track",
+        "checkpoint": {
+          "path": "checkpoints/OPV2V/10_20/transformer_bivariate/best.pth",
+          "sha256": "f83f39b724b8568457899d75e5668e9b6265632073f825d7224475debd67f4e0",
+          "bytes": 16832450
+        },
+        "certificate": {
+          "path": "/media/nadya/86bf701c-9a26-47cf-89c1-3a952cb40cc1/coltp_datasets/OPV2V/certificates/10_20/model/clean/transformer.json",
+          "sha256": "434451ac9a0d443a75e3d33483518e4b2db03fbe9c923f7690efa72273368daa",
+          "bytes": 695356
+        },
+        "certificate_source": {
+          "path": "/media/nadya/86bf701c-9a26-47cf-89c1-3a952cb40cc1/coltp_datasets/OPV2V/certificates/10_20/model/clean/transformer.json",
+          "sha256": "434451ac9a0d443a75e3d33483518e4b2db03fbe9c923f7690efa72273368daa",
+          "bytes": 695356
+        }
+      }
+    },
+    "obs_20_pred_30": {
+      "gan": {
+        "layout": "track",
+        "checkpoint": {
+          "path": "checkpoints/OPV2V/20_30/gan_bivariate/best.pth",
+          "sha256": "8920224bb78ec8e3639d7a8b9ddf348ba12745f333187fe8c1dad48c93f6e3c3",
+          "bytes": 11533864
+        },
+        "certificate": {
+          "path": "/media/nadya/86bf701c-9a26-47cf-89c1-3a952cb40cc1/coltp_datasets/OPV2V/certificates/20_30/model/clean/gan.json",
+          "sha256": "d602b1183bccb22b0888bdcc333788dd10c42a387445d4cc6056c29254a38ee4",
+          "bytes": 1140726
+        },
+        "certificate_source": {
+          "path": "/media/nadya/86bf701c-9a26-47cf-89c1-3a952cb40cc1/coltp_datasets/OPV2V/certificates/20_30/model/clean/gan.json",
+          "sha256": "d602b1183bccb22b0888bdcc333788dd10c42a387445d4cc6056c29254a38ee4",
+          "bytes": 1140726
+        }
+      },
+      "gat": {
+        "layout": "scene",
+        "checkpoint": {
+          "path": "checkpoints/OPV2V/20_30/gat_bivariate/best.pth",
+          "sha256": "86bae77e0c91e6ff4db20d0202e7448d4fad7437de9e9f68571199d14b5d199f",
+          "bytes": 38766857
+        },
+        "certificate": {
+          "path": "/media/nadya/86bf701c-9a26-47cf-89c1-3a952cb40cc1/coltp_datasets/OPV2V/certificates/20_30/model/clean/gat.json",
+          "sha256": "f612bcff2f00c0d10061e0bef9d999f6d8f3f8d9da2f38845f69c32cac692c43",
+          "bytes": 890373
+        },
+        "certificate_source": {
+          "path": "/media/nadya/86bf701c-9a26-47cf-89c1-3a952cb40cc1/coltp_datasets/OPV2V/certificates/20_30/model/clean/gat.json",
+          "sha256": "f612bcff2f00c0d10061e0bef9d999f6d8f3f8d9da2f38845f69c32cac692c43",
+          "bytes": 890373
+        }
+      },
+      "gcn": {
+        "layout": "scene",
+        "checkpoint": {
+          "path": "checkpoints/OPV2V/20_30/gcn_bivariate/best.pth",
+          "sha256": "4de5fce7adf3e10fab4a49e0b35c4c16c239760aadfa0ca0c70213863b30b926",
+          "bytes": 37173044
+        },
+        "certificate": {
+          "path": "/media/nadya/86bf701c-9a26-47cf-89c1-3a952cb40cc1/coltp_datasets/OPV2V/certificates/20_30/model/clean/gcn.json",
+          "sha256": "a7ff6e0923a0ac89bb6293c06ad1a02b461bd654aa348a50fa00d302a3fc90ae",
+          "bytes": 928689
+        },
+        "certificate_source": {
+          "path": "/media/nadya/86bf701c-9a26-47cf-89c1-3a952cb40cc1/coltp_datasets/OPV2V/certificates/20_30/model/clean/gcn.json",
+          "sha256": "a7ff6e0923a0ac89bb6293c06ad1a02b461bd654aa348a50fa00d302a3fc90ae",
+          "bytes": 928689
+        }
+      },
+      "grip_plus_plus": {
+        "layout": "scene",
+        "checkpoint": {
+          "path": "checkpoints/OPV2V/20_30/grip_plus_plus_bivariate/best.pth",
+          "sha256": "9740e543fe370b1c642fcf8218c8c07ae2511a070453c4aa4575386a9a026641",
+          "bytes": 5534812
+        },
+        "certificate": {
+          "path": "/media/nadya/86bf701c-9a26-47cf-89c1-3a952cb40cc1/coltp_datasets/OPV2V/certificates/20_30/model/clean/grip_plus_plus.json",
+          "sha256": "c0ab1add5a4330288213e332303b4fef4daa7685fbc2434228e14c652c077e95",
+          "bytes": 1251166
+        },
+        "certificate_source": {
+          "path": "/media/nadya/86bf701c-9a26-47cf-89c1-3a952cb40cc1/coltp_datasets/OPV2V/certificates/20_30/model/clean/grip_plus_plus.json",
+          "sha256": "c0ab1add5a4330288213e332303b4fef4daa7685fbc2434228e14c652c077e95",
+          "bytes": 1251166
+        }
+      },
+      "lstm": {
+        "layout": "track",
+        "checkpoint": {
+          "path": "checkpoints/OPV2V/20_30/lstm_bivariate_relative/best.pth",
+          "sha256": "af5647f6cd21d6dc29ced32e723af884a35c12a70c3eb94b61b5ba84969772bb",
+          "bytes": 35572852
+        },
+        "certificate": {
+          "path": "/media/nadya/86bf701c-9a26-47cf-89c1-3a952cb40cc1/coltp_datasets/OPV2V/certificates/20_30/model/clean/lstm.json",
+          "sha256": "c05fc4cd0626564d238c1affca1f42153c5efdaf6f13d02f05444d354b1ad807",
+          "bytes": 1093863
+        },
+        "certificate_source": {
+          "path": "/media/nadya/86bf701c-9a26-47cf-89c1-3a952cb40cc1/coltp_datasets/OPV2V/certificates/20_30/model/clean/lstm.json",
+          "sha256": "c05fc4cd0626564d238c1affca1f42153c5efdaf6f13d02f05444d354b1ad807",
+          "bytes": 1093863
+        }
+      },
+      "transformer": {
+        "layout": "track",
+        "checkpoint": {
+          "path": "checkpoints/OPV2V/20_30/transformer_bivariate/best.pth",
+          "sha256": "0fba320c35db9880b962d3cc27a821cca480c6d7aed0116103620e60a85db4b6",
+          "bytes": 16863170
+        },
+        "certificate": {
+          "path": "/media/nadya/86bf701c-9a26-47cf-89c1-3a952cb40cc1/coltp_datasets/OPV2V/certificates/20_30/model/clean/transformer.json",
+          "sha256": "28ee2f8abad1f33667caa94745d5d590db4f9bcfed94947b4e46aefa4094723b",
+          "bytes": 927123
+        },
+        "certificate_source": {
+          "path": "/media/nadya/86bf701c-9a26-47cf-89c1-3a952cb40cc1/coltp_datasets/OPV2V/certificates/20_30/model/clean/transformer.json",
+          "sha256": "28ee2f8abad1f33667caa94745d5d590db4f9bcfed94947b4e46aefa4094723b",
+          "bytes": 927123
+        }
+      }
+    }
+  },
+  "configs": [
+    {
+      "id": "obs_10_pred_20/config_01",
+      "pair_id": "config_01",
+      "setting": "obs_10_pred_20",
+      "observed_steps": 10,
+      "prediction_steps": 20,
+      "assignment": {
+        "vehicle_1": "grip_plus_plus",
+        "vehicle_2": "lstm"
+      },
+      "ego_vehicle": "vehicle_1",
+      "source_config": "data/configs/OPV2V/experiments/test_v1_10_20/config_02.yaml",
+      "source_config_sha256": "b493db081da9e9cbdf783c5e1d5b75c8835ee41fdd4dd8e12d252d8666c4079d",
+      "status": "generated_not_run",
+      "path": "data/configs/OPV2V/experiments/horizon_v1_v2_5_configs/obs_10_pred_20/config_01.yaml",
+      "sha256": "18510dbdb432d09a636af902a732ceaa9636495218c345cf8b7efa7f5c7f977c",
+      "bytes": 2248
+    },
+    {
+      "id": "obs_10_pred_20/config_02",
+      "pair_id": "config_02",
+      "setting": "obs_10_pred_20",
+      "observed_steps": 10,
+      "prediction_steps": 20,
+      "assignment": {
+        "vehicle_1": "gan",
+        "vehicle_2": "grip_plus_plus"
+      },
+      "ego_vehicle": "vehicle_1",
+      "source_config": "data/configs/OPV2V/experiments/test_v1_10_20/config_03.yaml",
+      "source_config_sha256": "dca8c9ee8a52523fafa5cd6c8bfda0b03acdd653a278701439f5a324940a3918",
+      "status": "generated_not_run",
+      "path": "data/configs/OPV2V/experiments/horizon_v1_v2_5_configs/obs_10_pred_20/config_02.yaml",
+      "sha256": "a3b7720009e2b3a87bb30d88efbbb95c0ff5e074d35559f4be6a50811bb573e3",
+      "bytes": 2236
+    },
+    {
+      "id": "obs_10_pred_20/config_03",
+      "pair_id": "config_03",
+      "setting": "obs_10_pred_20",
+      "observed_steps": 10,
+      "prediction_steps": 20,
+      "assignment": {
+        "vehicle_1": "grip_plus_plus",
+        "vehicle_2": "gcn"
+      },
+      "ego_vehicle": "vehicle_1",
+      "source_config": "data/configs/OPV2V/experiments/test_v1_10_20/config_06.yaml",
+      "source_config_sha256": "6335c80f5a9b382bbb8b0127f3438d90ea763a4457ba1c4b22ad5d4befb0599d",
+      "status": "generated_not_run",
+      "path": "data/configs/OPV2V/experiments/horizon_v1_v2_5_configs/obs_10_pred_20/config_03.yaml",
+      "sha256": "80530a6dfd25daa6edb6866ae119c306d31b7c344d17dd11aa1b3c15c40ad99c",
+      "bytes": 2236
+    },
+    {
+      "id": "obs_10_pred_20/config_04",
+      "pair_id": "config_04",
+      "setting": "obs_10_pred_20",
+      "observed_steps": 10,
+      "prediction_steps": 20,
+      "assignment": {
+        "vehicle_1": "gat",
+        "vehicle_2": "transformer"
+      },
+      "ego_vehicle": "vehicle_1",
+      "source_config": "data/configs/OPV2V/experiments/test_v1_10_20/config_08.yaml",
+      "source_config_sha256": "f8b4a29939aec13e6f2780654197e78278ca11eb2676e7c91c70401a34658eaa",
+      "status": "generated_not_run",
+      "path": "data/configs/OPV2V/experiments/horizon_v1_v2_5_configs/obs_10_pred_20/config_04.yaml",
+      "sha256": "c83eedd198944d3d818ba909d95e5595d90f6a70cc0a3ef39e101e218e54484b",
+      "bytes": 2227
+    },
+    {
+      "id": "obs_10_pred_20/config_05",
+      "pair_id": "config_05",
+      "setting": "obs_10_pred_20",
+      "observed_steps": 10,
+      "prediction_steps": 20,
+      "assignment": {
+        "vehicle_1": "lstm",
+        "vehicle_2": "gat"
+      },
+      "ego_vehicle": "vehicle_1",
+      "source_config": "data/configs/OPV2V/experiments/test_v1_10_20/config_11.yaml",
+      "source_config_sha256": "3aea00135e9ac3c0a4381c0b2a66ab1d19c39914d71e1bc9a9fc3f764d657f12",
+      "status": "generated_not_run",
+      "path": "data/configs/OPV2V/experiments/horizon_v1_v2_5_configs/obs_10_pred_20/config_05.yaml",
+      "sha256": "8bca609b8a680eeeadd36eded28ebe7ad9f8f42fccb5f93bc5df15cef5a6d810",
+      "bytes": 2216
+    },
+    {
+      "id": "obs_20_pred_30/config_01",
+      "pair_id": "config_01",
+      "setting": "obs_20_pred_30",
+      "observed_steps": 20,
+      "prediction_steps": 30,
+      "assignment": {
+        "vehicle_1": "grip_plus_plus",
+        "vehicle_2": "lstm"
+      },
+      "ego_vehicle": "vehicle_1",
+      "source_config": "data/configs/OPV2V/experiments/test_v1_10_20/config_02.yaml",
+      "source_config_sha256": "b493db081da9e9cbdf783c5e1d5b75c8835ee41fdd4dd8e12d252d8666c4079d",
+      "status": "generated_not_run",
+      "path": "data/configs/OPV2V/experiments/horizon_v1_v2_5_configs/obs_20_pred_30/config_01.yaml",
+      "sha256": "bfdee902add63d2c4f56a1b56b77ddd8d82790e9eae3c582e30754fc4b4e0e45",
+      "bytes": 2248
+    },
+    {
+      "id": "obs_20_pred_30/config_02",
+      "pair_id": "config_02",
+      "setting": "obs_20_pred_30",
+      "observed_steps": 20,
+      "prediction_steps": 30,
+      "assignment": {
+        "vehicle_1": "gan",
+        "vehicle_2": "grip_plus_plus"
+      },
+      "ego_vehicle": "vehicle_1",
+      "source_config": "data/configs/OPV2V/experiments/test_v1_10_20/config_03.yaml",
+      "source_config_sha256": "dca8c9ee8a52523fafa5cd6c8bfda0b03acdd653a278701439f5a324940a3918",
+      "status": "generated_not_run",
+      "path": "data/configs/OPV2V/experiments/horizon_v1_v2_5_configs/obs_20_pred_30/config_02.yaml",
+      "sha256": "a6e94b65db89a6f06c06e383402a68f7957b913c064e8d70d98031825ae7782f",
+      "bytes": 2236
+    },
+    {
+      "id": "obs_20_pred_30/config_03",
+      "pair_id": "config_03",
+      "setting": "obs_20_pred_30",
+      "observed_steps": 20,
+      "prediction_steps": 30,
+      "assignment": {
+        "vehicle_1": "grip_plus_plus",
+        "vehicle_2": "gcn"
+      },
+      "ego_vehicle": "vehicle_1",
+      "source_config": "data/configs/OPV2V/experiments/test_v1_10_20/config_06.yaml",
+      "source_config_sha256": "6335c80f5a9b382bbb8b0127f3438d90ea763a4457ba1c4b22ad5d4befb0599d",
+      "status": "generated_not_run",
+      "path": "data/configs/OPV2V/experiments/horizon_v1_v2_5_configs/obs_20_pred_30/config_03.yaml",
+      "sha256": "65b1f2728c6f860c101d6e3ac1d58419ef61564f3d5bebb83c362bd3f461e7b1",
+      "bytes": 2236
+    },
+    {
+      "id": "obs_20_pred_30/config_04",
+      "pair_id": "config_04",
+      "setting": "obs_20_pred_30",
+      "observed_steps": 20,
+      "prediction_steps": 30,
+      "assignment": {
+        "vehicle_1": "gat",
+        "vehicle_2": "transformer"
+      },
+      "ego_vehicle": "vehicle_1",
+      "source_config": "data/configs/OPV2V/experiments/test_v1_10_20/config_08.yaml",
+      "source_config_sha256": "f8b4a29939aec13e6f2780654197e78278ca11eb2676e7c91c70401a34658eaa",
+      "status": "generated_not_run",
+      "path": "data/configs/OPV2V/experiments/horizon_v1_v2_5_configs/obs_20_pred_30/config_04.yaml",
+      "sha256": "81cb63d042a5bf419c613c805a0e897662b549b3ce38ecb37b60305f6733e909",
+      "bytes": 2227
+    },
+    {
+      "id": "obs_20_pred_30/config_05",
+      "pair_id": "config_05",
+      "setting": "obs_20_pred_30",
+      "observed_steps": 20,
+      "prediction_steps": 30,
+      "assignment": {
+        "vehicle_1": "lstm",
+        "vehicle_2": "gat"
+      },
+      "ego_vehicle": "vehicle_1",
+      "source_config": "data/configs/OPV2V/experiments/test_v1_10_20/config_11.yaml",
+      "source_config_sha256": "3aea00135e9ac3c0a4381c0b2a66ab1d19c39914d71e1bc9a9fc3f764d657f12",
+      "status": "generated_not_run",
+      "path": "data/configs/OPV2V/experiments/horizon_v1_v2_5_configs/obs_20_pred_30/config_05.yaml",
+      "sha256": "0450de36bcb628eaa236c76f8bf8331806f17be02aa7ba767e851d2653b21018",
+      "bytes": 2216
+    }
+  ],
+  "environment": {
+    "python": "3.8.20",
+    "python_implementation": "CPython",
+    "reference_environment_source": "data/configs/OPV2V/experiments/test_v1_10_20/experiment.json"
+  },
+  "certificate_copy_policy": "Reference byte-identical certificates in shared physical dataset storage; no bundle copies. Embedded fitting provenance is preserved.",
+  "reporting_status": "Runtime configs prepared; full-future versus partial-future reporting policy remains a separate discussion before evaluation.",
+  "execution": {
+    "started": false,
+    "run_count": 0,
+    "resources": {
+      "physical_gpu": 1,
+      "logical_device": "cuda:0",
+      "cpu_cores": 1,
+      "numerical_threads": 1,
+      "allocation_limit_bytes": 3221225472,
+      "rss_stop_bytes": 3758096384,
+      "torch_gpu_allocator_fraction": 0.25
+    },
+    "legacy_runner": "tests/run_opv2v_table.py validates five vehicles at 10/20 and must not be used for this two-vehicle bundle",
+    "runner_status": "Dedicated paired-horizon execution and per-forecast recording will be prepared when execution is requested"
+  },
+  "storage_path_migration": {
+    "date": "2026-11-13",
+    "reason": "Use the dataset detection folders directly; remove local detection aliases.",
+    "previous_manifest": {
+      "path": ".archive/2026-11-13_detection_paths/before/data/configs/OPV2V/experiments/horizon_v1_v2_5_configs/experiment.json",
+      "sha256": "0838987ea21720763555352c56fbd3ccf3def6598797f272e6f486701a0b7fe4",
+      "bytes": 31101
+    },
+    "change_scope": "Detection directory strings and dependent current configuration/source identities only.",
+    "completed_run_provenance": "Prior execution manifests and results retain their recorded identities; reruns require fresh output directories."
+  },
+  "certificate_implementation_revision": {
+    "date": "2026-11-13",
+    "supported_method": "motion_covariance",
+    "estimator_module": "calibration/motion_cov_certificate.py",
+    "archived_source_manifest": {
+      "path": ".archive/2026-11-13_single_certificate/before/data/configs/OPV2V/experiments/horizon_v1_v2_5_configs/experiment.json",
+      "sha256": "784f91aa78a063bf5bea7bb33c6af17d74297b61adce1fafbde809351bfba2a1",
+      "bytes": 31783
+    },
+    "behavior": "Retire other certificate methods; preserve current motion/covariance fitting and runtime calculations.",
+    "fitted_certificate_json_modified": false,
+    "completed_results": "Original recorded source/configuration identities retained; use fresh output directories for reruns."
+  },
+  "certificate_diagnostics_removal": {
+    "date": "2026-11-13",
+    "removed_module": "calibration/metrics.py",
+    "removed_command": "calibration.certificate evaluate",
+    "fitting_and_runtime_unchanged": true,
+    "previous_manifest": {
+      "path": ".archive/2026-11-13_remove_calibration_metrics/before/data/configs/OPV2V/experiments/horizon_v1_v2_5_configs/experiment.json",
+      "sha256": "95917d1499ec80cc4c4586829587c2d3bf0afe1282de544a06708f9f19e17add",
+      "bytes": 32613
+    },
+    "completed_results": "Original provenance retained; reruns require fresh output directories."
+  },
+  "certificate_package_flattening": {
+    "date": "2026-11-13",
+    "module": "calibration/motion_cov_certificate.py",
+    "helpers_included": true,
+    "fitting_and_runtime_calculations_unchanged": true,
+    "sparse_matrix_import": "Loaded only when fitting; runtime motion imports remain NumPy-only.",
+    "previous_manifest": {
+      "path": ".archive/2026-11-13_flatten_certificate/before/data/configs/OPV2V/experiments/horizon_v1_v2_5_configs/experiment.json",
+      "sha256": "bfda15acfa95c2a3e32e3465515175e9ab683ab6e09c89b485cb524e1e43670f",
+      "bytes": 33212
+    },
+    "completed_results": "Original provenance retained; reruns require fresh output directories."
+  },
+  "certificate_filename_revision": {
+    "date": "2026-11-16",
+    "renamed_modules": {
+      "calibration/certificate.py": "calibration/create_certificate.py",
+      "calibration/runtime.py": "calibration/lookup.py"
+    },
+    "behavior_unchanged": true,
+    "previous_manifest": {
+      "path": ".archive/2026-11-16_certificate_filenames/before/data/configs/OPV2V/experiments/horizon_v1_v2_5_configs/experiment.json",
+      "sha256": "9edb8902509f95d6406117ccfe3c257c26c580162ad60ecf3ab9dc1f20c832e1",
+      "bytes": 33824
+    },
+    "completed_results": "Original provenance retained; use fresh output directories for reruns."
+  },
+  "gaussian_module_revision": {
+    "date": "2026-11-16",
+    "module": "calibration/data/gaussian.py",
+    "combined_sources": [
+      "calibration/data/history_errors.py",
+      "calibration/data/history_noise.py"
+    ],
+    "behavior_unchanged": true,
+    "previous_manifest": {
+      "path": ".archive/2026-11-16_gaussian_module/before/data/configs/OPV2V/experiments/horizon_v1_v2_5_configs/experiment.json",
+      "sha256": "2bf7447b5ba53f86ac98e6a0c5cc2fb6b4377772dabedcf14840ba0af3cace25",
+      "bytes": 34459
+    },
+    "completed_results": "Original provenance retained; use fresh output directories for reruns."
+  },
+  "calibration_loader_revision": {
+    "date": "2026-11-16",
+    "loader": "calibration/data/load_calibration_set.py",
+    "prediction_execution": "calibration/create_certificate.py",
+    "behavior_unchanged": true,
+    "previous_manifest": {
+      "path": ".archive/2026-11-16_calibration_loader/before/data/configs/OPV2V/experiments/horizon_v1_v2_5_configs/experiment.json",
+      "sha256": "8f40a1d1eccdbe56947351e744eb629bcdb18a0336306134660f0d7d4974b456",
+      "bytes": 35087
+    },
+    "completed_results": "Original provenance retained; use fresh output directories for reruns."
+  },
+  "gt_cov_fitting_revision": {
+    "date": "2026-11-16",
+    "new_module": "calibration/gt_cov_certificate.py",
+    "covariance_sources": [
+      "model",
+      "gt"
+    ],
+    "default_covariance_source": "model",
+    "evaluation_wiring_modified": false,
+    "existing_estimator_modified": false,
+    "previous_manifest": {
+      "path": ".archive/2026-11-16_gt_cov_fitting/before/data/configs/OPV2V/experiments/horizon_v1_v2_5_configs/experiment.json",
+      "sha256": "eec602433360eacb4884ac9f26acb83cea777599d548b0467db0f45d830c8bb7",
+      "bytes": 35679
+    },
+    "completed_results": "Original provenance retained; use fresh output directories for reruns."
+  },
+  "certificate_storage_migration": {
+    "date": "2026-11-16",
+    "dataset_root": "/media/nadya/86bf701c-9a26-47cf-89c1-3a952cb40cc1/coltp_datasets",
+    "registry": "/media/nadya/86bf701c-9a26-47cf-89c1-3a952cb40cc1/coltp_datasets/certificates/index.json",
+    "certificate_bytes_unchanged": true,
+    "absolute_certificate_paths": true,
+    "no_local_certificate_copies": true,
+    "previous_manifest": {
+      "path": ".archive/2026-11-16_certificate_storage/before/data/configs/OPV2V/experiments/horizon_v1_v2_5_configs/experiment.json",
+      "sha256": "4dd60d832ad55ebfcfc3ba17101ca67531c5f8d2adf7ab0c59cb0c5cd08a1eb6",
+      "bytes": 36349
+    },
+    "completed_results": "Recorded original source/configuration provenance retained; use fresh output directories for reruns."
+  }
+}

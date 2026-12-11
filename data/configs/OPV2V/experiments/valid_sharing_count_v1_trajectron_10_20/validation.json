@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "status": "passed",
+  "configs_verified": 7,
+  "parser_validation": [
+    {
+      "id": "sharing_00",
+      "status": "passed",
+      "vehicles": 1
+    },
+    {
+      "id": "sharing_01",
+      "status": "passed",
+      "vehicles": 2
+    },
+    {
+      "id": "sharing_02",
+      "status": "passed",
+      "vehicles": 3
+    },
+    {
+      "id": "sharing_03",
+      "status": "passed",
+      "vehicles": 4
+    },
+    {
+      "id": "sharing_04",
+      "status": "passed",
+      "vehicles": 5
+    },
+    {
+      "id": "sharing_05",
+      "status": "passed",
+      "vehicles": 6
+    },
+    {
+      "id": "sharing_06",
+      "status": "passed",
+      "vehicles": 7
+    }
+  ],
+  "homogeneous_predictor": "trajectron_plus_plus",
+  "native_observed_steps": 10,
+  "native_forecast_steps": 20,
+  "certificate_copied_byte_identically": true,
+  "usable_certificate_profiles": 120,
+  "certificate_fit_validation_scenes_disjoint": true,
+  "predictor_training_disjointness_claim_added": false,
+  "scenes_verified": 9,
+  "exact_count_scene_counts": [
+    9,
+    9,
+    4,
+    3,
+    3,
+    2,
+    2
+  ],
+  "physical_agent_order_and_all_frames_verified": true,
+  "detector_frame_coverage_verified": true,
+  "inventory": {
+    "path": "data/configs/OPV2V/experiments/valid_sharing_count_v1_trajectron_10_20/dataset_inventory.json",
+    "sha256": "9eeb2769f666c7ff181d3992eb1be88672ff1466727fbcf83d34eccc77b36cb2",
+    "bytes": 250126
+  },
+  "manifest": {
+    "path": "data/configs/OPV2V/experiments/valid_sharing_count_v1_trajectron_10_20/experiment.json",
+    "sha256": "84a2632fb119ce39e6c02692466fa695b97562c24d83812b3b303e17cf9a1bca",
+    "bytes": 14496
+  },
+  "cpu_affinity": [
+    0
+  ],
+  "allocation_limit_bytes": 3221225472,
+  "observed_peak_rss_bytes": 621932544,
+  "model_inference_performed": false,
+  "experiments_started": false,
+  "torch_imported": false
+}

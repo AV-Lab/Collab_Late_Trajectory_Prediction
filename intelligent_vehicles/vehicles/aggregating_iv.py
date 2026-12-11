@@ -16,7 +16,6 @@ from intelligent_vehicles.fusion.linear_fusion import LinearFusion
 from intelligent_vehicles.fusion.alignment import PredictionTimeAligner
 from intelligent_vehicles.objectstore.geometry import point_in_rotated_bev_box
 from evaluation.paths import RUNTIME_TMP_DIR
-from contextlib import ExitStack
 from copy import deepcopy
 import time
 
@@ -77,7 +76,6 @@ class AggregatingIV(BasicIV):
             self.category_s_enabled
             and local_config["type"] in ("gp", "gp_vector")
             and local_config["type"] == shared_config["type"]
-            and local_config.get("workers", 1) == shared_config.get("workers", 1)
         )
         self.fusers = {
             "category_l": local_fuser,
@@ -107,36 +105,22 @@ class AggregatingIV(BasicIV):
             self._listener.stop_in_background()
         except Exception:
             pass
-        finally:
-            with ExitStack() as cleanup:
-                for fuser in dict.fromkeys(self.fusers.values()):
-                    close_fuser = getattr(fuser, "close", None)
-                    if callable(close_fuser):
-                        cleanup.callback(close_fuser)
 
     def _create_fuser(self, config):
         if config["type"] == "gp":
             return GPFuser()
         if config["type"] == "gp_vector":
-            return GPFuserVector(workers=config.get("workers", 1))
+            return GPFuserVector()
         if config["type"] == "linear_fusion":
-            if self.certificate is None and getattr(self, "gt_control_mode", None) != "exact-risk":
+            if (self.certificate is None and getattr(self, "risk_input", "model_cov") != "gt_risk"
+                    and getattr(self, "gt_control_mode", None) != "exact-risk"):
                 raise ValueError("Linear fusion requires this vehicle's local certificate.")
             return LinearFusion(ego_source_id=self.name,
-                                gate_ratio=config.get("gate_ratio", 1.0),
-                                cap=config.get("cap"),
-                                max_mean_cov_trace_m2=config.get("max_mean_cov_trace_m2"))
-        if config["type"] == "linear_fusion_cross":
-            from intelligent_vehicles.fusion.linear_fusion_cross import LinearFusionCross
-
-            if self.certificate is None and getattr(self, "gt_control_mode", None) != "exact-risk":
-                raise ValueError("Linear fusion requires this vehicle's local certificate.")
-            return LinearFusionCross(ego_source_id=self.name,
-                                     gate_ratio=config.get("gate_ratio", 1.0))
+                                gate_ratio=config.get("gate_ratio", 1.0))
         raise ValueError(f"Unsupported fusion type: {config['type']}")
 
     def fuse_pools(self, ego_ts, pools):
-        """Time complete category batches, including worker dispatch and wait."""
+        """Time each complete category fusion batch."""
         fused = {}
         self._fusion_runtime = {}
         for category, node_type in (("category_l", 1), ("category_s", 2)):
@@ -154,7 +138,7 @@ class AggregatingIV(BasicIV):
                 "fusion_ms": (time.perf_counter() - start) * 1000.0,
                 "candidate_nodes": sum(bool(values[2]) for values in selected.values()),
                 "fused_nodes": len(outputs),
-                "workers": getattr(fuser, "workers", 1),
+                "workers": 1,
             }
             fused.update(outputs)
         return {node_id: fused[node_id] for node_id in pools if node_id in fused}
@@ -189,6 +173,8 @@ class AggregatingIV(BasicIV):
                  for node_id, values in self.prediction_map.extract_pools().items()
                  if values[3] == 1 or (values[3] == 2 and getattr(self, "category_s_enabled", True))}
 
+        self._annotate_gt_risk_pools(pools, pred_ts_ms)
+
         # Preserve the supplied inputs for evaluation before clearing pools.
         fusion_inputs = {node_id: deepcopy(values[2])
                          for node_id, values in pools.items() if values[2]}
@@ -217,6 +203,55 @@ class AggregatingIV(BasicIV):
 
         self._record_runtime(individual_ms, collaborative_ms, fusion_ms, fused_nodes, self._fusion_runtime)
         return predictions
+
+    def _annotate_gt_risk_pools(self, pools, pred_ts_ms):
+        """Set exact risks on receiver-aligned L inputs, using their common GT."""
+        local_exact = getattr(self, "risk_input", "model_cov") == "gt_risk"
+        candidates = {
+            node_id: values for node_id, values in pools.items()
+            if values[3] == 1 and (local_exact or any(
+                packet.get("risk_input", "model_cov") == "gt_risk" for packet in values[2]))
+        }
+        if not candidates:
+            return
+        predictions = [prediction
+                       for prediction in self.prediction_map.extract_predictions(category_II_nodes=False)
+                       if prediction["timestamp"] == pred_ts_ms]
+        identities = self._match_predictions_to_gt(predictions)
+        for node_id, (origin, ego, packets, _) in candidates.items():
+            forecasts = []
+            if local_exact:
+                times = sorted(ego["pred"])
+                forecasts.append((ego, times, [ego["pred"][t] for t in times], origin, True))
+            for packet in packets:
+                if packet.get("risk_input", "model_cov") == "gt_risk":
+                    forecasts.append((packet, packet["t"], packet["xy"], packet["origin_ms"], False))
+            required = sorted({base + int(round(float(t) * 1000.0))
+                               for _, times, _, base, _ in forecasts for t in times})
+            gt_id = identities.get(node_id)
+            targets = (self.loader.ground_truth_positions(gt_id, required, pred_ts_ms)
+                       if gt_id is not None else {})
+            for forecast, times, means, base, local in forecasts:
+                absolute = [base + int(round(float(t) * 1000.0)) for t in times]
+                bounds = [None] * len(times)
+                available = [index for index, t in enumerate(absolute) if t in targets]
+                if available and len(means) == len(times):
+                    try:
+                        exact = self._compute_gt_risk_bounds(
+                            [means[index] for index in available],
+                            [targets[absolute[index]] for index in available],
+                        )
+                    except (ValueError, TypeError, OverflowError):
+                        exact = [None] * len(available)
+                    for index, selected in zip(available, exact):
+                        bounds[index] = selected
+                forecast.update(
+                    bounds=dict(zip(times, bounds)) if local else bounds,
+                    risk_input="gt_risk", risk_unit="m2", motion_tag=None,
+                    certificate_id=None, certificate_method=None,
+                )
+                if not local:
+                    forecast["method"] = None
 
     def _record_runtime(self, individual_ms, collaborative_ms, fusion_ms, fused_nodes, category_runtime):
         """Append measured category costs and candidate/output counts per frame."""

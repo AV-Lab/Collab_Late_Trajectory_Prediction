@@ -196,7 +196,7 @@ class LinearGTControlExperiment:
 
     def __init__(self, mode, ego_vehicle, prediction_horizon, certificates=None,
                  target_lookup=None, gate_ratio=1.0):
-        from intelligent_vehicles.fusion.linear_fusion_cross import LinearFusionCross
+        from intelligent_vehicles.fusion.linear_fusion import LinearFusion
 
         if mode not in ("exact-risk", "covariance"):
             raise ValueError("Unknown linear GT control mode.")
@@ -207,7 +207,7 @@ class LinearGTControlExperiment:
         self.prediction_horizon = prediction_horizon
         self.certificates = dict(certificates or {})
         self.target_lookup = target_lookup
-        self.fuser = LinearFusionCross(ego_vehicle, gate_ratio=gate_ratio)
+        self.fuser = LinearFusion(ego_vehicle, gate_ratio=gate_ratio)
         self._frame, self._scenario = None, None
         self._totals = {}
 

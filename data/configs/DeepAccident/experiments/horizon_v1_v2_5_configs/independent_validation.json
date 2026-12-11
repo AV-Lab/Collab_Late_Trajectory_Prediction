@@ -1,0 +1,332 @@
+{
+  "schema_version": 1,
+  "status": "passed",
+  "audited_at": "2026-11-12T11:43:35.513966+00:00",
+  "purpose": "Independent DeepAccident horizon configuration audit without model loading or inference",
+  "experiment": {
+    "path": "/home/nadya/projects/COLTP/data/configs/DeepAccident/experiments/horizon_v1_v2_5_configs/experiment.json",
+    "sha256": "57754e420c5a412fe5c346e5ebb2b5394fc9bc6f19f1db5816b016712716d2ba",
+    "bytes": 48697
+  },
+  "validation": {
+    "path": "/home/nadya/projects/COLTP/data/configs/DeepAccident/experiments/horizon_v1_v2_5_configs/validation.json",
+    "sha256": "2ff3845765bf6f4723af2e6f2e7dbd95b83949549ab05445f6f6f757fd7bac21",
+    "bytes": 10825
+  },
+  "configuration_count": 10,
+  "certificate_checkpoint_pairs_verified": 12,
+  "selection": {
+    "seed": 42,
+    "draw": [
+      1,
+      0,
+      4,
+      9,
+      6
+    ],
+    "display_order": [
+      0,
+      1,
+      4,
+      6,
+      9
+    ],
+    "reused_frozen_opv2v_selection": true,
+    "pairs": [
+      {
+        "vehicle_1": "grip_plus_plus",
+        "vehicle_2": "lstm"
+      },
+      {
+        "vehicle_1": "gan",
+        "vehicle_2": "grip_plus_plus"
+      },
+      {
+        "vehicle_1": "grip_plus_plus",
+        "vehicle_2": "gcn"
+      },
+      {
+        "vehicle_1": "gat",
+        "vehicle_2": "transformer"
+      },
+      {
+        "vehicle_1": "lstm",
+        "vehicle_2": "gat"
+      }
+    ]
+  },
+  "physical_slots": {
+    "ordered": [
+      "vehicle_1",
+      "vehicle_2"
+    ],
+    "vehicle_1": "ego_vehicle",
+    "vehicle_2": "ego_vehicle_behind"
+  },
+  "previous_deepaccident_runtime_preserved": true,
+  "opv2v_runtime_matches_after_dataset_paths_reflection_and_native_artifact_changes": true,
+  "scenes_verified": 101,
+  "saved_detection_scene_directories_verified": 202,
+  "configs": [
+    {
+      "path": "data/configs/DeepAccident/experiments/horizon_v1_v2_5_configs/obs_10_pred_20/config_01.yaml",
+      "sha256": "6597566718c5f66ee98775d5d0c9b31a1fc6127bc25e6967c0008d42c61866c2",
+      "parser": "passed",
+      "pair": {
+        "vehicle_1": "grip_plus_plus",
+        "vehicle_2": "lstm"
+      },
+      "observed_steps": 10,
+      "prediction_steps": 20,
+      "ordered_physical_slots": true,
+      "previous_runtime_preserved": true
+    },
+    {
+      "path": "data/configs/DeepAccident/experiments/horizon_v1_v2_5_configs/obs_10_pred_20/config_02.yaml",
+      "sha256": "8b64da179140a8fdcfd5dfc24eeacdce7c14c07ed93ed7c4dc2a8ff68a5b9283",
+      "parser": "passed",
+      "pair": {
+        "vehicle_1": "gan",
+        "vehicle_2": "grip_plus_plus"
+      },
+      "observed_steps": 10,
+      "prediction_steps": 20,
+      "ordered_physical_slots": true,
+      "previous_runtime_preserved": true
+    },
+    {
+      "path": "data/configs/DeepAccident/experiments/horizon_v1_v2_5_configs/obs_10_pred_20/config_03.yaml",
+      "sha256": "46b1ed07bc340f86bcbbd78daf207ae6537f8e4bae07f25f937a980f34e2dd14",
+      "parser": "passed",
+      "pair": {
+        "vehicle_1": "grip_plus_plus",
+        "vehicle_2": "gcn"
+      },
+      "observed_steps": 10,
+      "prediction_steps": 20,
+      "ordered_physical_slots": true,
+      "previous_runtime_preserved": true
+    },
+    {
+      "path": "data/configs/DeepAccident/experiments/horizon_v1_v2_5_configs/obs_10_pred_20/config_04.yaml",
+      "sha256": "e69fff91d098610a516867cd1c088edf7fa550ee258b8fbececed79a1863535b",
+      "parser": "passed",
+      "pair": {
+        "vehicle_1": "gat",
+        "vehicle_2": "transformer"
+      },
+      "observed_steps": 10,
+      "prediction_steps": 20,
+      "ordered_physical_slots": true,
+      "previous_runtime_preserved": true
+    },
+    {
+      "path": "data/configs/DeepAccident/experiments/horizon_v1_v2_5_configs/obs_10_pred_20/config_05.yaml",
+      "sha256": "f244649bd118a55ba1b3b940f72b843d19848449413f8ca88e9f1581c9170ece",
+      "parser": "passed",
+      "pair": {
+        "vehicle_1": "lstm",
+        "vehicle_2": "gat"
+      },
+      "observed_steps": 10,
+      "prediction_steps": 20,
+      "ordered_physical_slots": true,
+      "previous_runtime_preserved": true
+    },
+    {
+      "path": "data/configs/DeepAccident/experiments/horizon_v1_v2_5_configs/obs_20_pred_30/config_01.yaml",
+      "sha256": "5d7445599b9d77d0c918db802249fc9da3e0165ced599a1daada34053306a063",
+      "parser": "passed",
+      "pair": {
+        "vehicle_1": "grip_plus_plus",
+        "vehicle_2": "lstm"
+      },
+      "observed_steps": 20,
+      "prediction_steps": 30,
+      "ordered_physical_slots": true,
+      "previous_runtime_preserved": true
+    },
+    {
+      "path": "data/configs/DeepAccident/experiments/horizon_v1_v2_5_configs/obs_20_pred_30/config_02.yaml",
+      "sha256": "b9b29bda19fea180400ccccf55b4bd894d5b9f01ac88be9e7547b3cb9e8826ca",
+      "parser": "passed",
+      "pair": {
+        "vehicle_1": "gan",
+        "vehicle_2": "grip_plus_plus"
+      },
+      "observed_steps": 20,
+      "prediction_steps": 30,
+      "ordered_physical_slots": true,
+      "previous_runtime_preserved": true
+    },
+    {
+      "path": "data/configs/DeepAccident/experiments/horizon_v1_v2_5_configs/obs_20_pred_30/config_03.yaml",
+      "sha256": "b0a1128af481abbd2fc8a6961051a1a603f0accd4356ed774c1597b1b86aa886",
+      "parser": "passed",
+      "pair": {
+        "vehicle_1": "grip_plus_plus",
+        "vehicle_2": "gcn"
+      },
+      "observed_steps": 20,
+      "prediction_steps": 30,
+      "ordered_physical_slots": true,
+      "previous_runtime_preserved": true
+    },
+    {
+      "path": "data/configs/DeepAccident/experiments/horizon_v1_v2_5_configs/obs_20_pred_30/config_04.yaml",
+      "sha256": "612537d4cb873082c51d9c21cad2fe6cd7b7503da72345cf16d471381229f7ca",
+      "parser": "passed",
+      "pair": {
+        "vehicle_1": "gat",
+        "vehicle_2": "transformer"
+      },
+      "observed_steps": 20,
+      "prediction_steps": 30,
+      "ordered_physical_slots": true,
+      "previous_runtime_preserved": true
+    },
+    {
+      "path": "data/configs/DeepAccident/experiments/horizon_v1_v2_5_configs/obs_20_pred_30/config_05.yaml",
+      "sha256": "be23a37adb3e1b6cc130aa041c910fc69d31d7bf9c2c0e841b5338d67a8fa5aa",
+      "parser": "passed",
+      "pair": {
+        "vehicle_1": "lstm",
+        "vehicle_2": "gat"
+      },
+      "observed_steps": 20,
+      "prediction_steps": 30,
+      "ordered_physical_slots": true,
+      "previous_runtime_preserved": true
+    }
+  ],
+  "native_certificates": [
+    {
+      "setting": "obs_10_pred_20",
+      "model": "gan",
+      "layout": "track",
+      "obs_len": 10,
+      "pred_len": 20,
+      "checkpoint_sha256": "bbde733e708c351d24372abab15c95fd1207ae44d5667f3adba742c359fabf5f",
+      "certificate_sha256": "581744b3631e7395d4abbc1e5d814611e8869dad9bff360434bbc7a45d1a9767",
+      "usable_profiles": 700
+    },
+    {
+      "setting": "obs_10_pred_20",
+      "model": "gat",
+      "layout": "scene",
+      "obs_len": 10,
+      "pred_len": 20,
+      "checkpoint_sha256": "6ad7337b023475d8b1dcebe00da8ff5ed1abccbad94b354623a5d56b2634b33f",
+      "certificate_sha256": "d12fa50801aaeea140b5b62fb2f6e0aaf44844e251e2e7b0b8ab36b02c615711",
+      "usable_profiles": 480
+    },
+    {
+      "setting": "obs_10_pred_20",
+      "model": "gcn",
+      "layout": "scene",
+      "obs_len": 10,
+      "pred_len": 20,
+      "checkpoint_sha256": "5aa14a0c38e91c573005ebf5051cbb4be16815e2927d0cf28b6516ab57b2c553",
+      "certificate_sha256": "f2309a8bba32f4ab92166d2325de4e0b7360ca37f8b54e26e7fa115f7d995d2a",
+      "usable_profiles": 520
+    },
+    {
+      "setting": "obs_10_pred_20",
+      "model": "grip_plus_plus",
+      "layout": "scene",
+      "obs_len": 10,
+      "pred_len": 20,
+      "checkpoint_sha256": "1576239bd7c29520b44c81a0d2275e5ee245adbc873228e0a104630435551d4f",
+      "certificate_sha256": "9eb7d2eb624992d49de23f660206a6cc7d0c6b84df6a660eeaa9b73e476cc097",
+      "usable_profiles": 460
+    },
+    {
+      "setting": "obs_10_pred_20",
+      "model": "lstm",
+      "layout": "track",
+      "obs_len": 10,
+      "pred_len": 20,
+      "checkpoint_sha256": "e0837fa354c148e68e5b574cc39b5f32e6fb630552c058a5cb860f12d9a200f6",
+      "certificate_sha256": "0bd0110c8a278c8adc0828e7e51f90f0e72fd59430ef47782e6e1c9d4824bfcd",
+      "usable_profiles": 500
+    },
+    {
+      "setting": "obs_10_pred_20",
+      "model": "transformer",
+      "layout": "track",
+      "obs_len": 10,
+      "pred_len": 20,
+      "checkpoint_sha256": "266a28cfe6e6c4eb7b4599c1d000194c100578af3f26b7c9b4b9397ccb8ac116",
+      "certificate_sha256": "27e7303a67656a99fd1b54d58d0e1adf629ae42f356511b06e95e24994bef663",
+      "usable_profiles": 480
+    },
+    {
+      "setting": "obs_20_pred_30",
+      "model": "gan",
+      "layout": "track",
+      "obs_len": 20,
+      "pred_len": 30,
+      "checkpoint_sha256": "54cc4aa4b97627f45c753d4325bece5565dd693b3c98b2f6d14485736bba13d5",
+      "certificate_sha256": "2baf79136e0187e5453983bc91c9d3288bfb1554f904e2208cefa81db86b5923",
+      "usable_profiles": 900
+    },
+    {
+      "setting": "obs_20_pred_30",
+      "model": "gat",
+      "layout": "scene",
+      "obs_len": 20,
+      "pred_len": 30,
+      "checkpoint_sha256": "5dc77730458907df200c79e800a8bbc23131b370edb9244e7b5a5b06c161e823",
+      "certificate_sha256": "2425a887194e163181d5f93732ab1f53dedb97739a149b436323d131dc8d6317",
+      "usable_profiles": 870
+    },
+    {
+      "setting": "obs_20_pred_30",
+      "model": "gcn",
+      "layout": "scene",
+      "obs_len": 20,
+      "pred_len": 30,
+      "checkpoint_sha256": "a2a05bb20f8619c51569b37ff1ed5f3d94b012c2483386ca6762f555d05704d0",
+      "certificate_sha256": "a1cd4a3c73a99657386a112115de77eaee2dd4018a3360575885833bfc518674",
+      "usable_profiles": 900
+    },
+    {
+      "setting": "obs_20_pred_30",
+      "model": "grip_plus_plus",
+      "layout": "scene",
+      "obs_len": 20,
+      "pred_len": 30,
+      "checkpoint_sha256": "bd0896973e9fe8a295c57b5c0378e0be930cead18e56a76dd567c365619b55a5",
+      "certificate_sha256": "a75651e618b2444821c939bdb030b914095939d86cb1fbb97b2ec207d0569fd1",
+      "usable_profiles": 840
+    },
+    {
+      "setting": "obs_20_pred_30",
+      "model": "lstm",
+      "layout": "track",
+      "obs_len": 20,
+      "pred_len": 30,
+      "checkpoint_sha256": "ed678933ed0962f071cc4c2919ccb9e51c30ccb6b0cabe1e220ef7261c63d265",
+      "certificate_sha256": "9968332950bc25361b21f450ac5fe7b75555637c438178a6126300b2c715c9da",
+      "usable_profiles": 870
+    },
+    {
+      "setting": "obs_20_pred_30",
+      "model": "transformer",
+      "layout": "track",
+      "obs_len": 20,
+      "pred_len": 30,
+      "checkpoint_sha256": "8416b0a949250ef2ac9ff5ee2afd9833aa31f542e9d8fa928597df62eb948ca4",
+      "certificate_sha256": "5810b44bb480782913c89192f00b8a7c0f37b92b099dd68b45e41b4daf009ed7",
+      "usable_profiles": 900
+    }
+  ],
+  "certificate_fit_audit": {
+    "path": "/home/nadya/projects/COLTP/outputs/deepaccident_20_30_certificates_20261112/independent_validation.json",
+    "sha256": "6ea41057d26b29b00e2dd93ed325acfa11b046bca6da8bda1b114a76cea2038b",
+    "bytes": 11742
+  },
+  "model_inference_performed": false,
+  "experiments_started": false,
+  "torch_imported": false
+}

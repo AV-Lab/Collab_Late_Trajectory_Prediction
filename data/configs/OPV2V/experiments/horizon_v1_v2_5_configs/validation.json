@@ -1,0 +1,117 @@
+{
+  "status": "passed",
+  "prepared_utc_date": "2026-11-12",
+  "configs_verified": 10,
+  "pairs_verified": 5,
+  "random_selection_verified": true,
+  "selection_seed": 42,
+  "without_replacement": true,
+  "selected_source_configs": [
+    "config_02",
+    "config_03",
+    "config_06",
+    "config_08",
+    "config_11"
+  ],
+  "certificate_files_verified": 12,
+  "checkpoint_hashes_verified": 12,
+  "certificate_checkpoint_timing_and_layout_verified": true,
+  "certificate_copies_byte_identical": true,
+  "all_runtime_paths_repository_relative": true,
+  "identical_perception_communication_and_gates": true,
+  "only_two_physical_vehicles": true,
+  "ego": "vehicle_1",
+  "sole_sharing_vehicle": "vehicle_2",
+  "parser_validation": [
+    {
+      "config": "data/configs/OPV2V/experiments/horizon_v1_v2_5_configs/obs_10_pred_20/config_01.yaml",
+      "status": "passed",
+      "vehicles": 2,
+      "observed_steps": 10,
+      "prediction_steps": 20
+    },
+    {
+      "config": "data/configs/OPV2V/experiments/horizon_v1_v2_5_configs/obs_10_pred_20/config_02.yaml",
+      "status": "passed",
+      "vehicles": 2,
+      "observed_steps": 10,
+      "prediction_steps": 20
+    },
+    {
+      "config": "data/configs/OPV2V/experiments/horizon_v1_v2_5_configs/obs_10_pred_20/config_03.yaml",
+      "status": "passed",
+      "vehicles": 2,
+      "observed_steps": 10,
+      "prediction_steps": 20
+    },
+    {
+      "config": "data/configs/OPV2V/experiments/horizon_v1_v2_5_configs/obs_10_pred_20/config_04.yaml",
+      "status": "passed",
+      "vehicles": 2,
+      "observed_steps": 10,
+      "prediction_steps": 20
+    },
+    {
+      "config": "data/configs/OPV2V/experiments/horizon_v1_v2_5_configs/obs_10_pred_20/config_05.yaml",
+      "status": "passed",
+      "vehicles": 2,
+      "observed_steps": 10,
+      "prediction_steps": 20
+    },
+    {
+      "config": "data/configs/OPV2V/experiments/horizon_v1_v2_5_configs/obs_20_pred_30/config_01.yaml",
+      "status": "passed",
+      "vehicles": 2,
+      "observed_steps": 20,
+      "prediction_steps": 30
+    },
+    {
+      "config": "data/configs/OPV2V/experiments/horizon_v1_v2_5_configs/obs_20_pred_30/config_02.yaml",
+      "status": "passed",
+      "vehicles": 2,
+      "observed_steps": 20,
+      "prediction_steps": 30
+    },
+    {
+      "config": "data/configs/OPV2V/experiments/horizon_v1_v2_5_configs/obs_20_pred_30/config_03.yaml",
+      "status": "passed",
+      "vehicles": 2,
+      "observed_steps": 20,
+      "prediction_steps": 30
+    },
+    {
+      "config": "data/configs/OPV2V/experiments/horizon_v1_v2_5_configs/obs_20_pred_30/config_04.yaml",
+      "status": "passed",
+      "vehicles": 2,
+      "observed_steps": 20,
+      "prediction_steps": 30
+    },
+    {
+      "config": "data/configs/OPV2V/experiments/horizon_v1_v2_5_configs/obs_20_pred_30/config_05.yaml",
+      "status": "passed",
+      "vehicles": 2,
+      "observed_steps": 20,
+      "prediction_steps": 30
+    }
+  ],
+  "torch_imported": false,
+  "model_inference_performed": false,
+  "experiments_started": false,
+  "manifest_sha256": "0838987ea21720763555352c56fbd3ccf3def6598797f272e6f486701a0b7fe4",
+  "independent_review": {
+    "status": "passed",
+    "configs_verified": 10,
+    "random_selection_reproduced": true,
+    "paired_assignments_verified": 5,
+    "checkpoint_sha256_verified": 12,
+    "certificate_sha256_verified": 12,
+    "byte_identical_certificate_copies": true,
+    "checkpoint_certificate_binding_and_inference_contracts_verified": true,
+    "historical_source_slots_and_hashes_verified": true,
+    "only_intended_timing_and_artifact_differences": true,
+    "perception_communication_gates_and_tracking_buffer_preserved": true,
+    "exactly_two_vehicles": true,
+    "experiments_started": false,
+    "findings": []
+  }
+}

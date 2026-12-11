@@ -12,10 +12,10 @@ data/preprocess/preprocessed/
 
 # Generated evaluation outputs
 /outputs/
+/.archive/
 
-# Local experiments and trained weights
+# Local trained weights
 /checkpoints/
-/tests/
 *.pth
 *.pt
 *.ckpt

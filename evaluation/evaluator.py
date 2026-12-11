@@ -33,6 +33,9 @@ INPUT_UNCERTAINTY_METRICS = (
     "MSNE", "NLL_mean", "CE_mean", "AUSE_2D", "Spearman_2D", "coverage_ECE_L1",
 )
 
+FORECAST_CHANGE_METRICS = ("ADE", "FDE", "MSE_2D")
+FORECAST_CHANGE_RELATIVE_TOLERANCE = 1e-9
+
 
 def _runtime_summary(runtime_dir=None):
     """Average fusion costs over frames with sharing candidates, per category."""
@@ -104,9 +107,47 @@ def _runtime_summary(runtime_dir=None):
     return summaries
 
 
+def _new_forecast_changes():
+    return {
+        group: {
+            "count": 0, "full_horizon_count": 0,
+            "before": dict.fromkeys(FORECAST_CHANGE_METRICS, 0.),
+            "after": dict.fromkeys(FORECAST_CHANGE_METRICS, 0.),
+            "changes": {metric: dict(improved=0, unchanged=0, worsened=0)
+                        for metric in FORECAST_CHANGE_METRICS},
+        }
+        for group in ("all", "accepted", "fallback")
+    }
+
+
+def _forecast_change_summary(totals):
+    result = {
+        "sample_unit": "GT-matched ego-local forecast appearance",
+        "pairing": "Same GT object and identical capped before/after timestamps",
+        "relative_tolerance": FORECAST_CHANGE_RELATIVE_TOLERANCE,
+        "tolerance": "1e-9 * max(1, abs(before_metric))",
+        "percentage_denominator": "Valid paired forecasts in the indicated group",
+    }
+    for group, values in totals.items():
+        count = values["count"]
+        result[group] = {
+            "count": count, "full_horizon_count": values["full_horizon_count"],
+            **{role: {metric: total / count if count else None
+                      for metric, total in values[role].items()}
+               for role in ("before", "after")},
+            "changes": {
+                metric: {**counts, **{name + "_percent": 100. * value / count if count else None
+                                     for name, value in counts.items()}}
+                for metric, counts in values["changes"].items()
+            },
+        }
+    return result
+
+
 def _new_totals(uncertainty_options=None):
     return {
         "uncertainty": UncertaintyAccumulator(**(uncertainty_options or {})),
+        "forecast_regressions": _new_forecast_changes(),
         "frames_seen": 0,
         "frames_with_matches": 0,
         "ade_sum": 0.0,
@@ -545,6 +586,28 @@ class Evaluator:
         else:
             totals["num_partial_horizon"] += 1
 
+    def _record_forecast_changes(self, before, after, accepted, category):
+        """Count paired changes once per local forecast, independently of risk mode."""
+        if not all(np.isfinite(values[metric])
+                   for values in (before, after) for metric in FORECAST_CHANGE_METRICS):
+            return
+        changes = {}
+        for metric in FORECAST_CHANGE_METRICS:
+            delta = after[metric] - before[metric]
+            tolerance = FORECAST_CHANGE_RELATIVE_TOLERANCE * max(1., abs(before[metric]))
+            changes[metric] = ("worsened" if delta > tolerance else
+                               "improved" if delta < -tolerance else "unchanged")
+        for totals in (self.overall, self._scenario, self.by_category[category],
+                       self._scenario_by_category[category]):
+            for group in ("all", "accepted" if accepted else "fallback"):
+                values = totals["forecast_regressions"][group]
+                values["count"] += 1
+                values["full_horizon_count"] += int(before["full_horizon"] and after["full_horizon"])
+                for metric, change in changes.items():
+                    values["before"][metric] += before[metric]
+                    values["after"][metric] += after[metric]
+                    values["changes"][metric][change] += 1
+
     @staticmethod
     def _select_predictions(prediction):
         ego = prediction.get("prediction")
@@ -723,10 +786,13 @@ class Evaluator:
                     self.distributions["MSE_2D"].append(primary_values["MSE_2D"])
                     self.distributions["horizon_steps"].append(primary_values["horizon_steps"])
 
+            before_values = primary_values if has_ego and not has_fused else None
             for source, source_prediction in prediction_sources[prediction_index]:
                 source_values = primary_values if source_prediction is primary else self._forecast_metrics(
                     source_prediction, gt_object["future"], dict(identifiers, source=source)
                 )
+                if source == "category_I_ego":
+                    before_values = source_values
                 if source_values is not None:
                     self._add_forecast(self.by_source[source], source_values)
                     self._add_forecast(self._scenario_by_source[source], source_values)
@@ -735,6 +801,9 @@ class Evaluator:
                     if source in ("category_I_ego", "no_fusion"):
                         vehicle = prediction.get("ego_vehicle", self.vehicle_label or "ego")
                         self._add_forecast(self.input_calibration_totals[(vehicle, "ego")], source_values)
+
+            if has_ego and before_values is not None and primary_values is not None:
+                self._record_forecast_changes(before_values, primary_values, has_fused, category)
 
             self._add_sharing_calibration(prediction, gt_object["future"], identifiers, has_ego)
 
@@ -884,6 +953,7 @@ class Evaluator:
                 "category_I": _distance_gains(sources["category_I_ego"], sources["category_I_fused"]),
             },
             "ego_observed_pairing": "Common capped forecast timestamps checked per matched Category I object.",
+            "forecast_regressions": _forecast_change_summary(overall["forecast_regressions"]),
         }
 
     def _category_summary(self, by_category, by_category_sources):
@@ -1051,6 +1121,17 @@ class Evaluator:
                 print(f"{label + suffix:<{width}} {self._metric(values['ADE']):>9} {self._metric(values['FDE']):>9} "
                       f"{self._metric(values['MSE_2D']):>13} "
                       f"{gain_text[0]:>14} {gain_text[1]:>14} {gain_text[2]:>17}")
+
+        print("\n================ PAIRED LOCAL FORECAST CHANGES ================")
+        print(f"{'Group':<32} {'Forecasts':>10} {'MSE worsened':>14} {'Worsened (%)':>14}")
+        for suffix, variant in variants:
+            for group in ("all", "accepted", "fallback"):
+                values = variant["forecast_regressions"][group]
+                mse_changes = values["changes"]["MSE_2D"]
+                rate = mse_changes["worsened_percent"]
+                percentage = "n/a" if rate is None else f"{rate:.2f}%"
+                print(f"{group + suffix:<32} {values['count']:>10} "
+                      f"{mse_changes['worsened']:>14} {percentage:>14}")
 
         input_rows = []
         for row in results["input_calibration"]["groups"]:

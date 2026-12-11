@@ -22,7 +22,7 @@ if __name__ == "__main__":
         os.environ["COLTP_OUTPUT_DIR"] = output_args.output_dir
 
 from parser import (load_config, parse_config)
-from intelligent_vehicles.initialize import initialize_vehicles
+from intelligent_vehicles.initialize import initialize_vehicles, vehicle_slot
 
 from evaluation import Evaluator
 from evaluation.gt_calibration import GTCalibrationExperiment
@@ -49,14 +49,10 @@ def ensure_proxy_started(channel_root: str):
     _PROXY_THREAD.start()
     print(f"[Proxy] XSUB bound {channel_root}.in | XPUB bound {channel_root}.out")
 
-def parse_configuration(config_path, *, gt_control=None):
+def parse_configuration(config_path):
     try:
         config = load_config(config_path)
-        parsed = parse_config(config, gt_control=gt_control)
-        if gt_control is not None:
-            for vehicle in parsed["vehicles"].values():
-                vehicle["parameters"]["gt_control"] = gt_control
-        return parsed
+        return parse_config(config)
         
     except (FileNotFoundError, ValueError) as e:
         print(f"Error parsing config: {e}")
@@ -72,39 +68,15 @@ def parse_arguments():
                         help="Directory for metrics and plots.")
     parser.add_argument("--channel-root", default="ipc:///tmp/prediction",
                         help="ZMQ channel root; use a different root for parallel runs.")
-    controls = parser.add_mutually_exclusive_group()
-    controls.add_argument("--gt-calibration", action="store_true",
-                          help="Compare original fusion with pointwise GT calibration of Category I ego/sharing and Category II sharing covariance (gp_vector only).")
-    controls.add_argument("--gt-control", choices=("exact-risk", "covariance"),
-                          help="Run a paired Category L cross-bound control using exact GT risks or GT covariance proxies.")
-    parser.add_argument("--fusion-workers", type=int, default=None,
-                        help="Number of CPU processes for independent vector-GP nodes (1: sequential).")
-    args = parser.parse_args()
-    if args.fusion_workers is not None and args.fusion_workers < 1:
-        parser.error("--fusion-workers must be at least 1.")
-    return args
+    parser.add_argument("--gt-calibration", action="store_true",
+                        help="Compare original fusion with pointwise GT calibration of Category I ego/sharing and Category II sharing covariance (gp_vector only).")
+    return parser.parse_args()
 
 
-def apply_fusion_options(ego_config, *, workers=None, gt_calibration=False, gt_control=None):
-    """Apply CLI overrides to category branches before vehicle initialization."""
+def apply_fusion_options(ego_config, *, gt_calibration=False):
+    """Validate requested GT controls against the category fusion choices."""
     fusion_configs = [ego_config.get(category, {}).get("fusion", {})
                       for category in ("category_l", "category_s")]
-    if gt_control is not None:
-        if gt_calibration:
-            raise ValueError("--gt-control and --gt-calibration are mutually exclusive.")
-        if gt_control not in ("exact-risk", "covariance"):
-            raise ValueError("--gt-control must be exact-risk or covariance.")
-        local = fusion_configs[0]
-        if (ego_config["type"] != "aggregating" or local.get("type") != "linear_fusion_cross"
-                or "cap" in local):
-            raise ValueError("--gt-control requires an aggregating ego with uncapped category_l linear_fusion_cross.")
-    if workers is not None:
-        vector_configs = [fusion for fusion in fusion_configs
-                          if fusion.get("type") == "gp_vector"]
-        if ego_config["type"] != "aggregating" or not vector_configs:
-            raise ValueError("--fusion-workers requires an aggregating ego vehicle with gp_vector fusion.")
-        for branch in vector_configs:
-            branch["workers"] = workers
     if gt_calibration and (
         ego_config["type"] != "aggregating"
         or any(fusion.get("type") != "gp_vector" for fusion in fusion_configs)
@@ -135,10 +107,9 @@ if __name__ == '__main__':
     
     config_path = args.config
     print(f"Loading configuration from: {config_path}")
-    configuration = parse_configuration(config_path, gt_control=args.gt_control)
+    configuration = parse_configuration(config_path)
     ego_config = configuration["vehicles"][configuration["ego_vehicle"]]
-    apply_fusion_options(ego_config, workers=args.fusion_workers,
-                         gt_calibration=args.gt_calibration, gt_control=args.gt_control)
+    apply_fusion_options(ego_config, gt_calibration=args.gt_calibration)
     print("Config parsed successfully")
     if any(vehicle["type"] != "basic" for vehicle in configuration["vehicles"].values()):
         ensure_proxy_started(channel_root)
@@ -149,7 +120,6 @@ if __name__ == '__main__':
     ego_vehicle = None
     vehicles = []
     visualizer = None
-    linear_audit_file = None
     stopped_by_viewer = False
     try:
         scenarios, ego_vehicle, vehicles = initialize_vehicles(
@@ -171,8 +141,6 @@ if __name__ == '__main__':
         )
         control_evaluator = None
         calibration_experiment = None
-        linear_control = None
-        linear_control_dir = None
         if args.gt_calibration:
             calibration_experiment = GTCalibrationExperiment(
                 fuse_pools=ego_vehicle.fuse_pools, ego_vehicle=ego_vehicle.name,
@@ -192,22 +160,6 @@ if __name__ == '__main__':
             audit_path = control_evaluator.output_dir / "covariance_changes.jsonl"
             audit_path.parent.mkdir(parents=True, exist_ok=True)
             audit_path.write_text("")
-        if args.gt_control is not None:
-            from evaluation.gt_calibration import LinearGTControlExperiment
-
-            linear_control = LinearGTControlExperiment(
-                mode=args.gt_control, ego_vehicle=ego_vehicle.name,
-                prediction_horizon=pred_len,
-                certificates={vehicle.name: vehicle.certificate for vehicle in [ego_vehicle, *vehicles]
-                              if vehicle.certificate is not None},
-                target_lookup=ego_vehicle.loader.ground_truth_positions,
-                gate_ratio=ego_config["category_l"]["fusion"].get("gate_ratio", 1.0),
-            )
-            ego_vehicle.fusion_observer = linear_control.capture
-            linear_control_dir = args.output_dir / ("gt_control_" + args.gt_control)
-            linear_control_dir.mkdir(parents=True, exist_ok=True)
-            linear_audit_file = (linear_control_dir / "decisions.jsonl").open("w")
-            evaluator.run_metadata.update(gt_control_mode=args.gt_control)
         if args.viz == "2d":
             from visualization.bev_visualize import BEVVisualizer
             from visualization.scene import build_scene
@@ -233,9 +185,10 @@ if __name__ == '__main__':
                 raise ValueError(f"Scenario '{scenario}' not found in dataset, for ego-vehicle it must be present.")
             
             print(f"For ego_vehicle {ego_vehicle.name} scnerio {scenario} is loaded")
-            N = min(len(vehicles), number_of_vehicles-1)
-            print(f"Total number of vehicles apart from ego: {N}")
-            for iv in vehicles[:N]:
+            active_vehicles = [iv for iv in vehicles
+                               if vehicle_slot(iv.name) < number_of_vehicles]
+            print(f"Total number of vehicles apart from ego: {len(active_vehicles)}")
+            for iv in active_vehicles:
                 iv.reset()
                 iv.loader.preload_data(scenario)
                 print(f"For {iv.name} scnerio {scenario} is loaded")
@@ -245,20 +198,18 @@ if __name__ == '__main__':
             evaluator.begin_scenario(scenario)
             if control_evaluator is not None:
                 control_evaluator.begin_scenario(scenario)
-            if linear_control is not None:
-                linear_control.begin_scenario(scenario)
         
             # run global_clock (sequential, ego advances time)
             while t_global < sim_time:
                 # step all other vehicles at current sim-time
-                for iv in vehicles[:N]:
+                for iv in active_vehicles:
                     iv.run(t_global, scenario)
                 # step ego at current sim-time
                 response = ego_vehicle.run(t_global, scenario)
                 if response is not None:
                     attach_evaluation_timestamps(response, ego_vehicle)
                     associations = None
-                    if args.viz == "2d" or control_evaluator is not None or linear_control is not None:
+                    if args.viz == "2d" or control_evaluator is not None:
                         associations = match_predictions(
                             response["predictions"], response["trajectories"], evaluator.iou_threshold,
                         )
@@ -272,11 +223,6 @@ if __name__ == '__main__':
                             for audit in controlled["gt_control_changes"]:
                                 audit.update(scenario=scenario, frame_index=prediction_frame_index)
                                 audit_file.write(json.dumps(_json_value(audit), allow_nan=False) + "\n")
-                    if linear_control is not None:
-                        controlled = linear_control.build_response(response, associations[0])
-                        for audit in controlled["gt_control_changes"]:
-                            record = dict(audit, scenario=scenario, frame_index=prediction_frame_index)
-                            linear_audit_file.write(json.dumps(_json_value(record), allow_nan=False) + "\n")
                 
                     if args.viz == "2d":
                         scene = build_scene(
@@ -310,20 +256,16 @@ if __name__ == '__main__':
             evaluator.end_scenario()
             if control_evaluator is not None:
                 control_evaluator.end_scenario()
-            if linear_audit_file is not None:
-                linear_audit_file.flush()
             if args.viz == "2d" and visualizer.closed:
                 break
         if control_evaluator is None:
             evaluator.evaluate()
         else:
             evaluator.evaluate(gt_control=control_evaluator.evaluate(print_results=False))
-        if linear_control is not None:
-            linear_control.evaluate(linear_control_dir)
 
     finally:
         with ExitStack() as cleanup:
-            for resource in [ego_vehicle, *vehicles, visualizer, linear_audit_file]:
+            for resource in [ego_vehicle, *vehicles, visualizer]:
                 close = getattr(resource, "close", None)
                 if callable(close):
                     cleanup.callback(close)

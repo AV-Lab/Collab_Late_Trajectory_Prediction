@@ -1,0 +1,121 @@
+# DeepAccident valid, 10 observed / 20 forecast steps; homogeneous.
+# Physical slot order: V1/V2/V3/V4. Fixed ego: vehicle_3.
+# Assignment: vehicle_1=lstm, vehicle_2=lstm, vehicle_3=lstm, vehicle_4=lstm.
+# Clean K10 certificates for these current checkpoints must be fitted before running.
+dataset:
+  name: DeepAccident
+  path: data/preprocess/preprocessed/DeepAccident
+  split: valid
+  fps: 10
+ego_vehicle: vehicle_3
+vehicles:
+  vehicle_1:
+    type: broadcasting
+    parameters:
+      tracking_buffer_s: 2.0
+      observed_past_s: 1.0
+      prediction_horizon_s: 2.0
+      device: cuda:0
+    detector:
+      name: centerpoint
+      detections: /media/nadya/86bf701c-9a26-47cf-89c1-3a952cb40cc1/coltp_datasets/DeepAccident/detections/valid/0
+      reflect_lidar_y: false
+      max_distance_m: 50.0
+    tracker:
+      name: distance_association
+    predictor:
+      layout: track
+      checkpoint: checkpoints/DeepAccident/10_20/lstm_bivariate_relative/best.pth
+      risk_input: model_cov
+      calibration_certificate: /media/nadya/86bf701c-9a26-47cf-89c1-3a952cb40cc1/coltp_datasets/DeepAccident/certificates/10_20/model/clean/lstm.json
+    sensors:
+    - lidar01
+    broadcaster:
+      broadcasting_interval_s: 0.1
+      topic: pred
+  vehicle_2:
+    type: broadcasting
+    parameters:
+      tracking_buffer_s: 2.0
+      observed_past_s: 1.0
+      prediction_horizon_s: 2.0
+      device: cuda:0
+    detector:
+      name: centerpoint
+      detections: /media/nadya/86bf701c-9a26-47cf-89c1-3a952cb40cc1/coltp_datasets/DeepAccident/detections/valid/1
+      reflect_lidar_y: false
+      max_distance_m: 50.0
+    tracker:
+      name: distance_association
+    predictor:
+      layout: track
+      checkpoint: checkpoints/DeepAccident/10_20/lstm_bivariate_relative/best.pth
+      risk_input: model_cov
+      calibration_certificate: /media/nadya/86bf701c-9a26-47cf-89c1-3a952cb40cc1/coltp_datasets/DeepAccident/certificates/10_20/model/clean/lstm.json
+    sensors:
+    - lidar01
+    broadcaster:
+      broadcasting_interval_s: 0.1
+      topic: pred
+  vehicle_3:
+    type: aggregating
+    parameters:
+      tracking_buffer_s: 2.0
+      observed_past_s: 1.0
+      prediction_horizon_s: 2.0
+      device: cuda:0
+    detector:
+      name: centerpoint
+      detections: /media/nadya/86bf701c-9a26-47cf-89c1-3a952cb40cc1/coltp_datasets/DeepAccident/detections/valid/2
+      reflect_lidar_y: false
+      max_distance_m: 50.0
+    tracker:
+      name: distance_association
+    predictor:
+      layout: track
+      checkpoint: checkpoints/DeepAccident/10_20/lstm_bivariate_relative/best.pth
+      risk_input: model_cov
+      calibration_certificate: /media/nadya/86bf701c-9a26-47cf-89c1-3a952cb40cc1/coltp_datasets/DeepAccident/certificates/10_20/model/clean/lstm.json
+    sensors:
+    - lidar01
+    listener:
+      topic: pred
+      drop: false
+    category_l:
+      alignment:
+        align: true
+        min_points: 10
+      fusion:
+        type: linear_fusion
+        gate_ratio: 1.0
+    category_s:
+      enabled: true
+      alignment:
+        align: true
+        min_points: 10
+      fusion:
+        type: gp_vector
+  vehicle_4:
+    type: broadcasting
+    parameters:
+      tracking_buffer_s: 2.0
+      observed_past_s: 1.0
+      prediction_horizon_s: 2.0
+      device: cuda:0
+    detector:
+      name: centerpoint
+      detections: /media/nadya/86bf701c-9a26-47cf-89c1-3a952cb40cc1/coltp_datasets/DeepAccident/detections/valid/3
+      reflect_lidar_y: false
+      max_distance_m: 50.0
+    tracker:
+      name: distance_association
+    predictor:
+      layout: track
+      checkpoint: checkpoints/DeepAccident/10_20/lstm_bivariate_relative/best.pth
+      risk_input: model_cov
+      calibration_certificate: /media/nadya/86bf701c-9a26-47cf-89c1-3a952cb40cc1/coltp_datasets/DeepAccident/certificates/10_20/model/clean/lstm.json
+    sensors:
+    - lidar01
+    broadcaster:
+      broadcasting_interval_s: 0.1
+      topic: pred

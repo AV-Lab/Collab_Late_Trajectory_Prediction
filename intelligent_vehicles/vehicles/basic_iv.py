@@ -17,8 +17,10 @@ from intelligent_vehicles.perception.detectors.initialize import initialize_dete
 from intelligent_vehicles.perception.trackers.initialize import initialize_tracker
 from intelligent_vehicles.perception.predictors.initialize import initialize_predictor
 from intelligent_vehicles.objectstore import initialize_prediction_map
-from calibration.estimators.motion import classify_motion
-from calibration.runtime import Certificate
+from calibration.gt_cov_certificate import compute_gt_covariances
+from calibration.motion_cov_certificate import classify_motion
+from calibration.lookup import Certificate
+from evaluation.matching import match_predictions
 
 
 class BasicIV:
@@ -50,9 +52,10 @@ class BasicIV:
         self.predictor = initialize_predictor(predictor_config)
 
     def _init_certificate(self, predictor_config):
+        self.risk_input = predictor_config.get("risk_input", "model_cov")
         path = predictor_config.get("calibration_certificate")
         self.certificate = None
-        if path is None:
+        if self.risk_input == "gt_risk" or path is None:
             return
         expected = {
             "layout": predictor_config["layout"],
@@ -67,6 +70,10 @@ class BasicIV:
         self.certificate = Certificate.from_file(
             path, checkpoint_path=predictor_config["checkpoint"], expected=expected,
         )
+        expected_source = {"model_cov": "model", "gt_cov": "gt"}.get(self.risk_input)
+        if (expected_source is not None
+                and self.certificate.document.get("covariance_source", "model") != expected_source):
+            raise ValueError("Certificate covariance source does not match predictor.risk_input.")
         
     def _init_prediction_map(self):
         print("Initializing prediction map")
@@ -105,29 +112,84 @@ class BasicIV:
                              for record in tracklet["tracklet"][-self.observed_past:]]
             for tracklet in tracklets
         }
-        for prediction in self.prediction_map.extract_predictions(category_II_nodes=False):
-            if prediction["timestamp"] != pred_ts_ms:
-                continue
+        predictions = [prediction
+                       for prediction in self.prediction_map.extract_predictions(category_II_nodes=False)
+                       if prediction["timestamp"] == pred_ts_ms]
+        gt_cov = getattr(self, "risk_input", "model_cov") == "gt_cov"
+        targets = self._gt_targets_for_predictions(predictions, pred_ts_ms) if gt_cov else {}
+        for prediction in predictions:
             forecast = prediction["prediction"]
             timestamps = sorted(forecast["pred"])
-            motion_tag = None
-            if self.certificate.needs_motion:
-                motion_tag = classify_motion(
-                    histories[prediction["id"]],
-                    [forecast["pred"][t] for t in timestamps],
-                    self.observed_past,
-                )
-            selected = self.certificate.trajectory_bounds(
-                prediction["category"],
-                [int(round(float(t) * 1000.0)) for t in timestamps],
-                [forecast["cov"][t] for t in timestamps],
-                motion_tag=motion_tag,
+            motion_tag = classify_motion(
+                histories[prediction["id"]],
+                [forecast["pred"][t] for t in timestamps],
+                self.observed_past,
             )
+            truth = targets.get(prediction["id"])
+            if gt_cov and truth is None:
+                selected = [None] * len(timestamps)
+            else:
+                if gt_cov:
+                    lookup_covariances = compute_gt_covariances(
+                        [forecast["pred"][t] for t in timestamps], truth,
+                    )
+                else:
+                    lookup_covariances = [forecast["cov"][t] for t in timestamps]
+                selected = self.certificate.trajectory_bounds(
+                    prediction["category"],
+                    [int(round(float(t) * 1000.0)) for t in timestamps],
+                    lookup_covariances,
+                    motion_tag=motion_tag,
+                )
             forecast.update(
                 bounds=dict(zip(timestamps, selected)), motion_tag=motion_tag,
                 risk_unit="m2", certificate_id=self.certificate.certificate_id,
                 certificate_method=self.certificate.method,
             )
+
+    def _match_predictions_to_gt(self, predictions):
+        """Match local current-state boxes to one-to-one GT identities."""
+        if not predictions or not 0 < self.loader.current_frame <= len(self.loader.timestamps):
+            return {}
+        frame = self.loader.loaded_frames[self.loader.timestamps[self.loader.current_frame - 1]]
+        ground_truth = {
+            label["obj_id"]: {
+                "category": label["label"],
+                "current_state": [label[key] for key in
+                                  ("x", "y", "z", "length", "width", "height", "yaw")],
+            }
+            for label in frame["labels"]
+        }
+        matches, _, _ = match_predictions(predictions, ground_truth, .7)
+        return {predictions[index]["id"]: gt_id for gt_id, index in matches}
+
+    def _gt_targets_for_predictions(self, predictions, pred_ts_ms):
+        """Match current local objects, then collect exact native-step GT XY."""
+        identities = self._match_predictions_to_gt(predictions)
+        targets = {}
+        for prediction in predictions:
+            if prediction["id"] not in identities:
+                continue
+            gt_id = identities[prediction["id"]]
+            times = [pred_ts_ms + int(round(float(t) * 1000.0))
+                     for t in sorted(prediction["prediction"]["pred"])]
+            positions = self.loader.ground_truth_positions(gt_id, times, pred_ts_ms)
+            if times and all(t in positions for t in times):
+                targets[prediction["id"]] = np.stack([positions[t] for t in times])
+        return targets
+
+    def _compute_gt_risk_bounds(self, means, targets):
+        """Exact squared XY errors for forecasts at matching GT timestamps."""
+        means, targets = np.asarray(means, dtype=float), np.asarray(targets, dtype=float)
+        if (means.ndim != 2 or means.shape[1] != 2 or targets.shape != means.shape
+                or not np.isfinite(means).all() or not np.isfinite(targets).all()):
+            raise ValueError("GT-risk requires matching finite (T, 2) means and targets.")
+        try:
+            with np.errstate(over="raise", invalid="raise"):
+                errors = np.sum((means - targets) ** 2, axis=1)
+        except FloatingPointError as error:
+            raise ValueError("GT-risk squared errors must be finite.") from error
+        return [{"lower": float(error), "upper": float(error)} for error in errors]
     
     def reset_time_steps(self):
         self.starting_time = 0.0  

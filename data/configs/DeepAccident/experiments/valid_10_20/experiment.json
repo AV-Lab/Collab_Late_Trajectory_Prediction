@@ -1,0 +1,1537 @@
+{
+  "schema_version": 1,
+  "id": "deepaccident_valid_10_20",
+  "prepared_utc_date": "2026-11-10",
+  "status": "complete",
+  "reference_experiment": "data/configs/OPV2V/experiments/test_v1_10_20/experiment.json",
+  "reference_experiment_sha256": "a65914e1d6fec2b36db4da70428115a149e2dc7f81399188b700ed8a4fffc7d3",
+  "dataset": {
+    "name": "DeepAccident",
+    "split": "valid",
+    "fps": 10,
+    "configured_vehicle_slots": 4,
+    "physical_slot_order": [
+      "vehicle_1",
+      "vehicle_2",
+      "vehicle_3",
+      "vehicle_4"
+    ],
+    "physical_agents": [
+      "ego_vehicle",
+      "ego_vehicle_behind",
+      "other_vehicle",
+      "other_vehicle_behind"
+    ],
+    "coordinate_convention": "waymo_v1",
+    "coordinate_frame": "world",
+    "units": "meters",
+    "metadata_path": "data/preprocess/preprocessed/DeepAccident/valid/meta.txt",
+    "metadata_sha256": "b102fb5faa7e062c33a2d9cfc5579c31952cca0a5a83735a8396f9ae6d8a3046",
+    "scenarios": [
+      {
+        "name": "DeepAccident_val_01/type1_subtype1_accident/Town01_type001_subtype0001_scenario00004",
+        "vehicles": 4,
+        "duration_s": 5.1
+      },
+      {
+        "name": "DeepAccident_val_01/type1_subtype1_accident/Town01_type001_subtype0001_scenario00010",
+        "vehicles": 4,
+        "duration_s": 5.5
+      },
+      {
+        "name": "DeepAccident_val_01/type1_subtype1_accident/Town01_type001_subtype0001_scenario00014",
+        "vehicles": 4,
+        "duration_s": 5.3
+      },
+      {
+        "name": "DeepAccident_val_01/type1_subtype1_accident/Town03_type001_subtype0001_scenario00006",
+        "vehicles": 4,
+        "duration_s": 7.8
+      },
+      {
+        "name": "DeepAccident_val_01/type1_subtype1_accident/Town03_type001_subtype0001_scenario00009",
+        "vehicles": 4,
+        "duration_s": 6.9
+      },
+      {
+        "name": "DeepAccident_val_01/type1_subtype1_accident/Town04_type001_subtype0001_scenario00007",
+        "vehicles": 4,
+        "duration_s": 5.2
+      },
+      {
+        "name": "DeepAccident_val_01/type1_subtype1_accident/Town04_type001_subtype0001_scenario00039",
+        "vehicles": 4,
+        "duration_s": 6.1
+      },
+      {
+        "name": "DeepAccident_val_01/type1_subtype1_accident/Town05_type001_subtype0001_scenario00009",
+        "vehicles": 4,
+        "duration_s": 6.1
+      },
+      {
+        "name": "DeepAccident_val_01/type1_subtype1_accident/Town07_type001_subtype0001_scenario00006",
+        "vehicles": 4,
+        "duration_s": 6.1
+      },
+      {
+        "name": "DeepAccident_val_01/type1_subtype1_accident/Town07_type001_subtype0001_scenario00014",
+        "vehicles": 4,
+        "duration_s": 6.3
+      },
+      {
+        "name": "DeepAccident_val_01/type1_subtype1_accident/Town07_type001_subtype0001_scenario00030",
+        "vehicles": 4,
+        "duration_s": 6.7
+      },
+      {
+        "name": "DeepAccident_val_01/type1_subtype1_accident/Town10HD_type001_subtype0001_scenario00020",
+        "vehicles": 4,
+        "duration_s": 6.8
+      },
+      {
+        "name": "DeepAccident_val_01/type1_subtype1_accident/Town10HD_type001_subtype0001_scenario00022",
+        "vehicles": 4,
+        "duration_s": 6.7
+      },
+      {
+        "name": "DeepAccident_val_01/type1_subtype1_accident/Town10HD_type001_subtype0001_scenario00034",
+        "vehicles": 4,
+        "duration_s": 8.3
+      },
+      {
+        "name": "DeepAccident_val_01/type1_subtype1_accident/Town10HD_type001_subtype0001_scenario00035",
+        "vehicles": 4,
+        "duration_s": 3.8
+      },
+      {
+        "name": "DeepAccident_val_01/type1_subtype1_normal/Town01_type001_subtype0001_scenario00010",
+        "vehicles": 4,
+        "duration_s": 10.0
+      },
+      {
+        "name": "DeepAccident_val_01/type1_subtype1_normal/Town01_type001_subtype0001_scenario00014",
+        "vehicles": 4,
+        "duration_s": 10.0
+      },
+      {
+        "name": "DeepAccident_val_01/type1_subtype1_normal/Town03_type001_subtype0001_scenario00006",
+        "vehicles": 4,
+        "duration_s": 10.0
+      },
+      {
+        "name": "DeepAccident_val_01/type1_subtype1_normal/Town03_type001_subtype0001_scenario00021",
+        "vehicles": 4,
+        "duration_s": 7.8
+      },
+      {
+        "name": "DeepAccident_val_01/type1_subtype1_normal/Town04_type001_subtype0001_scenario00019",
+        "vehicles": 4,
+        "duration_s": 10.0
+      },
+      {
+        "name": "DeepAccident_val_01/type1_subtype1_normal/Town04_type001_subtype0001_scenario00039",
+        "vehicles": 4,
+        "duration_s": 10.0
+      },
+      {
+        "name": "DeepAccident_val_01/type1_subtype1_normal/Town07_type001_subtype0001_scenario00006",
+        "vehicles": 4,
+        "duration_s": 10.0
+      },
+      {
+        "name": "DeepAccident_val_01/type1_subtype1_normal/Town07_type001_subtype0001_scenario00029",
+        "vehicles": 4,
+        "duration_s": 10.0
+      },
+      {
+        "name": "DeepAccident_val_01/type1_subtype1_normal/Town07_type001_subtype0001_scenario00033",
+        "vehicles": 4,
+        "duration_s": 10.0
+      },
+      {
+        "name": "DeepAccident_val_01/type1_subtype1_normal/Town10HD_type001_subtype0001_scenario00034",
+        "vehicles": 4,
+        "duration_s": 10.0
+      },
+      {
+        "name": "DeepAccident_val_01/type1_subtype2_accident/Town03_type001_subtype0002_scenario00004",
+        "vehicles": 4,
+        "duration_s": 4.3
+      },
+      {
+        "name": "DeepAccident_val_01/type1_subtype2_accident/Town03_type001_subtype0002_scenario00028",
+        "vehicles": 4,
+        "duration_s": 8.1
+      },
+      {
+        "name": "DeepAccident_val_01/type1_subtype2_accident/Town03_type001_subtype0002_scenario00030",
+        "vehicles": 4,
+        "duration_s": 6.8
+      },
+      {
+        "name": "DeepAccident_val_01/type1_subtype2_accident/Town04_type001_subtype0002_scenario00020",
+        "vehicles": 4,
+        "duration_s": 8.0
+      },
+      {
+        "name": "DeepAccident_val_01/type1_subtype2_accident/Town04_type001_subtype0002_scenario00024",
+        "vehicles": 4,
+        "duration_s": 5.1
+      },
+      {
+        "name": "DeepAccident_val_01/type1_subtype2_accident/Town04_type001_subtype0002_scenario00025",
+        "vehicles": 4,
+        "duration_s": 3.8
+      },
+      {
+        "name": "DeepAccident_val_01/type1_subtype2_accident/Town04_type001_subtype0002_scenario00034",
+        "vehicles": 4,
+        "duration_s": 8.9
+      },
+      {
+        "name": "DeepAccident_val_01/type1_subtype2_accident/Town04_type001_subtype0002_scenario00038",
+        "vehicles": 4,
+        "duration_s": 8.3
+      },
+      {
+        "name": "DeepAccident_val_01/type1_subtype2_accident/Town05_type001_subtype0002_scenario00004",
+        "vehicles": 4,
+        "duration_s": 4.1
+      },
+      {
+        "name": "DeepAccident_val_01/type1_subtype2_accident/Town05_type001_subtype0002_scenario00035",
+        "vehicles": 4,
+        "duration_s": 4.8
+      },
+      {
+        "name": "DeepAccident_val_01/type1_subtype2_accident/Town07_type001_subtype0002_scenario00010",
+        "vehicles": 4,
+        "duration_s": 4.8
+      },
+      {
+        "name": "DeepAccident_val_01/type1_subtype2_accident/Town07_type001_subtype0002_scenario00028",
+        "vehicles": 4,
+        "duration_s": 10.0
+      },
+      {
+        "name": "DeepAccident_val_01/type1_subtype2_normal/Town03_type001_subtype0002_scenario00004",
+        "vehicles": 4,
+        "duration_s": 10.0
+      },
+      {
+        "name": "DeepAccident_val_01/type1_subtype2_normal/Town03_type001_subtype0002_scenario00011",
+        "vehicles": 4,
+        "duration_s": 10.0
+      },
+      {
+        "name": "DeepAccident_val_01/type1_subtype2_normal/Town04_type001_subtype0002_scenario00024",
+        "vehicles": 4,
+        "duration_s": 10.0
+      },
+      {
+        "name": "DeepAccident_val_01/type1_subtype2_normal/Town04_type001_subtype0002_scenario00034",
+        "vehicles": 4,
+        "duration_s": 10.0
+      },
+      {
+        "name": "DeepAccident_val_01/type1_subtype2_normal/Town04_type001_subtype0002_scenario00038",
+        "vehicles": 4,
+        "duration_s": 10.0
+      },
+      {
+        "name": "DeepAccident_val_01/type1_subtype2_normal/Town05_type001_subtype0002_scenario00035",
+        "vehicles": 4,
+        "duration_s": 10.0
+      },
+      {
+        "name": "DeepAccident_val_01/type1_subtype2_normal/Town07_type001_subtype0002_scenario00001",
+        "vehicles": 4,
+        "duration_s": 10.0
+      },
+      {
+        "name": "DeepAccident_val_01/type1_subtype2_normal/Town07_type001_subtype0002_scenario00019",
+        "vehicles": 4,
+        "duration_s": 10.0
+      },
+      {
+        "name": "DeepAccident_val_01/type1_subtype2_normal/Town07_type001_subtype0002_scenario00027",
+        "vehicles": 4,
+        "duration_s": 9.0
+      },
+      {
+        "name": "DeepAccident_val_01/type1_subtype2_normal/Town07_type001_subtype0002_scenario00028",
+        "vehicles": 4,
+        "duration_s": 9.1
+      },
+      {
+        "name": "DeepAccident_val_01/type1_subtype2_normal/Town07_type001_subtype0002_scenario00031",
+        "vehicles": 4,
+        "duration_s": 10.0
+      },
+      {
+        "name": "DeepAccident_val_01/type1_subtype2_normal/Town07_type001_subtype0002_scenario00037",
+        "vehicles": 4,
+        "duration_s": 10.0
+      },
+      {
+        "name": "DeepAccident_val_01/type1_subtype2_normal/Town10HD_type001_subtype0002_scenario00010",
+        "vehicles": 4,
+        "duration_s": 10.0
+      },
+      {
+        "name": "DeepAccident_val_02/type1_subtype1_accident/Town01_type001_subtype0001_scenario00006",
+        "vehicles": 4,
+        "duration_s": 5.2
+      },
+      {
+        "name": "DeepAccident_val_02/type1_subtype1_accident/Town03_type001_subtype0001_scenario00012",
+        "vehicles": 4,
+        "duration_s": 3.7
+      },
+      {
+        "name": "DeepAccident_val_02/type1_subtype1_accident/Town03_type001_subtype0001_scenario00021",
+        "vehicles": 4,
+        "duration_s": 3.9
+      },
+      {
+        "name": "DeepAccident_val_02/type1_subtype1_accident/Town03_type001_subtype0001_scenario00027",
+        "vehicles": 4,
+        "duration_s": 5.3
+      },
+      {
+        "name": "DeepAccident_val_02/type1_subtype1_accident/Town04_type001_subtype0001_scenario00017",
+        "vehicles": 4,
+        "duration_s": 4.5
+      },
+      {
+        "name": "DeepAccident_val_02/type1_subtype1_accident/Town04_type001_subtype0001_scenario00019",
+        "vehicles": 4,
+        "duration_s": 3.8
+      },
+      {
+        "name": "DeepAccident_val_02/type1_subtype1_accident/Town04_type001_subtype0001_scenario00036",
+        "vehicles": 4,
+        "duration_s": 5.4
+      },
+      {
+        "name": "DeepAccident_val_02/type1_subtype1_accident/Town04_type001_subtype0001_scenario00038",
+        "vehicles": 4,
+        "duration_s": 7.8
+      },
+      {
+        "name": "DeepAccident_val_02/type1_subtype1_accident/Town05_type001_subtype0001_scenario00017",
+        "vehicles": 4,
+        "duration_s": 4.1
+      },
+      {
+        "name": "DeepAccident_val_02/type1_subtype1_accident/Town05_type001_subtype0001_scenario00025",
+        "vehicles": 4,
+        "duration_s": 5.1
+      },
+      {
+        "name": "DeepAccident_val_02/type1_subtype1_accident/Town07_type001_subtype0001_scenario00033",
+        "vehicles": 4,
+        "duration_s": 9.5
+      },
+      {
+        "name": "DeepAccident_val_02/type1_subtype1_normal/Town01_type001_subtype0001_scenario00004",
+        "vehicles": 4,
+        "duration_s": 10.0
+      },
+      {
+        "name": "DeepAccident_val_02/type1_subtype1_normal/Town01_type001_subtype0001_scenario00006",
+        "vehicles": 4,
+        "duration_s": 9.4
+      },
+      {
+        "name": "DeepAccident_val_02/type1_subtype1_normal/Town03_type001_subtype0001_scenario00009",
+        "vehicles": 4,
+        "duration_s": 10.0
+      },
+      {
+        "name": "DeepAccident_val_02/type1_subtype1_normal/Town03_type001_subtype0001_scenario00012",
+        "vehicles": 4,
+        "duration_s": 10.0
+      },
+      {
+        "name": "DeepAccident_val_02/type1_subtype1_normal/Town03_type001_subtype0001_scenario00027",
+        "vehicles": 4,
+        "duration_s": 10.0
+      },
+      {
+        "name": "DeepAccident_val_02/type1_subtype1_normal/Town04_type001_subtype0001_scenario00007",
+        "vehicles": 4,
+        "duration_s": 8.2
+      },
+      {
+        "name": "DeepAccident_val_02/type1_subtype1_normal/Town04_type001_subtype0001_scenario00017",
+        "vehicles": 4,
+        "duration_s": 6.0
+      },
+      {
+        "name": "DeepAccident_val_02/type1_subtype1_normal/Town04_type001_subtype0001_scenario00038",
+        "vehicles": 4,
+        "duration_s": 10.0
+      },
+      {
+        "name": "DeepAccident_val_02/type1_subtype1_normal/Town05_type001_subtype0001_scenario00017",
+        "vehicles": 4,
+        "duration_s": 10.0
+      },
+      {
+        "name": "DeepAccident_val_02/type1_subtype1_normal/Town05_type001_subtype0001_scenario00025",
+        "vehicles": 4,
+        "duration_s": 10.0
+      },
+      {
+        "name": "DeepAccident_val_02/type1_subtype1_normal/Town07_type001_subtype0001_scenario00014",
+        "vehicles": 4,
+        "duration_s": 10.0
+      },
+      {
+        "name": "DeepAccident_val_02/type1_subtype1_normal/Town07_type001_subtype0001_scenario00030",
+        "vehicles": 4,
+        "duration_s": 10.0
+      },
+      {
+        "name": "DeepAccident_val_02/type1_subtype1_normal/Town10HD_type001_subtype0001_scenario00020",
+        "vehicles": 4,
+        "duration_s": 10.0
+      },
+      {
+        "name": "DeepAccident_val_02/type1_subtype1_normal/Town10HD_type001_subtype0001_scenario00022",
+        "vehicles": 4,
+        "duration_s": 10.0
+      },
+      {
+        "name": "DeepAccident_val_02/type1_subtype1_normal/Town10HD_type001_subtype0001_scenario00035",
+        "vehicles": 4,
+        "duration_s": 10.0
+      },
+      {
+        "name": "DeepAccident_val_02/type1_subtype2_accident/Town03_type001_subtype0002_scenario00005",
+        "vehicles": 4,
+        "duration_s": 7.4
+      },
+      {
+        "name": "DeepAccident_val_02/type1_subtype2_accident/Town03_type001_subtype0002_scenario00011",
+        "vehicles": 4,
+        "duration_s": 6.2
+      },
+      {
+        "name": "DeepAccident_val_02/type1_subtype2_accident/Town03_type001_subtype0002_scenario00017",
+        "vehicles": 4,
+        "duration_s": 5.0
+      },
+      {
+        "name": "DeepAccident_val_02/type1_subtype2_accident/Town04_type001_subtype0002_scenario00010",
+        "vehicles": 4,
+        "duration_s": 4.7
+      },
+      {
+        "name": "DeepAccident_val_02/type1_subtype2_accident/Town04_type001_subtype0002_scenario00014",
+        "vehicles": 4,
+        "duration_s": 6.8
+      },
+      {
+        "name": "DeepAccident_val_02/type1_subtype2_accident/Town04_type001_subtype0002_scenario00021",
+        "vehicles": 4,
+        "duration_s": 3.9
+      },
+      {
+        "name": "DeepAccident_val_02/type1_subtype2_accident/Town05_type001_subtype0002_scenario00033",
+        "vehicles": 4,
+        "duration_s": 6.9
+      },
+      {
+        "name": "DeepAccident_val_02/type1_subtype2_accident/Town07_type001_subtype0002_scenario00001",
+        "vehicles": 4,
+        "duration_s": 5.4
+      },
+      {
+        "name": "DeepAccident_val_02/type1_subtype2_accident/Town07_type001_subtype0002_scenario00019",
+        "vehicles": 4,
+        "duration_s": 5.4
+      },
+      {
+        "name": "DeepAccident_val_02/type1_subtype2_accident/Town07_type001_subtype0002_scenario00027",
+        "vehicles": 4,
+        "duration_s": 6.0
+      },
+      {
+        "name": "DeepAccident_val_02/type1_subtype2_accident/Town07_type001_subtype0002_scenario00031",
+        "vehicles": 4,
+        "duration_s": 5.8
+      },
+      {
+        "name": "DeepAccident_val_02/type1_subtype2_accident/Town07_type001_subtype0002_scenario00037",
+        "vehicles": 4,
+        "duration_s": 7.7
+      },
+      {
+        "name": "DeepAccident_val_02/type1_subtype2_accident/Town10HD_type001_subtype0002_scenario00010",
+        "vehicles": 4,
+        "duration_s": 5.0
+      },
+      {
+        "name": "DeepAccident_val_02/type1_subtype2_normal/Town03_type001_subtype0002_scenario00005",
+        "vehicles": 4,
+        "duration_s": 10.0
+      },
+      {
+        "name": "DeepAccident_val_02/type1_subtype2_normal/Town03_type001_subtype0002_scenario00017",
+        "vehicles": 4,
+        "duration_s": 9.5
+      },
+      {
+        "name": "DeepAccident_val_02/type1_subtype2_normal/Town03_type001_subtype0002_scenario00028",
+        "vehicles": 4,
+        "duration_s": 9.3
+      },
+      {
+        "name": "DeepAccident_val_02/type1_subtype2_normal/Town03_type001_subtype0002_scenario00030",
+        "vehicles": 4,
+        "duration_s": 10.0
+      },
+      {
+        "name": "DeepAccident_val_02/type1_subtype2_normal/Town04_type001_subtype0002_scenario00010",
+        "vehicles": 4,
+        "duration_s": 10.0
+      },
+      {
+        "name": "DeepAccident_val_02/type1_subtype2_normal/Town04_type001_subtype0002_scenario00014",
+        "vehicles": 4,
+        "duration_s": 10.0
+      },
+      {
+        "name": "DeepAccident_val_02/type1_subtype2_normal/Town04_type001_subtype0002_scenario00020",
+        "vehicles": 4,
+        "duration_s": 10.0
+      },
+      {
+        "name": "DeepAccident_val_02/type1_subtype2_normal/Town04_type001_subtype0002_scenario00021",
+        "vehicles": 4,
+        "duration_s": 10.0
+      },
+      {
+        "name": "DeepAccident_val_02/type1_subtype2_normal/Town04_type001_subtype0002_scenario00025",
+        "vehicles": 4,
+        "duration_s": 10.0
+      },
+      {
+        "name": "DeepAccident_val_02/type1_subtype2_normal/Town05_type001_subtype0002_scenario00004",
+        "vehicles": 4,
+        "duration_s": 10.0
+      },
+      {
+        "name": "DeepAccident_val_02/type1_subtype2_normal/Town05_type001_subtype0002_scenario00033",
+        "vehicles": 4,
+        "duration_s": 10.0
+      },
+      {
+        "name": "DeepAccident_val_02/type1_subtype2_normal/Town07_type001_subtype0002_scenario00010",
+        "vehicles": 4,
+        "duration_s": 10.0
+      }
+    ]
+  },
+  "protocol": {
+    "seed": 42,
+    "listener_seed": 0,
+    "observed_steps": 10,
+    "prediction_steps": 20,
+    "assignment_policy": "Homogeneous: all LSTM. Heterogeneous: first ten frozen OPV2V random assignments restricted to physical V1-V4; repetitions allowed.",
+    "assignment_provenance_sha256": "d6c8eeb477dde701243168a8627b11cfdd8ce1cd3811168942deb78d42485190",
+    "detector": "Saved CenterPoint detections",
+    "detector_reflect_lidar_y": false,
+    "detector_range_m": 50.0,
+    "tracker": "distance_association",
+    "calibration": "clean motion_covariance",
+    "covariance_bins": 10,
+    "category_l_fusion": "linear_fusion",
+    "cross_error_bound": true,
+    "gate_ratio": 1.0,
+    "category_s_enabled": true,
+    "category_s_fusion": "gp_vector",
+    "category_s_execution": "sequential CPU",
+    "association_distance_m": 0.2,
+    "new_s_max_range_m": 50.0,
+    "new_s_max_l_rotated_bev_iou": 0.1,
+    "alignment_min_points": 10,
+    "evaluation_iou_threshold": 0.7,
+    "evaluation_iou_geometry": "axis_aligned_BEV",
+    "visualization": null,
+    "resources": {
+      "physical_gpu": 1,
+      "logical_device": "cuda:0",
+      "cpu_cores": 1,
+      "numerical_threads": 1,
+      "allocation_limit_bytes": 3221225472,
+      "rss_stop_bytes": 3758096384,
+      "torch_gpu_allocator_fraction": 0.25
+    },
+    "metrics": {
+      "triplet_order": [
+        "MSE_2D",
+        "ADE",
+        "FDE"
+      ],
+      "units": [
+        "m^2",
+        "m",
+        "m"
+      ],
+      "averaging": "Equal weight per GT-matched forecast appearance over its available capped future",
+      "local_population": "by_source.category_I_ego and category_I_fused: paired ego forecasts accepted for L fusion",
+      "overall_before": "ego_observed_before: all matched ego forecasts using existing full-output evaluator associations",
+      "overall_after": "overall: all GT-matched final L and S forecasts",
+      "hit_rate": "Hit@0.5: FDE <= 0.5 m / all GT appearances; misses and empty futures are failures",
+      "false_positives": "Unmatched predictions / (matched + unmatched predictions); no past-GT exemptions"
+    },
+    "repeatability": "Seeds and assignments are fixed; asynchronous ZMQ arrival and hardware/runtime differences can change the associated population",
+    "ego_policy": {
+      "homogeneous": "Physical V1,V2,V3,V4 once each, in row order",
+      "heterogeneous": "random.Random(42).choice([vehicle_1,vehicle_2,vehicle_3,vehicle_4]) once per row; fixed across all scenarios"
+    },
+    "ego_selection_seed": 42
+  },
+  "models": {
+    "lstm": {
+      "layout": "track",
+      "checkpoint": "checkpoints/DeepAccident/10_20/lstm_bivariate_relative/best.pth",
+      "checkpoint_sha256": "e0837fa354c148e68e5b574cc39b5f32e6fb630552c058a5cb860f12d9a200f6",
+      "checkpoint_bytes": 27677876,
+      "calibration_certificate": "/media/nadya/86bf701c-9a26-47cf-89c1-3a952cb40cc1/coltp_datasets/DeepAccident/certificates/10_20/model/clean/lstm.json",
+      "certificate_status": "ready",
+      "certificate_sha256": "0bd0110c8a278c8adc0828e7e51f90f0e72fd59430ef47782e6e1c9d4824bfcd"
+    },
+    "gan": {
+      "layout": "track",
+      "checkpoint": "checkpoints/DeepAccident/10_20/gan_bivariate/best.pth",
+      "checkpoint_sha256": "bbde733e708c351d24372abab15c95fd1207ae44d5667f3adba742c359fabf5f",
+      "checkpoint_bytes": 11533928,
+      "calibration_certificate": "/media/nadya/86bf701c-9a26-47cf-89c1-3a952cb40cc1/coltp_datasets/DeepAccident/certificates/10_20/model/clean/gan.json",
+      "certificate_status": "ready",
+      "certificate_sha256": "581744b3631e7395d4abbc1e5d814611e8869dad9bff360434bbc7a45d1a9767"
+    },
+    "transformer": {
+      "layout": "track",
+      "checkpoint": "checkpoints/DeepAccident/10_20/transformer_bivariate/best.pth",
+      "checkpoint_sha256": "266a28cfe6e6c4eb7b4599c1d000194c100578af3f26b7c9b4b9397ccb8ac116",
+      "checkpoint_bytes": 16832450,
+      "calibration_certificate": "/media/nadya/86bf701c-9a26-47cf-89c1-3a952cb40cc1/coltp_datasets/DeepAccident/certificates/10_20/model/clean/transformer.json",
+      "certificate_status": "ready",
+      "certificate_sha256": "27e7303a67656a99fd1b54d58d0e1adf629ae42f356511b06e95e24994bef663"
+    },
+    "gat": {
+      "layout": "scene",
+      "checkpoint": "checkpoints/DeepAccident/10_20/gat_bivariate/best.pth",
+      "checkpoint_sha256": "6ad7337b023475d8b1dcebe00da8ff5ed1abccbad94b354623a5d56b2634b33f",
+      "checkpoint_bytes": 30871881,
+      "calibration_certificate": "/media/nadya/86bf701c-9a26-47cf-89c1-3a952cb40cc1/coltp_datasets/DeepAccident/certificates/10_20/model/clean/gat.json",
+      "certificate_status": "ready",
+      "certificate_sha256": "d12fa50801aaeea140b5b62fb2f6e0aaf44844e251e2e7b0b8ab36b02c615711"
+    },
+    "gcn": {
+      "layout": "scene",
+      "checkpoint": "checkpoints/DeepAccident/10_20/gcn_bivariate/best.pth",
+      "checkpoint_sha256": "5aa14a0c38e91c573005ebf5051cbb4be16815e2927d0cf28b6516ab57b2c553",
+      "checkpoint_bytes": 29278068,
+      "calibration_certificate": "/media/nadya/86bf701c-9a26-47cf-89c1-3a952cb40cc1/coltp_datasets/DeepAccident/certificates/10_20/model/clean/gcn.json",
+      "certificate_status": "ready",
+      "certificate_sha256": "f2309a8bba32f4ab92166d2325de4e0b7360ca37f8b54e26e7fa115f7d995d2a"
+    },
+    "grip_plus_plus": {
+      "layout": "scene",
+      "checkpoint": "checkpoints/DeepAccident/10_20/grip_plus_plus_bivariate/best.pth",
+      "checkpoint_sha256": "1576239bd7c29520b44c81a0d2275e5ee245adbc873228e0a104630435551d4f",
+      "checkpoint_bytes": 5534876,
+      "calibration_certificate": "/media/nadya/86bf701c-9a26-47cf-89c1-3a952cb40cc1/coltp_datasets/DeepAccident/certificates/10_20/model/clean/grip_plus_plus.json",
+      "certificate_status": "ready",
+      "certificate_sha256": "9eb7d2eb624992d49de23f660206a6cc7d0c6b84df6a660eeaa9b73e476cc097"
+    },
+    "trajectron_plus_plus": {
+      "layout": "scene",
+      "checkpoint": "checkpoints/DeepAccident/10_20/trajectron_plus_plus_bivariate/best.pth",
+      "checkpoint_sha256": "efff78f9a44761a6006ba751a1fdbbcac436f461ddb95b2e0da3a88a8e4cfcd4",
+      "checkpoint_bytes": 1800407,
+      "calibration_certificate": "/media/nadya/86bf701c-9a26-47cf-89c1-3a952cb40cc1/coltp_datasets/DeepAccident/certificates/10_20/model/clean/trajectron_plus_plus.json",
+      "certificate_status": "ready",
+      "certificate_sha256": "f304528bf487805110390a18b6fb1db29de61fb9719a53953d15302bc0714fcd"
+    }
+  },
+  "configs": [
+    {
+      "id": "config_01",
+      "table": "homogeneous",
+      "path": "data/configs/DeepAccident/experiments/valid_10_20/homogeneous/config_01.yaml",
+      "sha256": "c0d6fbf46199928f45568e83355a610415f6422445733fab78e03a1ec03acd87",
+      "assignment": {
+        "vehicle_1": "lstm",
+        "vehicle_2": "lstm",
+        "vehicle_3": "lstm",
+        "vehicle_4": "lstm"
+      },
+      "ego_vehicle": "vehicle_1",
+      "source_opv2v_config": "data/configs/OPV2V/experiments/test_v1_10_20/config_01.yaml",
+      "source_opv2v_config_sha256": "fb3ce6fdd7fa4b7a3735d09688e80be44afbc670517c7d33420b1ccd64648b39",
+      "status": "prepared_certificate_fitting_pending"
+    },
+    {
+      "id": "config_02",
+      "table": "homogeneous",
+      "path": "data/configs/DeepAccident/experiments/valid_10_20/homogeneous/config_02.yaml",
+      "sha256": "a47f9db704a2cfc149b813f39b0bf8fd5560f60079be544b8db689a9603c44ac",
+      "assignment": {
+        "vehicle_1": "lstm",
+        "vehicle_2": "lstm",
+        "vehicle_3": "lstm",
+        "vehicle_4": "lstm"
+      },
+      "ego_vehicle": "vehicle_2",
+      "source_opv2v_config": "data/configs/OPV2V/experiments/test_v1_10_20/config_01.yaml",
+      "source_opv2v_config_sha256": "fb3ce6fdd7fa4b7a3735d09688e80be44afbc670517c7d33420b1ccd64648b39",
+      "status": "prepared_certificate_fitting_pending"
+    },
+    {
+      "id": "config_03",
+      "table": "homogeneous",
+      "path": "data/configs/DeepAccident/experiments/valid_10_20/homogeneous/config_03.yaml",
+      "sha256": "da2959b1d04f30c351a7aa4b3d965be2e57ae769fd1cbcd647fdda6490b220b0",
+      "assignment": {
+        "vehicle_1": "lstm",
+        "vehicle_2": "lstm",
+        "vehicle_3": "lstm",
+        "vehicle_4": "lstm"
+      },
+      "ego_vehicle": "vehicle_3",
+      "source_opv2v_config": "data/configs/OPV2V/experiments/test_v1_10_20/config_01.yaml",
+      "source_opv2v_config_sha256": "fb3ce6fdd7fa4b7a3735d09688e80be44afbc670517c7d33420b1ccd64648b39",
+      "status": "prepared_certificate_fitting_pending"
+    },
+    {
+      "id": "config_04",
+      "table": "homogeneous",
+      "path": "data/configs/DeepAccident/experiments/valid_10_20/homogeneous/config_04.yaml",
+      "sha256": "8004e09eb433e8d41480ccb3be06b00529c5365cf8688c8ee685213b37f5d935",
+      "assignment": {
+        "vehicle_1": "lstm",
+        "vehicle_2": "lstm",
+        "vehicle_3": "lstm",
+        "vehicle_4": "lstm"
+      },
+      "ego_vehicle": "vehicle_4",
+      "source_opv2v_config": "data/configs/OPV2V/experiments/test_v1_10_20/config_01.yaml",
+      "source_opv2v_config_sha256": "fb3ce6fdd7fa4b7a3735d09688e80be44afbc670517c7d33420b1ccd64648b39",
+      "status": "prepared_certificate_fitting_pending"
+    },
+    {
+      "id": "config_01",
+      "table": "heterogeneous",
+      "path": "data/configs/DeepAccident/experiments/valid_10_20/heterogeneous/config_01.yaml",
+      "sha256": "ba2552d3a11745b81e0546e59cfe58260012c51c9e5ada933ab7278549929d3a",
+      "assignment": {
+        "vehicle_1": "grip_plus_plus",
+        "vehicle_2": "lstm",
+        "vehicle_3": "lstm",
+        "vehicle_4": "grip_plus_plus"
+      },
+      "ego_vehicle": "vehicle_1",
+      "source_opv2v_config": "data/configs/OPV2V/experiments/test_v1_10_20/config_02.yaml",
+      "source_opv2v_config_sha256": "b493db081da9e9cbdf783c5e1d5b75c8835ee41fdd4dd8e12d252d8666c4079d",
+      "status": "prepared_certificate_fitting_pending"
+    },
+    {
+      "id": "config_02",
+      "table": "heterogeneous",
+      "path": "data/configs/DeepAccident/experiments/valid_10_20/heterogeneous/config_02.yaml",
+      "sha256": "970079c6f0efdc7ed07bc0bed135800cbf9ef3222e41f32fb69fdfe30f8c9613",
+      "assignment": {
+        "vehicle_1": "gan",
+        "vehicle_2": "grip_plus_plus",
+        "vehicle_3": "lstm",
+        "vehicle_4": "grip_plus_plus"
+      },
+      "ego_vehicle": "vehicle_1",
+      "source_opv2v_config": "data/configs/OPV2V/experiments/test_v1_10_20/config_03.yaml",
+      "source_opv2v_config_sha256": "dca8c9ee8a52523fafa5cd6c8bfda0b03acdd653a278701439f5a324940a3918",
+      "status": "prepared_certificate_fitting_pending"
+    },
+    {
+      "id": "config_03",
+      "table": "heterogeneous",
+      "path": "data/configs/DeepAccident/experiments/valid_10_20/heterogeneous/config_03.yaml",
+      "sha256": "344dc93ed1334da84e72bdc5521433506fd726bd5302cd7bb22dd040202ccd92",
+      "assignment": {
+        "vehicle_1": "gcn",
+        "vehicle_2": "gat",
+        "vehicle_3": "lstm",
+        "vehicle_4": "lstm"
+      },
+      "ego_vehicle": "vehicle_3",
+      "source_opv2v_config": "data/configs/OPV2V/experiments/test_v1_10_20/config_04.yaml",
+      "source_opv2v_config_sha256": "4d79dc1260d2090398d3f87d93ded72075174fc939a2788f13e722cde78a31d1",
+      "status": "prepared_certificate_fitting_pending"
+    },
+    {
+      "id": "config_04",
+      "table": "heterogeneous",
+      "path": "data/configs/DeepAccident/experiments/valid_10_20/heterogeneous/config_04.yaml",
+      "sha256": "3bed57552a3391c1b790ca1a1517e741e6c53d8e57420aa12cf65c795fb249f4",
+      "assignment": {
+        "vehicle_1": "gcn",
+        "vehicle_2": "gcn",
+        "vehicle_3": "lstm",
+        "vehicle_4": "gcn"
+      },
+      "ego_vehicle": "vehicle_2",
+      "source_opv2v_config": "data/configs/OPV2V/experiments/test_v1_10_20/config_05.yaml",
+      "source_opv2v_config_sha256": "d0031a16647f11d06e04ce2f3d0b45444c7952ee207a6f03ae43630a3969aa8b",
+      "status": "prepared_certificate_fitting_pending"
+    },
+    {
+      "id": "config_05",
+      "table": "heterogeneous",
+      "path": "data/configs/DeepAccident/experiments/valid_10_20/heterogeneous/config_05.yaml",
+      "sha256": "86484f37d73034eac19d09dad981ebd82306cf1f254a2b36aed14db7096552bc",
+      "assignment": {
+        "vehicle_1": "grip_plus_plus",
+        "vehicle_2": "gcn",
+        "vehicle_3": "gat",
+        "vehicle_4": "gan"
+      },
+      "ego_vehicle": "vehicle_2",
+      "source_opv2v_config": "data/configs/OPV2V/experiments/test_v1_10_20/config_06.yaml",
+      "source_opv2v_config_sha256": "6335c80f5a9b382bbb8b0127f3438d90ea763a4457ba1c4b22ad5d4befb0599d",
+      "status": "prepared_certificate_fitting_pending"
+    },
+    {
+      "id": "config_06",
+      "table": "heterogeneous",
+      "path": "data/configs/DeepAccident/experiments/valid_10_20/heterogeneous/config_06.yaml",
+      "sha256": "b5284a8a321fc019b5827817a0ec2a5b5129157f1bca41444d261cc2e847a50b",
+      "assignment": {
+        "vehicle_1": "trajectron_plus_plus",
+        "vehicle_2": "trajectron_plus_plus",
+        "vehicle_3": "lstm",
+        "vehicle_4": "trajectron_plus_plus"
+      },
+      "ego_vehicle": "vehicle_2",
+      "source_opv2v_config": "data/configs/OPV2V/experiments/test_v1_10_20/config_07.yaml",
+      "source_opv2v_config_sha256": "74462bfffe1fae4da1bac547af337cc2c279d3bb44b54c54b4ba778d5ca5d20f",
+      "status": "prepared_certificate_fitting_pending"
+    },
+    {
+      "id": "config_07",
+      "table": "heterogeneous",
+      "path": "data/configs/DeepAccident/experiments/valid_10_20/heterogeneous/config_07.yaml",
+      "sha256": "771abfa74b748a94c3c52567c9720d0dca81b30a7cd006a5d7df99ff5f9d1a2e",
+      "assignment": {
+        "vehicle_1": "gat",
+        "vehicle_2": "transformer",
+        "vehicle_3": "transformer",
+        "vehicle_4": "gan"
+      },
+      "ego_vehicle": "vehicle_1",
+      "source_opv2v_config": "data/configs/OPV2V/experiments/test_v1_10_20/config_08.yaml",
+      "source_opv2v_config_sha256": "f8b4a29939aec13e6f2780654197e78278ca11eb2676e7c91c70401a34658eaa",
+      "status": "prepared_certificate_fitting_pending"
+    },
+    {
+      "id": "config_08",
+      "table": "heterogeneous",
+      "path": "data/configs/DeepAccident/experiments/valid_10_20/heterogeneous/config_08.yaml",
+      "sha256": "ba39957e3787fff7e1d62d6d89e265b278523df170e3121180ae3ea95e561001",
+      "assignment": {
+        "vehicle_1": "lstm",
+        "vehicle_2": "lstm",
+        "vehicle_3": "gat",
+        "vehicle_4": "lstm"
+      },
+      "ego_vehicle": "vehicle_1",
+      "source_opv2v_config": "data/configs/OPV2V/experiments/test_v1_10_20/config_09.yaml",
+      "source_opv2v_config_sha256": "da04dcbca3aba137a2ba0c45c7478b16319b35240fe6d0892a0151dc37f56bf8",
+      "status": "prepared_certificate_fitting_pending"
+    },
+    {
+      "id": "config_09",
+      "table": "heterogeneous",
+      "path": "data/configs/DeepAccident/experiments/valid_10_20/heterogeneous/config_09.yaml",
+      "sha256": "c5048a45db4facf725b1919823faf7c706a866223e06377ecdbd3f0a1bd6c842",
+      "assignment": {
+        "vehicle_1": "gcn",
+        "vehicle_2": "transformer",
+        "vehicle_3": "trajectron_plus_plus",
+        "vehicle_4": "lstm"
+      },
+      "ego_vehicle": "vehicle_4",
+      "source_opv2v_config": "data/configs/OPV2V/experiments/test_v1_10_20/config_10.yaml",
+      "source_opv2v_config_sha256": "73565fcf2ddba52198b28fa55317ebe1476d912a76e1f1f8761880f2c56337c0",
+      "status": "prepared_certificate_fitting_pending"
+    },
+    {
+      "id": "config_10",
+      "table": "heterogeneous",
+      "path": "data/configs/DeepAccident/experiments/valid_10_20/heterogeneous/config_10.yaml",
+      "sha256": "0f0c29d7e2d614d3c15d46efdbacabbc87efa1c062cbcaa847127dd597e30832",
+      "assignment": {
+        "vehicle_1": "lstm",
+        "vehicle_2": "gat",
+        "vehicle_3": "lstm",
+        "vehicle_4": "gcn"
+      },
+      "ego_vehicle": "vehicle_1",
+      "source_opv2v_config": "data/configs/OPV2V/experiments/test_v1_10_20/config_11.yaml",
+      "source_opv2v_config_sha256": "3aea00135e9ac3c0a4381c0b2a66ab1d19c39914d71e1bc9a9fc3f764d657f12",
+      "status": "prepared_certificate_fitting_pending"
+    }
+  ],
+  "detector_data": {
+    "project_path": "/media/nadya/86bf701c-9a26-47cf-89c1-3a952cb40cc1/coltp_datasets/DeepAccident/detections",
+    "slots": {
+      "vehicle_1": "valid/0",
+      "vehicle_2": "valid/1",
+      "vehicle_3": "valid/2",
+      "vehicle_4": "valid/3"
+    },
+    "physical_storage_root": "/media/nadya/86bf701c-9a26-47cf-89c1-3a952cb40cc1/coltp_datasets/DeepAccident/detections",
+    "path_setup": "Read saved detections directly from the dataset detection folder."
+  },
+  "certificate_preflight": {
+    "current_usable_models": 7,
+    "required_models": 7,
+    "fit_required": false,
+    "certificate_type": "clean motion_covariance; ten covariance bins",
+    "existing_lstm_certificate": "/media/nadya/86bf701c-9a26-47cf-89c1-3a952cb40cc1/coltp_datasets/certificates/historical/outputs/calibration/DeepAccident/lstm/10_20/motion_covariance/certificate.json",
+    "existing_lstm_checkpoint_sha256": "d1e4318d65110371d2051b47d015e003ee701f5ce70d4b95965505b54986ad13",
+    "current_lstm_checkpoint_sha256": "e0837fa354c148e68e5b574cc39b5f32e6fb630552c058a5cb860f12d9a200f6",
+    "existing_lstm_certificate_usable": false,
+    "reason": "The old LSTM certificate binds a different checkpoint; other models have no current certificates. Do not substitute OPV2V certificates."
+  },
+  "metric_sources": {
+    "local_before": "by_source.category_I_ego",
+    "local_after": "by_source.category_I_fused",
+    "overall_before": "ego_observed_before",
+    "overall_after": "overall"
+  },
+  "source_files": [
+    {
+      "path": "__init__.py",
+      "sha256": "86c859a67c74feea6a0be92e046d8ae5a6037cdfd01945db1637dbac7f60109c",
+      "bytes": 109
+    },
+    {
+      "path": "calibration/__init__.py",
+      "sha256": "8315718e6c0025fb42716825aac94bb5e3c086db8d02b673b181c5299dfaeb46",
+      "bytes": 127
+    },
+    {
+      "path": "calibration/create_certificate.py",
+      "sha256": "848ec13059257c3141fe675237a223b83c9736058db4cef08018937d5b79e51a",
+      "bytes": 22556
+    },
+    {
+      "path": "calibration/data/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "calibration/data/gaussian.py",
+      "sha256": "448784d9977047d03e13819f6f0e7a6838e08ceea1d0380ccb4ac7d3a91e6210",
+      "bytes": 27031
+    },
+    {
+      "path": "calibration/data/load_calibration_set.py",
+      "sha256": "10b2adc6cb6a301288bb0bfa3756fb5a5dfb37b4e0a65b6e199c351cf101f2da",
+      "bytes": 7307
+    },
+    {
+      "path": "calibration/gt_cov_certificate.py",
+      "sha256": "985b80878e6fdb05881a70998659ba9ee0896e6e6642f8c63631a229d8d2e72d",
+      "bytes": 2987
+    },
+    {
+      "path": "calibration/lookup.py",
+      "sha256": "dd0147ec2bd5527d2e0505311428e3cb0bfcbdfc02bf80eb0b9b0dab315f0606",
+      "bytes": 14364
+    },
+    {
+      "path": "calibration/motion_cov_certificate.py",
+      "sha256": "3c06de1c15c1bbbf7d1dd7132a436a62144ec6d12d9532c37dfb5e1d7dbb0629",
+      "bytes": 13886
+    },
+    {
+      "path": "data/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "data/preprocess/__init__.py",
+      "sha256": "86c859a67c74feea6a0be92e046d8ae5a6037cdfd01945db1637dbac7f60109c",
+      "bytes": 109
+    },
+    {
+      "path": "data/preprocess/constants.py",
+      "sha256": "c41f7508fa55795d5ca39413c40d3902c20d2294f720ad4cd1f4d3399b8127c5",
+      "bytes": 848
+    },
+    {
+      "path": "data/preprocess/math_helper.py",
+      "sha256": "97e6cadbb0f422464ea120816828de4823ad16d596a0987dab25f9e17a43b61c",
+      "bytes": 4157
+    },
+    {
+      "path": "data/preprocess/occlusions.py",
+      "sha256": "08830431abb337c956d659f3f242ebd5865dc5b95e2c43058102b863100286d4",
+      "bytes": 5571
+    },
+    {
+      "path": "data/preprocess/preprocess_DeepAccident.py",
+      "sha256": "bb0ae8088d89c21fedf368c481ecb2624c8343ec731bea6f68ebe8c40184fafd",
+      "bytes": 17970
+    },
+    {
+      "path": "data/preprocess/preprocess_OPV2V.py",
+      "sha256": "e1c51fd19a04e47b5ce593536f183784055bced2fbca42bbd639f960852b385b",
+      "bytes": 13647
+    },
+    {
+      "path": "evaluation/__init__.py",
+      "sha256": "a31b590481dc81e0a4e78a7f1931cd1a88916398e9d3f788f79dca5138be7583",
+      "bytes": 345
+    },
+    {
+      "path": "evaluation/cleanup.py",
+      "sha256": "3d952e9b5c884d90910c8210bdcad8df4a9bd4fdbba2bd2e01849af9c4246332",
+      "bytes": 358
+    },
+    {
+      "path": "evaluation/evaluator.py",
+      "sha256": "213dbeecd674efc69fa23bc2a74dd2f16c60115017ed931a9678c73c894162cc",
+      "bytes": 56551
+    },
+    {
+      "path": "evaluation/gt_calibration.py",
+      "sha256": "e02ec7862957acb388bc55e1196c87a7f5b1d4e610d37505804131ae2ffb9913",
+      "bytes": 24905
+    },
+    {
+      "path": "evaluation/matching.py",
+      "sha256": "5988fd24d31587c510b556183a3d8589cc4f79d784aff78bafb0f37bb31222a3",
+      "bytes": 2560
+    },
+    {
+      "path": "evaluation/metrics/distance_metrics.py",
+      "sha256": "11ada9a5e1c269bcb3e94e59e77dbb5febbfb2160f5e9784c6de2ce75f99b94b",
+      "bytes": 3823
+    },
+    {
+      "path": "evaluation/metrics/uncertainty_metrics.py",
+      "sha256": "c86949bed80e2ab9e2235d9cc11d4276b22f87f31f9be023f68f65f735c9b04c",
+      "bytes": 14328
+    },
+    {
+      "path": "evaluation/paths.py",
+      "sha256": "c792579aa35ab50a0e80ffaebfe400098119742effb1ee69393ef1cdc6670f22",
+      "bytes": 729
+    },
+    {
+      "path": "evaluation/plotting/__init__.py",
+      "sha256": "88a07c67bcdef9880042b9344a21c0e31cb31da369767f7fcac23189f865d283",
+      "bytes": 1300
+    },
+    {
+      "path": "evaluation/plotting/plot_calibration.py",
+      "sha256": "beeb587dffee72220458773361c45bf2440285c661116438233228176956e028",
+      "bytes": 1972
+    },
+    {
+      "path": "evaluation/plotting/plot_delay.py",
+      "sha256": "e3e4f0d5915700fa5dab5ae936028d7de62a03709c290135b35bd322f66a7c53",
+      "bytes": 2207
+    },
+    {
+      "path": "evaluation/plotting/plot_message_size.py",
+      "sha256": "2a13620ac44422406c16c49e2ccebdb83658ad06c76fc0c508d8aa9b48b11b90",
+      "bytes": 2310
+    },
+    {
+      "path": "evaluation/plotting/plot_runtime.py",
+      "sha256": "1e42cfe43c8e88bca32ad23c076ad505af8d87aebf07165e1096424fb6583eec",
+      "bytes": 3079
+    },
+    {
+      "path": "evaluation/plotting/plot_uncertainty.py",
+      "sha256": "db3faee3e90f73fc1418d6302bea54b3f2cebf391417c6278152d0ee5053baa9",
+      "bytes": 4859
+    },
+    {
+      "path": "evaluation/uncertainty_accumulator.py",
+      "sha256": "9afc5d736077f7172a254991ecd43ad87e0b490cdda01232f52dcbe18fb5ade9",
+      "bytes": 18926
+    },
+    {
+      "path": "intelligent_vehicles/__init__.py",
+      "sha256": "20068d8dd8ebd76c827d8fcd59aa3d85fad44d64ccb5da9a4f6403cad182019c",
+      "bytes": 144
+    },
+    {
+      "path": "intelligent_vehicles/communication/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "intelligent_vehicles/communication/broadcaster.py",
+      "sha256": "d9a62465d2c89dbdf352d9f2d4f55a1b13c1552fd9fafafa978b55c4141154c5",
+      "bytes": 9712
+    },
+    {
+      "path": "intelligent_vehicles/communication/codec.py",
+      "sha256": "46b16d5a875cb7caddd3eb3f6863bc075410ababe954911c426408e64e12f476",
+      "bytes": 4184
+    },
+    {
+      "path": "intelligent_vehicles/communication/listener.py",
+      "sha256": "792bb44267265ad6f13eddfdc41af1fdfc0f534111903c136186652aa2793131",
+      "bytes": 13921
+    },
+    {
+      "path": "intelligent_vehicles/fusion/__init__.py",
+      "sha256": "197166cb6535512d624f7d44360363e3231423bdd3ecb0c85f282abdd0f9d327",
+      "bytes": 180
+    },
+    {
+      "path": "intelligent_vehicles/fusion/alignment/__init__.py",
+      "sha256": "9647d397ab0c401c3fd59204c4de4159cbdf729e8a7b9190aeee46cf70d7b455",
+      "bytes": 135
+    },
+    {
+      "path": "intelligent_vehicles/fusion/alignment/prediction_time_aligner.py",
+      "sha256": "4aabd99dcdeebfc519292acca89221ae5c6652124d5de3b57eae17c13c993ade",
+      "bytes": 10209
+    },
+    {
+      "path": "intelligent_vehicles/fusion/gp_fusion.py",
+      "sha256": "c5bb09a7deb3587f47080ebf3e6dc34c1e5af276590e9decac6e4167e27e4426",
+      "bytes": 17034
+    },
+    {
+      "path": "intelligent_vehicles/fusion/linear_fusion.py",
+      "sha256": "d3443918346e8225fa73ad148f1212adf924adcdf00e3f65abc0f6630e3b2076",
+      "bytes": 19078
+    },
+    {
+      "path": "intelligent_vehicles/initialize.py",
+      "sha256": "29463417809d9decf6c759a5b291fc78ea878a0ccb3432c44f7226ddf6fdf618",
+      "bytes": 6492
+    },
+    {
+      "path": "intelligent_vehicles/objectstore/__init__.py",
+      "sha256": "05c59ba55ecae057faff0cf2e434cdd63bf72247abc1f3f4b50fbeb3c58e8ac0",
+      "bytes": 202
+    },
+    {
+      "path": "intelligent_vehicles/objectstore/geometry.py",
+      "sha256": "558d9b3ed681ee968f33819436bfd11c87b02286527e5f0e8b6ecbbe376c2f38",
+      "bytes": 4099
+    },
+    {
+      "path": "intelligent_vehicles/objectstore/initialize.py",
+      "sha256": "d6badba6da3bd5e71e21d6f211f63d844bb8200c1ad59113adf8b13ac8fec98f",
+      "bytes": 232
+    },
+    {
+      "path": "intelligent_vehicles/objectstore/object_graph.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "intelligent_vehicles/objectstore/object_map.py",
+      "sha256": "60de19bb1faa6de5fc1e9d02002f84ac062edc997afcedfc497981decdf6b1b2",
+      "bytes": 16107
+    },
+    {
+      "path": "intelligent_vehicles/perception/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "intelligent_vehicles/perception/detectors/__init__.py",
+      "sha256": "501faeea5643bacab69f53ed5463d8fa9bb15ac0d67184470d5af034e3970322",
+      "bytes": 208
+    },
+    {
+      "path": "intelligent_vehicles/perception/detectors/centerpoint_wrapper.py",
+      "sha256": "a637e048bbde33e9e9296e49e12854d744605909f4623e80f525905ce89bab31",
+      "bytes": 2389
+    },
+    {
+      "path": "intelligent_vehicles/perception/detectors/gt_occ_wrapper.py",
+      "sha256": "2dc40c71429f2b92f0601b6fa248d0176cfad6c5ff67486b086b6f1ac9ab4440",
+      "bytes": 3115
+    },
+    {
+      "path": "intelligent_vehicles/perception/detectors/gt_wrapper.py",
+      "sha256": "f5fa29533e88fa3bbee1c1f6b6c31b34933668b2b7e39a8b1a2177d30f741c0c",
+      "bytes": 1326
+    },
+    {
+      "path": "intelligent_vehicles/perception/detectors/initialize.py",
+      "sha256": "e7e33a5703f5125a1c5c2cd205b61e3ed69c7b317053df0b295976555f090e4f",
+      "bytes": 927
+    },
+    {
+      "path": "intelligent_vehicles/perception/predictors/__init__.py",
+      "sha256": "b4dda79b1a3ae439df03b896e4fe257bcaeceb306c1a72225b9cabaabd940f2b",
+      "bytes": 412
+    },
+    {
+      "path": "intelligent_vehicles/perception/predictors/base_wrapper.py",
+      "sha256": "fe04620087562433d1bc3ab20909e5f3fe0382ed05aa0c77827d6396f1e1ccbd",
+      "bytes": 1304
+    },
+    {
+      "path": "intelligent_vehicles/perception/predictors/initialize.py",
+      "sha256": "9bfe4ad83a508af0ca3ebb31a6dcb48aa71d55a26d44bc90625dc24125248d3b",
+      "bytes": 640
+    },
+    {
+      "path": "intelligent_vehicles/perception/predictors/scene_wrapper.py",
+      "sha256": "87bdf2c27b0e6a6aa6f7563f5bdf0b663477da7d5d35fa1ef9503cc8c621f664",
+      "bytes": 2380
+    },
+    {
+      "path": "intelligent_vehicles/perception/predictors/track_wrapper.py",
+      "sha256": "52758cbcba2ec9405b300f0f49e2c70b2728b84b4608b25e81a6977b8c56714d",
+      "bytes": 1400
+    },
+    {
+      "path": "intelligent_vehicles/perception/trackers/__init__.py",
+      "sha256": "5912df9a24d65a6c703473087bf06aaa8d51cb99bb37c731a77bc4db8527a35a",
+      "bytes": 207
+    },
+    {
+      "path": "intelligent_vehicles/perception/trackers/distance_association_tracker.py",
+      "sha256": "e994c3660e7cf6eca6123b578e6c6d551067c0ff3afdee5e8005ebade69f19a9",
+      "bytes": 8655
+    },
+    {
+      "path": "intelligent_vehicles/perception/trackers/gt_tracker.py",
+      "sha256": "284d67e2294eeda87aae4cdaf9effdbaaec459189a18e71950914ec8c320d81d",
+      "bytes": 1622
+    },
+    {
+      "path": "intelligent_vehicles/perception/trackers/id_association_tracker.py",
+      "sha256": "6b83784750e1d1a76ec46d45d147f17b60c0a0880f41a3cd5f6d443d8b30cf23",
+      "bytes": 7913
+    },
+    {
+      "path": "intelligent_vehicles/perception/trackers/initialize.py",
+      "sha256": "e140c9825a38a95d4e932aa2ad8cf489bf35d8b3320ae820ca09d54ef63705ef",
+      "bytes": 1026
+    },
+    {
+      "path": "intelligent_vehicles/vehicles/__init__.py",
+      "sha256": "144ea49b17ed546bd36a83ad6cc44498fc0d734d553ded789ebfbeac499308c7",
+      "bytes": 333
+    },
+    {
+      "path": "intelligent_vehicles/vehicles/aggregating_iv.py",
+      "sha256": "5a57af3ddf322fa32a68a70de8c616e422b9e6ca204f5da1507bb63b5d83b37b",
+      "bytes": 17263
+    },
+    {
+      "path": "intelligent_vehicles/vehicles/basic_iv.py",
+      "sha256": "be10fcf32ffc5cb4cbfcd13258683a7c3fd8bcc6988f360ce55bf8581ae114b0",
+      "bytes": 14678
+    },
+    {
+      "path": "intelligent_vehicles/vehicles/broadcasting_iv.py",
+      "sha256": "d61fc10d62907661789f727d5033e5a94c39adfc47c3f20c509e561e66c9d816",
+      "bytes": 5766
+    },
+    {
+      "path": "intelligent_vehicles/vehicles/dataloader.py",
+      "sha256": "2d6b8ffcec9dc4542e56b12bf4454711f755bd08a061bede6b91108d1bf08ab2",
+      "bytes": 12685
+    },
+    {
+      "path": "intelligent_vehicles/vehicles/hybrid_iv.py",
+      "sha256": "c8fb83777638048f3cb31e5b96a62631bc1dc31de608fb361e7b71e865502754",
+      "bytes": 924
+    },
+    {
+      "path": "main.py",
+      "sha256": "8e52ce6fc0ca67c047981be2f83fff1e83dfeb7c04c9b7e5e951b6a226909428",
+      "bytes": 11933
+    },
+    {
+      "path": "parser.py",
+      "sha256": "a1084a47aa1cc813e0f8c7132fb6403d46d2f88b2320bea1e44fc47127d84233",
+      "bytes": 18727
+    },
+    {
+      "path": "tests/bounded_uncertainty.py",
+      "sha256": "0f9d64de3644f294d0f388b0819143773b3843b8f9ad78ea965134c01ab39aaf",
+      "bytes": 8072
+    },
+    {
+      "path": "tests/fit_deepaccident_certificate.py",
+      "sha256": "282ba56577527f5123d5ca76f03be7c3c9ef8ef9c154c02b6de53b22e43e19f0",
+      "bytes": 13550
+    },
+    {
+      "path": "tests/record_forecast_regressions.py",
+      "sha256": "ab1bdd27e3e9ffef64f3845a6eb02c490efc3253bf49a5d404dc9bd2ade3e050",
+      "bytes": 8386
+    },
+    {
+      "path": "tests/run_deepaccident_sequence.py",
+      "sha256": "1b1a62ffe4a5b03855bc60b629a87cf9c5e3eacea618623b21f1b9f1db0e7e2d",
+      "bytes": 17838
+    },
+    {
+      "path": "tests/run_limited_main.py",
+      "sha256": "58a7b633ea3a49ec41cb2924f57091d54b3ac7f97f9b4e5a71bb047df10f40e0",
+      "bytes": 7092
+    },
+    {
+      "path": "tests/run_memory_limited.py",
+      "sha256": "6c9066fdf2e1ec5920b2fd6cc4779b2da9f62124b16cbe3f0ab906af0beac60a",
+      "bytes": 7269
+    },
+    {
+      "path": "tests/run_opv2v_table.py",
+      "sha256": "f6b29833a5ce96942e5d69739178f7b12bbc9aa31fe3e42cf7bd961022ceaaf4",
+      "bytes": 9337
+    },
+    {
+      "path": "tests/table_metrics.py",
+      "sha256": "c7c40d2d9ebe4b7e667170a866f09c49672583b5d49b963fa790dd0f398b760e",
+      "bytes": 13721
+    },
+    {
+      "path": "visualization/__init__.py",
+      "sha256": "77cbbee9a35d3e28f8548c6c3a0bc19cc782c78b6d761a5eb7561f634f9eb563",
+      "bytes": 133
+    },
+    {
+      "path": "visualization/bbox_visualize.py",
+      "sha256": "620b03e9bc37d0b5755b322a11f2eaf4551c6eb34d03d617691828117d308e9b",
+      "bytes": 8279
+    },
+    {
+      "path": "visualization/bev_visualize.py",
+      "sha256": "ad2a6b66f5951caf3806abc699a86e85238c375560c2c3239610172834f369be",
+      "bytes": 18300
+    },
+    {
+      "path": "visualization/geometry.py",
+      "sha256": "33038e90c25aa785e7ebd9304d18dd958bff33a265871945629199cfc867228f",
+      "bytes": 2392
+    },
+    {
+      "path": "visualization/preprocess_visualize.py",
+      "sha256": "63a8db798c2e781546a0fa86b180161d6bee79cd9619dffc2df64ec086b7e434",
+      "bytes": 3904
+    },
+    {
+      "path": "visualization/scene.py",
+      "sha256": "94ece9a2e9c710c109146bcbec8cd4c1599800bde4c5e2a595b365aa72c47710",
+      "bytes": 7492
+    },
+    {
+      "path": "visualization/trajectory_visualize.py",
+      "sha256": "05dd129c89f38b7b25ccf3d6cc9a077cc5bb3f27cc288d33798e41cb8d8fce99",
+      "bytes": 11714
+    },
+    {
+      "path": "visualization/utils.py",
+      "sha256": "62c61ee09555bc4dfc930e6993a11bfc9b3b48de780681c76d85c3d7642d884e",
+      "bytes": 2212
+    }
+  ],
+  "templates": {
+    "homogeneous": {
+      "path": "data/configs/DeepAccident/experiments/valid_10_20/templates/homogeneous.tex",
+      "sha256": "23eb25bf58b7471605372e7606f1061368cba3d69c898824ed9c695aaef607c9",
+      "source_name": "CoLTP_DeepAccident_Valid_Homogeneous (2).tex"
+    },
+    "heterogeneous": {
+      "path": "data/configs/DeepAccident/experiments/valid_10_20/templates/heterogeneous.tex",
+      "sha256": "bf7f605be89e5dc7f3b31b28a5426e454f46ca653aa29973773f4b18a4123533",
+      "source_name": "CoLTP_DeepAccident_Valid_Heterogeneous (2).tex"
+    }
+  },
+  "execution": {
+    "mode": "background_sequential",
+    "dependency_queue": "outputs/opv2v_test_v2_10_20/queue.json",
+    "require_dependency_complete_runs": 11,
+    "preparation_stages": 1,
+    "certificate_fits": 7,
+    "fusion_runs": 14,
+    "run_order": [
+      "homogeneous/config_01",
+      "homogeneous/config_02",
+      "homogeneous/config_03",
+      "homogeneous/config_04",
+      "heterogeneous/config_01",
+      "heterogeneous/config_02",
+      "heterogeneous/config_03",
+      "heterogeneous/config_04",
+      "heterogeneous/config_05",
+      "heterogeneous/config_06",
+      "heterogeneous/config_07",
+      "heterogeneous/config_08",
+      "heterogeneous/config_09",
+      "heterogeneous/config_10"
+    ],
+    "command": "python tests/run_deepaccident_sequence.py",
+    "output_dir": "outputs/deepaccident_valid_10_20",
+    "approval": "User explicitly authorized all certificate fits and14fusionruns afterOPV2V without further approval",
+    "table_templates": "Saved byte-identical originals; captions are preserved",
+    "metric_reporting": "Authoritative evaluator groups; per-category, per-scenario and streamed paired forecast regression records retained",
+    "resume_command": "python tests/run_deepaccident_sequence.py --resume",
+    "report_memory_fix": {
+      "date": "2026-11-11",
+      "scope": "Test-only disk-backed uncertainty reporting; original metric kernels and values preserved",
+      "validation": "outputs/deepaccident_valid_10_20/report_memory_fix/validation.json",
+      "production_changes": false,
+      "experiment_settings_changed": false,
+      "completed_certificates_reused": 7
+    }
+  },
+  "storage_path_migration": {
+    "date": "2026-11-13",
+    "reason": "Use the dataset detection folders directly; remove local detection aliases.",
+    "previous_manifest": {
+      "path": ".archive/2026-11-13_detection_paths/before/data/configs/DeepAccident/experiments/valid_10_20/experiment.json",
+      "sha256": "162a90bbb0477f98205c9397fc4d8e451a05785a7fef7b6522cfc5f126340469",
+      "bytes": 53198
+    },
+    "change_scope": "Detection directory strings and dependent current configuration/source identities only.",
+    "completed_run_provenance": "Prior execution manifests and results retain their recorded identities; reruns require fresh output directories."
+  },
+  "calibration_storage_migration": {
+    "date": "2026-11-13",
+    "change": "Use the same held-out data from dataset storage; remove duplicate local snapshots.",
+    "previous_manifest": {
+      "path": ".archive/2026-11-13_calibration_sets/before/data/configs/DeepAccident/experiments/valid_10_20/experiment.json",
+      "sha256": "e754b813bb1a7b8596b063f7160a827f0d6fbf1010abd9b91d82780d0f0edeec",
+      "bytes": 53899
+    },
+    "record": ".archive/2026-11-13_calibration_sets/migration.json",
+    "calibration_population_changed": false,
+    "certificate_refitted": false
+  },
+  "certificate_implementation_revision": {
+    "date": "2026-11-13",
+    "supported_method": "motion_covariance",
+    "estimator_module": "calibration/motion_cov_certificate.py",
+    "archived_source_manifest": {
+      "path": ".archive/2026-11-13_single_certificate/before/data/configs/DeepAccident/experiments/valid_10_20/experiment.json",
+      "sha256": "7167a2c5aa7fe758ea1035faa3a262bb95c9afb9827e8a00d401cf9c85029ecd",
+      "bytes": 54481
+    },
+    "behavior": "Retire other certificate methods; preserve current motion/covariance fitting and runtime calculations.",
+    "fitted_certificate_json_modified": false,
+    "completed_results": "Original recorded source/configuration identities retained; use fresh output directories for reruns."
+  },
+  "certificate_diagnostics_removal": {
+    "date": "2026-11-13",
+    "removed_module": "calibration/metrics.py",
+    "removed_command": "calibration.certificate evaluate",
+    "fitting_and_runtime_unchanged": true,
+    "previous_manifest": {
+      "path": ".archive/2026-11-13_remove_calibration_metrics/before/data/configs/DeepAccident/experiments/valid_10_20/experiment.json",
+      "sha256": "32979d68f45501c84959c0cffe24969a78204872b48e603bac093ba6ccb7bdc2",
+      "bytes": 55141
+    },
+    "completed_results": "Original provenance retained; reruns require fresh output directories."
+  },
+  "certificate_package_flattening": {
+    "date": "2026-11-13",
+    "module": "calibration/motion_cov_certificate.py",
+    "helpers_included": true,
+    "fitting_and_runtime_calculations_unchanged": true,
+    "sparse_matrix_import": "Loaded only when fitting; runtime motion imports remain NumPy-only.",
+    "previous_manifest": {
+      "path": ".archive/2026-11-13_flatten_certificate/before/data/configs/DeepAccident/experiments/valid_10_20/experiment.json",
+      "sha256": "d99a9b5120f0ae04583271eb4c21bd894d8f0d613f223b8a47881fcd4d0f1cf4",
+      "bytes": 55577
+    },
+    "completed_results": "Original provenance retained; reruns require fresh output directories."
+  },
+  "certificate_filename_revision": {
+    "date": "2026-11-16",
+    "renamed_modules": {
+      "calibration/certificate.py": "calibration/create_certificate.py",
+      "calibration/runtime.py": "calibration/lookup.py"
+    },
+    "behavior_unchanged": true,
+    "previous_manifest": {
+      "path": ".archive/2026-11-16_certificate_filenames/before/data/configs/DeepAccident/experiments/valid_10_20/experiment.json",
+      "sha256": "d75c8f56d8661c12143ab71dcabc7e200362a3fa50a8c07bb25a8f9c8dbccd65",
+      "bytes": 55840
+    },
+    "completed_results": "Original provenance retained; use fresh output directories for reruns."
+  },
+  "gaussian_module_revision": {
+    "date": "2026-11-16",
+    "module": "calibration/data/gaussian.py",
+    "combined_sources": [
+      "calibration/data/history_errors.py",
+      "calibration/data/history_noise.py"
+    ],
+    "behavior_unchanged": true,
+    "previous_manifest": {
+      "path": ".archive/2026-11-16_gaussian_module/before/data/configs/DeepAccident/experiments/valid_10_20/experiment.json",
+      "sha256": "3992ac757a10867c635fefc53adb4fa7ca48080e7d63a8997fc0292d999d3623",
+      "bytes": 56476
+    },
+    "completed_results": "Original provenance retained; use fresh output directories for reruns."
+  },
+  "calibration_loader_revision": {
+    "date": "2026-11-16",
+    "loader": "calibration/data/load_calibration_set.py",
+    "prediction_execution": "calibration/create_certificate.py",
+    "behavior_unchanged": true,
+    "previous_manifest": {
+      "path": ".archive/2026-11-16_calibration_loader/before/data/configs/DeepAccident/experiments/valid_10_20/experiment.json",
+      "sha256": "8e6b5a08e0360bf3681011172315916e136917d2ea841b6b03569cd5fc25e7e0",
+      "bytes": 56924
+    },
+    "completed_results": "Original provenance retained; use fresh output directories for reruns."
+  },
+  "gt_cov_fitting_revision": {
+    "date": "2026-11-16",
+    "new_module": "calibration/gt_cov_certificate.py",
+    "covariance_sources": [
+      "model",
+      "gt"
+    ],
+    "default_covariance_source": "model",
+    "evaluation_wiring_modified": false,
+    "existing_estimator_modified": false,
+    "previous_manifest": {
+      "path": ".archive/2026-11-16_gt_cov_fitting/before/data/configs/DeepAccident/experiments/valid_10_20/experiment.json",
+      "sha256": "9780e4160a99782310724d806e5f9c14b9b412675f68a7411dc204b5813fac27",
+      "bytes": 57521
+    },
+    "completed_results": "Original provenance retained; use fresh output directories for reruns."
+  },
+  "certificate_storage_migration": {
+    "date": "2026-11-16",
+    "dataset_root": "/media/nadya/86bf701c-9a26-47cf-89c1-3a952cb40cc1/coltp_datasets",
+    "registry": "/media/nadya/86bf701c-9a26-47cf-89c1-3a952cb40cc1/coltp_datasets/certificates/index.json",
+    "certificate_bytes_unchanged": true,
+    "absolute_certificate_paths": true,
+    "no_local_certificate_copies": true,
+    "previous_manifest": {
+      "path": ".archive/2026-11-16_certificate_storage/before/data/configs/DeepAccident/experiments/valid_10_20/experiment.json",
+      "sha256": "9c1866a082d1642f150c4c8e3de1fbd5e225f816b3efe61db71f9e958ed5dafa",
+      "bytes": 58354
+    },
+    "completed_results": "Recorded original source/configuration provenance retained; use fresh output directories for reruns."
+  }
+}

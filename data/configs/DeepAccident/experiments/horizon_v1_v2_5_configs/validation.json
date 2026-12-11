@@ -1,0 +1,304 @@
+{
+  "status": "passed",
+  "configs_verified": 10,
+  "pairs_verified": 5,
+  "random_selection_verified": true,
+  "selection_seed": 42,
+  "same_pairs_as_opv2v": true,
+  "selection_reused_without_redraw": true,
+  "selected_original_random_assignment_numbers": [
+    1,
+    2,
+    5,
+    7,
+    10
+  ],
+  "certificate_files_verified": 12,
+  "checkpoint_hashes_verified": 12,
+  "certificate_checkpoint_native_contracts_verified": true,
+  "certificate_copies_byte_identical": true,
+  "clean_k10_provenance_verified": true,
+  "all_runtime_artifact_paths_repository_relative": true,
+  "identical_perception_communication_and_gates": true,
+  "previous_deepaccident_runtime_preserved": true,
+  "physical_vehicle_insertion_order_preserved": true,
+  "only_two_physical_vehicles": true,
+  "ego": "vehicle_1",
+  "sole_sharing_vehicle": "vehicle_2",
+  "scenarios_verified": 101,
+  "saved_detection_scene_directories_verified": 202,
+  "parser_validation": [
+    {
+      "config": "data/configs/DeepAccident/experiments/horizon_v1_v2_5_configs/obs_10_pred_20/config_01.yaml",
+      "status": "passed",
+      "vehicles": 2,
+      "observed_steps": 10,
+      "prediction_steps": 20
+    },
+    {
+      "config": "data/configs/DeepAccident/experiments/horizon_v1_v2_5_configs/obs_10_pred_20/config_02.yaml",
+      "status": "passed",
+      "vehicles": 2,
+      "observed_steps": 10,
+      "prediction_steps": 20
+    },
+    {
+      "config": "data/configs/DeepAccident/experiments/horizon_v1_v2_5_configs/obs_10_pred_20/config_03.yaml",
+      "status": "passed",
+      "vehicles": 2,
+      "observed_steps": 10,
+      "prediction_steps": 20
+    },
+    {
+      "config": "data/configs/DeepAccident/experiments/horizon_v1_v2_5_configs/obs_10_pred_20/config_04.yaml",
+      "status": "passed",
+      "vehicles": 2,
+      "observed_steps": 10,
+      "prediction_steps": 20
+    },
+    {
+      "config": "data/configs/DeepAccident/experiments/horizon_v1_v2_5_configs/obs_10_pred_20/config_05.yaml",
+      "status": "passed",
+      "vehicles": 2,
+      "observed_steps": 10,
+      "prediction_steps": 20
+    },
+    {
+      "config": "data/configs/DeepAccident/experiments/horizon_v1_v2_5_configs/obs_20_pred_30/config_01.yaml",
+      "status": "passed",
+      "vehicles": 2,
+      "observed_steps": 20,
+      "prediction_steps": 30
+    },
+    {
+      "config": "data/configs/DeepAccident/experiments/horizon_v1_v2_5_configs/obs_20_pred_30/config_02.yaml",
+      "status": "passed",
+      "vehicles": 2,
+      "observed_steps": 20,
+      "prediction_steps": 30
+    },
+    {
+      "config": "data/configs/DeepAccident/experiments/horizon_v1_v2_5_configs/obs_20_pred_30/config_03.yaml",
+      "status": "passed",
+      "vehicles": 2,
+      "observed_steps": 20,
+      "prediction_steps": 30
+    },
+    {
+      "config": "data/configs/DeepAccident/experiments/horizon_v1_v2_5_configs/obs_20_pred_30/config_04.yaml",
+      "status": "passed",
+      "vehicles": 2,
+      "observed_steps": 20,
+      "prediction_steps": 30
+    },
+    {
+      "config": "data/configs/DeepAccident/experiments/horizon_v1_v2_5_configs/obs_20_pred_30/config_05.yaml",
+      "status": "passed",
+      "vehicles": 2,
+      "observed_steps": 20,
+      "prediction_steps": 30
+    }
+  ],
+  "certificate_validation": [
+    {
+      "setting": "obs_10_pred_20",
+      "model": "gan",
+      "status": "passed",
+      "checkpoint": {
+        "path": "checkpoints/DeepAccident/10_20/gan_bivariate/best.pth",
+        "sha256": "bbde733e708c351d24372abab15c95fd1207ae44d5667f3adba742c359fabf5f",
+        "bytes": 11533928
+      },
+      "certificate": {
+        "path": "data/configs/DeepAccident/experiments/horizon_v1_v2_5_configs/certificates/10_20/gan.json",
+        "sha256": "581744b3631e7395d4abbc1e5d814611e8869dad9bff360434bbc7a45d1a9767",
+        "bytes": 4501706
+      },
+      "usable_profiles": 700
+    },
+    {
+      "setting": "obs_10_pred_20",
+      "model": "gat",
+      "status": "passed",
+      "checkpoint": {
+        "path": "checkpoints/DeepAccident/10_20/gat_bivariate/best.pth",
+        "sha256": "6ad7337b023475d8b1dcebe00da8ff5ed1abccbad94b354623a5d56b2634b33f",
+        "bytes": 30871881
+      },
+      "certificate": {
+        "path": "data/configs/DeepAccident/experiments/horizon_v1_v2_5_configs/certificates/10_20/gat.json",
+        "sha256": "d12fa50801aaeea140b5b62fb2f6e0aaf44844e251e2e7b0b8ab36b02c615711",
+        "bytes": 3802819
+      },
+      "usable_profiles": 480
+    },
+    {
+      "setting": "obs_10_pred_20",
+      "model": "gcn",
+      "status": "passed",
+      "checkpoint": {
+        "path": "checkpoints/DeepAccident/10_20/gcn_bivariate/best.pth",
+        "sha256": "5aa14a0c38e91c573005ebf5051cbb4be16815e2927d0cf28b6516ab57b2c553",
+        "bytes": 29278068
+      },
+      "certificate": {
+        "path": "data/configs/DeepAccident/experiments/horizon_v1_v2_5_configs/certificates/10_20/gcn.json",
+        "sha256": "f2309a8bba32f4ab92166d2325de4e0b7360ca37f8b54e26e7fa115f7d995d2a",
+        "bytes": 3898620
+      },
+      "usable_profiles": 520
+    },
+    {
+      "setting": "obs_10_pred_20",
+      "model": "grip_plus_plus",
+      "status": "passed",
+      "checkpoint": {
+        "path": "checkpoints/DeepAccident/10_20/grip_plus_plus_bivariate/best.pth",
+        "sha256": "1576239bd7c29520b44c81a0d2275e5ee245adbc873228e0a104630435551d4f",
+        "bytes": 5534876
+      },
+      "certificate": {
+        "path": "data/configs/DeepAccident/experiments/horizon_v1_v2_5_configs/certificates/10_20/grip_plus_plus.json",
+        "sha256": "9eb7d2eb624992d49de23f660206a6cc7d0c6b84df6a660eeaa9b73e476cc097",
+        "bytes": 3845489
+      },
+      "usable_profiles": 460
+    },
+    {
+      "setting": "obs_10_pred_20",
+      "model": "lstm",
+      "status": "passed",
+      "checkpoint": {
+        "path": "checkpoints/DeepAccident/10_20/lstm_bivariate_relative/best.pth",
+        "sha256": "e0837fa354c148e68e5b574cc39b5f32e6fb630552c058a5cb860f12d9a200f6",
+        "bytes": 27677876
+      },
+      "certificate": {
+        "path": "data/configs/DeepAccident/experiments/horizon_v1_v2_5_configs/certificates/10_20/lstm.json",
+        "sha256": "0bd0110c8a278c8adc0828e7e51f90f0e72fd59430ef47782e6e1c9d4824bfcd",
+        "bytes": 3784172
+      },
+      "usable_profiles": 500
+    },
+    {
+      "setting": "obs_10_pred_20",
+      "model": "transformer",
+      "status": "passed",
+      "checkpoint": {
+        "path": "checkpoints/DeepAccident/10_20/transformer_bivariate/best.pth",
+        "sha256": "266a28cfe6e6c4eb7b4599c1d000194c100578af3f26b7c9b4b9397ccb8ac116",
+        "bytes": 16832450
+      },
+      "certificate": {
+        "path": "data/configs/DeepAccident/experiments/horizon_v1_v2_5_configs/certificates/10_20/transformer.json",
+        "sha256": "27e7303a67656a99fd1b54d58d0e1adf629ae42f356511b06e95e24994bef663",
+        "bytes": 3634112
+      },
+      "usable_profiles": 480
+    },
+    {
+      "setting": "obs_20_pred_30",
+      "model": "gan",
+      "status": "passed",
+      "checkpoint": {
+        "path": "checkpoints/DeepAccident/20_30/gan_bivariate/best.pth",
+        "sha256": "54cc4aa4b97627f45c753d4325bece5565dd693b3c98b2f6d14485736bba13d5",
+        "bytes": 11533928
+      },
+      "certificate": {
+        "path": "data/configs/DeepAccident/experiments/horizon_v1_v2_5_configs/certificates/20_30/gan.json",
+        "sha256": "2baf79136e0187e5453983bc91c9d3288bfb1554f904e2208cefa81db86b5923",
+        "bytes": 5628171
+      },
+      "usable_profiles": 900
+    },
+    {
+      "setting": "obs_20_pred_30",
+      "model": "gat",
+      "status": "passed",
+      "checkpoint": {
+        "path": "checkpoints/DeepAccident/20_30/gat_bivariate/best.pth",
+        "sha256": "5dc77730458907df200c79e800a8bbc23131b370edb9244e7b5a5b06c161e823",
+        "bytes": 38766921
+      },
+      "certificate": {
+        "path": "data/configs/DeepAccident/experiments/horizon_v1_v2_5_configs/certificates/20_30/gat.json",
+        "sha256": "2425a887194e163181d5f93732ab1f53dedb97739a149b436323d131dc8d6317",
+        "bytes": 5008336
+      },
+      "usable_profiles": 870
+    },
+    {
+      "setting": "obs_20_pred_30",
+      "model": "gcn",
+      "status": "passed",
+      "checkpoint": {
+        "path": "checkpoints/DeepAccident/20_30/gcn_bivariate/best.pth",
+        "sha256": "a2a05bb20f8619c51569b37ff1ed5f3d94b012c2483386ca6762f555d05704d0",
+        "bytes": 37173108
+      },
+      "certificate": {
+        "path": "data/configs/DeepAccident/experiments/horizon_v1_v2_5_configs/certificates/20_30/gcn.json",
+        "sha256": "a1cd4a3c73a99657386a112115de77eaee2dd4018a3360575885833bfc518674",
+        "bytes": 5073049
+      },
+      "usable_profiles": 900
+    },
+    {
+      "setting": "obs_20_pred_30",
+      "model": "grip_plus_plus",
+      "status": "passed",
+      "checkpoint": {
+        "path": "checkpoints/DeepAccident/20_30/grip_plus_plus_bivariate/best.pth",
+        "sha256": "bd0896973e9fe8a295c57b5c0378e0be930cead18e56a76dd567c365619b55a5",
+        "bytes": 5534876
+      },
+      "certificate": {
+        "path": "data/configs/DeepAccident/experiments/horizon_v1_v2_5_configs/certificates/20_30/grip_plus_plus.json",
+        "sha256": "a75651e618b2444821c939bdb030b914095939d86cb1fbb97b2ec207d0569fd1",
+        "bytes": 5483843
+      },
+      "usable_profiles": 840
+    },
+    {
+      "setting": "obs_20_pred_30",
+      "model": "lstm",
+      "status": "passed",
+      "checkpoint": {
+        "path": "checkpoints/DeepAccident/20_30/lstm_bivariate_relative/best.pth",
+        "sha256": "ed678933ed0962f071cc4c2919ccb9e51c30ccb6b0cabe1e220ef7261c63d265",
+        "bytes": 35572916
+      },
+      "certificate": {
+        "path": "data/configs/DeepAccident/experiments/horizon_v1_v2_5_configs/certificates/20_30/lstm.json",
+        "sha256": "9968332950bc25361b21f450ac5fe7b75555637c438178a6126300b2c715c9da",
+        "bytes": 5103430
+      },
+      "usable_profiles": 870
+    },
+    {
+      "setting": "obs_20_pred_30",
+      "model": "transformer",
+      "status": "passed",
+      "checkpoint": {
+        "path": "checkpoints/DeepAccident/20_30/transformer_bivariate/best.pth",
+        "sha256": "8416b0a949250ef2ac9ff5ee2afd9833aa31f542e9d8fa928597df62eb948ca4",
+        "bytes": 16863170
+      },
+      "certificate": {
+        "path": "data/configs/DeepAccident/experiments/horizon_v1_v2_5_configs/certificates/20_30/transformer.json",
+        "sha256": "5810b44bb480782913c89192f00b8a7c0f37b92b099dd68b45e41b4daf009ed7",
+        "bytes": 5117715
+      },
+      "usable_profiles": 900
+    }
+  ],
+  "manifest": {
+    "path": "data/configs/DeepAccident/experiments/horizon_v1_v2_5_configs/experiment.json",
+    "sha256": "57754e420c5a412fe5c346e5ebb2b5394fc9bc6f19f1db5816b016712716d2ba",
+    "bytes": 48697
+  },
+  "model_inference_performed": false,
+  "experiments_started": false,
+  "torch_imported": false
+}

@@ -8,10 +8,10 @@ import msgpack
 import zmq
 import zstandard as zstd
 
-from calibration.estimators.motion import MOTION_TAGS
+from calibration.motion_cov_certificate import MOTION_TAGS
 from intelligent_vehicles.communication.codec import (
     CORRELATION_LIMIT, COVARIANCE_SCALE, PACKET_SCHEMA_VERSION, POSITION_SCALE,
-    RISK_UNIT, decode_covariances, pack_covariances, quantized_risk_bounds,
+    RISK_UNIT, pack_covariances, quantized_risk_bounds,
     validate_bound_pair,
 )
 
@@ -22,8 +22,13 @@ class Broadcaster:
     CORRELATION_LIMIT = CORRELATION_LIMIT
 
     def __init__(self, root: str, topic: str, compress_min_bytes: int = 1500,
-                 zstd_level: int = 6, certificate=None):
+                 zstd_level: int = 6, certificate=None, risk_input="model_cov"):
+        if not isinstance(risk_input, str) or risk_input not in ("model_cov", "gt_cov", "gt_risk"):
+            raise ValueError("risk_input must be model_cov, gt_cov or gt_risk.")
+        if risk_input == "gt_risk" and certificate is not None:
+            raise ValueError("GT-risk broadcasting does not use a certificate.")
         self.certificate = certificate
+        self.risk_input = risk_input
         self.ctx = zmq.Context.instance()
         self.sock = self.ctx.socket(zmq.PUB)
         self.sock.setsockopt(zmq.SNDHWM, 100)
@@ -127,31 +132,19 @@ class Broadcaster:
                     or pred_obj.get("certificate_method") != self.certificate.method
                     or pred_obj.get("risk_unit") != RISK_UNIT):
                 raise ValueError("Native prediction must carry this sender's selected risk bounds.")
-            if self.certificate.needs_motion:
-                native_bounds = pred_obj.get("bounds")
-                if not isinstance(native_bounds, Mapping) or set(native_bounds) != set(series["t"]):
-                    raise ValueError("Native risk bounds must match the original forecast timestamps.")
-                if motion_tag is None:
-                    if any(value is not None for value in native_bounds.values()):
-                        raise ValueError("Available motion bounds require a native motion tag.")
-                elif motion_tag not in MOTION_TAGS:
-                    raise ValueError("Unknown native forecast motion tag.")
-            elif motion_tag is not None:
-                raise ValueError("Bootstrap certificate predictions do not use motion tags.")
+            native_bounds = pred_obj.get("bounds")
+            if not isinstance(native_bounds, Mapping) or set(native_bounds) != set(series["t"]):
+                raise ValueError("Native risk bounds must match the original forecast timestamps.")
+            if motion_tag is None:
+                if any(value is not None for value in native_bounds.values()):
+                    raise ValueError("Available motion bounds require a native motion tag.")
+            elif motion_tag not in MOTION_TAGS:
+                raise ValueError("Unknown native forecast motion tag.")
         elif pred_obj.get("certificate_id") is not None or motion_tag is not None:
             raise ValueError("Annotated prediction requires its sender's certificate.")
-        bootstrap = (self.certificate is not None
-                     and self.certificate.method == "bootstrap_raw_moment")
-        wire_covariances = decode_covariances(V, time_fields["n"]) if bootstrap else None
         bounds = []
         for index, timestamp in enumerate(series["t"]):
-            horizon_ms = time_fields["t0"] + index * time_fields["dt"]
-            if bootstrap:
-                selected = self.certificate.bounds(
-                    cat, horizon_ms, wire_covariances[index],
-                    grouping_covariance=series["cov"][index],
-                )
-            elif self.certificate is not None:
+            if self.certificate is not None:
                 selected = pred_obj["bounds"][timestamp]
                 displacement = float(np.linalg.norm(wire_xy[index] - series["xy"][index]))
                 selected = quantized_risk_bounds(selected, displacement)
@@ -176,6 +169,9 @@ class Broadcaster:
     def _build_compact_packet(self, payload: Dict[str, Any]) -> Dict[str, Any]:
         ego = payload["ego_position"]
         preds = payload["predictions"]
+        risk_input = getattr(self, "risk_input", "model_cov")
+        if risk_input == "gt_risk" and self.certificate is not None:
+            raise ValueError("GT-risk broadcasting does not use a certificate.")
 
         compact_preds = [self._compact_prediction_entry(self._np(p)) for p in preds]
 
@@ -203,6 +199,8 @@ class Broadcaster:
             ],
             "pred": compact_preds,
         }
+        if risk_input != "model_cov":
+            package["risk_input"] = risk_input
 
         return package
 

@@ -1,0 +1,28 @@
+% Required packages: \usepackage{booktabs,makecell,adjustbox}
+\begin{table}[htbp]
+\centering
+\caption{DeepAccident validation performance: homogeneous configurations with four vehicles.
+Accuracy entries contain MSE / ADE / FDE, in $\mathrm{m}^2$ / m / m.
+Hit rate and false-positive entries contain before / after values
+in percent. Overall accuracy includes all output targets.
+All predictors use 10 observed steps and 20 forecast steps. Configuration denotes ego $\rightarrow$ sharing.}
+\label{tab:coltp_deepaccident_valid_homogeneous}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{lcccccc}
+\toprule
+\makecell{Configuration}
+& \makecell{Category L\\Before fusion\\MSE / ADE / FDE}
+& \makecell{Category L\\After fusion\\MSE / ADE / FDE}
+& \makecell{Hit rate\\Before / After}
+& \makecell{False positives\\Before / After}
+& \makecell{Overall\\Before fusion\\MSE / ADE / FDE}
+& \makecell{Overall\\After fusion\\MSE / ADE / FDE}\\
+\midrule
+Config. 01 & -- / -- / -- & -- / -- / -- & -- / -- & -- / -- & -- / -- / -- & -- / -- / -- \\
+Config. 02 & -- / -- / -- & -- / -- / -- & -- / -- & -- / -- & -- / -- / -- & -- / -- / -- \\
+Config. 03 & -- / -- / -- & -- / -- / -- & -- / -- & -- / -- & -- / -- / -- & -- / -- / -- \\
+Config. 04 & -- / -- / -- & -- / -- / -- & -- / -- & -- / -- & -- / -- / -- & -- / -- / -- \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

@@ -1,0 +1,21 @@
+{
+  "status": "passed",
+  "checks": 460,
+  "parsed_configs": 14,
+  "homogeneous_configs": 4,
+  "heterogeneous_configs": 10,
+  "torch_imported": false,
+  "inference_performed": false,
+  "certificate_fitting_performed": false,
+  "run_readiness": "pending certificates for7current checkpoints",
+  "independent_review": {
+    "status": "passed",
+    "configs_reconstructed_and_compared": 14,
+    "frozen_runtime_source_hashes_verified": 88,
+    "physical_slots_roles_and_ego_draws": "passed",
+    "checkpoint_import_identities": "passed",
+    "dataset_scenarios": 101,
+    "vehicles_in_every_scenario": 4,
+    "all_seven_current_certificates": "pending_fit"
+  }
+}

@@ -51,6 +51,7 @@ class BroadcastingIV(BasicIV):
         self._broadcaster = Broadcaster(
             root=channel_root, topic=broadcaster_config["topic"],
             certificate=self.certificate,
+            risk_input=getattr(self, "risk_input", "model_cov"),
         )
         self.next_broadcasting_time = self.starting_time + 1.0
         self.bcast_period = self.broadcasting_interval_s

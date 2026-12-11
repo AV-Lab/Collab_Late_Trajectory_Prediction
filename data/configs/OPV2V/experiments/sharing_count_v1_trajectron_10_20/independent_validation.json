@@ -1,0 +1,229 @@
+{
+  "schema_version": 1,
+  "status": "passed",
+  "audited_at": "2026-11-13T06:48:23.340998+00:00",
+  "manifest": {
+    "path": "/home/nadya/projects/COLTP/data/configs/OPV2V/experiments/sharing_count_v1_trajectron_10_20/experiment.json",
+    "sha256": "587ce6a0c702b26caae583533e84a9f5c6c34e5be2e3236be69969579c8873fe",
+    "bytes": 14521
+  },
+  "reference": {
+    "path": "/home/nadya/projects/COLTP/data/configs/OPV2V/experiments/test_v1_10_20/experiment.json",
+    "sha256": "f51b0aa70512de80408f0e239d7c533465e891ed8ff66f46f02a2a80b2268ce5",
+    "bytes": 38747
+  },
+  "template": {
+    "path": "/home/nadya/projects/COLTP/data/configs/OPV2V/experiments/test_v1_10_20/config_07.yaml",
+    "sha256": "df8194ece8d474fc588a8d3f554e37c3401e1084e470a66e8ab93891b7b271e0",
+    "bytes": 3949
+  },
+  "checkpoint": {
+    "path": "/home/nadya/projects/COLTP/checkpoints/OPV2V/10_20/trajectron_plus_plus_bivariate/best.pth",
+    "sha256": "d8d622ed28033128e698d8494ce924757b9376b298cd9268c403336aef639bb7",
+    "bytes": 1800343
+  },
+  "copied_certificate": {
+    "path": "/home/nadya/projects/COLTP/data/configs/OPV2V/experiments/sharing_count_v1_trajectron_10_20/certificates/trajectron_plus_plus.json",
+    "sha256": "396f5e8f6c89c737042ae07550ce8afbf095490574788e14e69e9de5ba98986e",
+    "bytes": 863357
+  },
+  "source_certificate": {
+    "path": "/home/nadya/projects/COLTP/data/configs/OPV2V/experiments/test_v1_10_20/certificates/trajectron_plus_plus.json",
+    "sha256": "396f5e8f6c89c737042ae07550ce8afbf095490574788e14e69e9de5ba98986e",
+    "bytes": 863357
+  },
+  "certificate_profiles": 120,
+  "native_contract": {
+    "observed_steps": 10,
+    "forecast_steps": 20,
+    "fps": 10,
+    "layout": "scene"
+  },
+  "certificate_legacy_provenance": {
+    "history_kind_field_present": false,
+    "predictor_training_disjointness_verified": false,
+    "evaluation_used_for_fitting": false,
+    "interpretation": "Exact first-set certificate reused; no stronger training-disjointness or new history-provenance claim"
+  },
+  "scenes": 20,
+  "physical_vehicle_histogram": {
+    "2": 8,
+    "3": 10,
+    "5": 1,
+    "4": 1
+  },
+  "nested_sharing_slots": true,
+  "zero_sharing_baseline_is_aggregating": true,
+  "all_counts_are_availability_caps": true,
+  "exact_count_scene_counts": [
+    20,
+    20,
+    12,
+    2,
+    1
+  ],
+  "common_scene_for_later_exact_0_to_4_comparison": [
+    "2021_08_22_07_52_02"
+  ],
+  "table_and_analysis_cohort_deferred": true,
+  "checks": [
+    {
+      "id": "sharing_00",
+      "sharing_count_cap": 0,
+      "configured_slots": [
+        "vehicle_1"
+      ],
+      "all_predictors": "trajectron_plus_plus",
+      "parser": "passed",
+      "first_set_runtime_preserved_except_homogeneous_predictors_and_nested_slot_count": true,
+      "actual_count_histogram": {
+        "0": 20
+      },
+      "exact_count_scenes": [
+        "2021_08_18_19_48_05",
+        "2021_08_20_21_10_24",
+        "2021_08_21_09_28_12",
+        "2021_08_22_07_52_02",
+        "2021_08_22_09_08_29",
+        "2021_08_22_21_41_24",
+        "2021_08_23_12_58_19",
+        "2021_08_23_15_19_19",
+        "2021_08_23_16_06_26",
+        "2021_08_23_17_22_47",
+        "2021_08_23_21_07_10",
+        "2021_08_23_21_47_19",
+        "2021_08_24_07_45_41",
+        "2021_08_24_11_37_54",
+        "2021_08_24_20_09_18",
+        "2021_08_24_20_49_54",
+        "2021_09_03_09_32_17",
+        "2021_09_03_10_53_32",
+        "2021_09_03_20_08_37",
+        "2021_09_03_22_43_57"
+      ]
+    },
+    {
+      "id": "sharing_01",
+      "sharing_count_cap": 1,
+      "configured_slots": [
+        "vehicle_1",
+        "vehicle_2"
+      ],
+      "all_predictors": "trajectron_plus_plus",
+      "parser": "passed",
+      "first_set_runtime_preserved_except_homogeneous_predictors_and_nested_slot_count": true,
+      "actual_count_histogram": {
+        "1": 20
+      },
+      "exact_count_scenes": [
+        "2021_08_18_19_48_05",
+        "2021_08_20_21_10_24",
+        "2021_08_21_09_28_12",
+        "2021_08_22_07_52_02",
+        "2021_08_22_09_08_29",
+        "2021_08_22_21_41_24",
+        "2021_08_23_12_58_19",
+        "2021_08_23_15_19_19",
+        "2021_08_23_16_06_26",
+        "2021_08_23_17_22_47",
+        "2021_08_23_21_07_10",
+        "2021_08_23_21_47_19",
+        "2021_08_24_07_45_41",
+        "2021_08_24_11_37_54",
+        "2021_08_24_20_09_18",
+        "2021_08_24_20_49_54",
+        "2021_09_03_09_32_17",
+        "2021_09_03_10_53_32",
+        "2021_09_03_20_08_37",
+        "2021_09_03_22_43_57"
+      ]
+    },
+    {
+      "id": "sharing_02",
+      "sharing_count_cap": 2,
+      "configured_slots": [
+        "vehicle_1",
+        "vehicle_2",
+        "vehicle_3"
+      ],
+      "all_predictors": "trajectron_plus_plus",
+      "parser": "passed",
+      "first_set_runtime_preserved_except_homogeneous_predictors_and_nested_slot_count": true,
+      "actual_count_histogram": {
+        "1": 8,
+        "2": 12
+      },
+      "exact_count_scenes": [
+        "2021_08_20_21_10_24",
+        "2021_08_21_09_28_12",
+        "2021_08_22_07_52_02",
+        "2021_08_22_21_41_24",
+        "2021_08_23_16_06_26",
+        "2021_08_23_17_22_47",
+        "2021_08_23_21_07_10",
+        "2021_08_23_21_47_19",
+        "2021_08_24_07_45_41",
+        "2021_08_24_11_37_54",
+        "2021_09_03_20_08_37",
+        "2021_09_03_22_43_57"
+      ]
+    },
+    {
+      "id": "sharing_03",
+      "sharing_count_cap": 3,
+      "configured_slots": [
+        "vehicle_1",
+        "vehicle_2",
+        "vehicle_3",
+        "vehicle_4"
+      ],
+      "all_predictors": "trajectron_plus_plus",
+      "parser": "passed",
+      "first_set_runtime_preserved_except_homogeneous_predictors_and_nested_slot_count": true,
+      "actual_count_histogram": {
+        "1": 8,
+        "2": 10,
+        "3": 2
+      },
+      "exact_count_scenes": [
+        "2021_08_22_07_52_02",
+        "2021_08_24_07_45_41"
+      ]
+    },
+    {
+      "id": "sharing_04",
+      "sharing_count_cap": 4,
+      "configured_slots": [
+        "vehicle_1",
+        "vehicle_2",
+        "vehicle_3",
+        "vehicle_4",
+        "vehicle_5"
+      ],
+      "all_predictors": "trajectron_plus_plus",
+      "parser": "passed",
+      "first_set_runtime_preserved_except_homogeneous_predictors_and_nested_slot_count": true,
+      "actual_count_histogram": {
+        "1": 8,
+        "2": 10,
+        "4": 1,
+        "3": 1
+      },
+      "exact_count_scenes": [
+        "2021_08_22_07_52_02"
+      ]
+    }
+  ],
+  "model_inference_performed": false,
+  "experiments_run": false,
+  "torch_imported": false,
+  "resource_limits": {
+    "physical_gpu": 1,
+    "logical_device": "cuda:0",
+    "cpu_cores": 1,
+    "numerical_threads": 1,
+    "allocation_limit_bytes": 3221225472,
+    "rss_stop_bytes": 3758096384,
+    "torch_gpu_allocator_fraction": 0.25
+  }
+}

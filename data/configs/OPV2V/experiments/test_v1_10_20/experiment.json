@@ -1,0 +1,1288 @@
+{
+  "schema_version": 1,
+  "id": "opv2v_test_v1_10_20",
+  "prepared_utc_date": "2026-11-10",
+  "status": "prepared_not_run",
+  "dataset": {
+    "name": "OPV2V",
+    "split": "test",
+    "fps": 10,
+    "ego": "vehicle_1",
+    "configured_vehicle_slots": 5,
+    "active_vehicles": "All available slots in dataset order; 2 to 5 per scenario",
+    "coordinate_convention": "waymo_v1",
+    "coordinate_frame": "world",
+    "units": "meters",
+    "scenarios": [
+      {
+        "name": "2021_08_18_19_48_05",
+        "vehicles": 2,
+        "duration_s": 17.8
+      },
+      {
+        "name": "2021_08_20_21_10_24",
+        "vehicles": 3,
+        "duration_s": 9.9
+      },
+      {
+        "name": "2021_08_21_09_28_12",
+        "vehicles": 3,
+        "duration_s": 14.7
+      },
+      {
+        "name": "2021_08_22_07_52_02",
+        "vehicles": 5,
+        "duration_s": 16.7
+      },
+      {
+        "name": "2021_08_22_09_08_29",
+        "vehicles": 2,
+        "duration_s": 15.1
+      },
+      {
+        "name": "2021_08_22_21_41_24",
+        "vehicles": 3,
+        "duration_s": 7.1
+      },
+      {
+        "name": "2021_08_23_12_58_19",
+        "vehicles": 2,
+        "duration_s": 10.4
+      },
+      {
+        "name": "2021_08_23_15_19_19",
+        "vehicles": 2,
+        "duration_s": 16.7
+      },
+      {
+        "name": "2021_08_23_16_06_26",
+        "vehicles": 3,
+        "duration_s": 13.4
+      },
+      {
+        "name": "2021_08_23_17_22_47",
+        "vehicles": 3,
+        "duration_s": 10.2
+      },
+      {
+        "name": "2021_08_23_21_07_10",
+        "vehicles": 3,
+        "duration_s": 14.1
+      },
+      {
+        "name": "2021_08_23_21_47_19",
+        "vehicles": 3,
+        "duration_s": 7.7
+      },
+      {
+        "name": "2021_08_24_07_45_41",
+        "vehicles": 4,
+        "duration_s": 13.5
+      },
+      {
+        "name": "2021_08_24_11_37_54",
+        "vehicles": 3,
+        "duration_s": 10.4
+      },
+      {
+        "name": "2021_08_24_20_09_18",
+        "vehicles": 2,
+        "duration_s": 22.0
+      },
+      {
+        "name": "2021_08_24_20_49_54",
+        "vehicles": 2,
+        "duration_s": 17.4
+      },
+      {
+        "name": "2021_09_03_09_32_17",
+        "vehicles": 2,
+        "duration_s": 9.0
+      },
+      {
+        "name": "2021_09_03_10_53_32",
+        "vehicles": 2,
+        "duration_s": 11.8
+      },
+      {
+        "name": "2021_09_03_20_08_37",
+        "vehicles": 3,
+        "duration_s": 13.5
+      },
+      {
+        "name": "2021_09_03_22_43_57",
+        "vehicles": 3,
+        "duration_s": 20.7
+      }
+    ]
+  },
+  "protocol": {
+    "seed": 42,
+    "listener_seed": 0,
+    "observed_steps": 10,
+    "prediction_steps": 20,
+    "assignment_policy": "independent model picks with repetition; first ten frozen historical draws",
+    "assignment_provenance_sha256": "d6c8eeb477dde701243168a8627b11cfdd8ce1cd3811168942deb78d42485190",
+    "detector": "Saved CenterPoint detections",
+    "detector_reflect_lidar_y": true,
+    "detector_range_m": 50.0,
+    "tracker": "distance_association",
+    "calibration": "clean motion_covariance",
+    "covariance_bins": 10,
+    "category_l_fusion": "linear_fusion",
+    "cross_error_bound": true,
+    "gate_ratio": 1.0,
+    "category_s_enabled": true,
+    "category_s_fusion": "gp_vector",
+    "category_s_execution": "sequential CPU",
+    "association_distance_m": 0.2,
+    "new_s_max_range_m": 50.0,
+    "new_s_max_l_rotated_bev_iou": 0.1,
+    "alignment_min_points": 10,
+    "evaluation_iou_threshold": 0.7,
+    "evaluation_iou_geometry": "axis_aligned_BEV",
+    "visualization": null,
+    "resources": {
+      "physical_gpu": 1,
+      "logical_device": "cuda:0",
+      "cpu_cores": 1,
+      "numerical_threads": 1,
+      "allocation_limit_bytes": 3221225472,
+      "rss_stop_bytes": 3758096384,
+      "torch_gpu_allocator_fraction": 0.25
+    },
+    "metrics": {
+      "triplet_order": [
+        "MSE_2D",
+        "ADE",
+        "FDE"
+      ],
+      "units": [
+        "m^2",
+        "m",
+        "m"
+      ],
+      "averaging": "Equal weight per GT-matched forecast appearance over its available capped future",
+      "local_population": "Independent local-only box assignments; same matched targets before and after",
+      "overall_before": "All local forecasts",
+      "overall_after": "All final L and S forecasts",
+      "hit_rate": "Hit@0.5: FDE <= 0.5 m / all GT appearances; misses and empty futures are failures",
+      "false_positives": "Unmatched predictions / (matched + unmatched predictions); no past-GT exemptions"
+    },
+    "repeatability": "Seeds and assignments are fixed; asynchronous ZMQ arrival and hardware/runtime differences can change the associated population"
+  },
+  "configs": [
+    {
+      "id": "config_01",
+      "path": "data/configs/OPV2V/experiments/test_v1_10_20/config_01.yaml",
+      "sha256": "37165efe14661b6bce9a59045ceb23de314400bf4c1971b0118d5929c446b1f3",
+      "bytes": 4452,
+      "assignment": {
+        "vehicle_1": "lstm",
+        "vehicle_2": "lstm",
+        "vehicle_3": "lstm",
+        "vehicle_4": "lstm",
+        "vehicle_5": "lstm"
+      },
+      "assignment_id": "all_lstm"
+    },
+    {
+      "id": "config_02",
+      "path": "data/configs/OPV2V/experiments/test_v1_10_20/config_02.yaml",
+      "sha256": "0e47dd6bff3cfaf4802d8e7f307ab1938438350ac7fd134376586dadb165944f",
+      "bytes": 4507,
+      "assignment": {
+        "vehicle_1": "grip_plus_plus",
+        "vehicle_2": "lstm",
+        "vehicle_3": "lstm",
+        "vehicle_4": "grip_plus_plus",
+        "vehicle_5": "transformer"
+      },
+      "assignment_id": "random_01"
+    },
+    {
+      "id": "config_03",
+      "path": "data/configs/OPV2V/experiments/test_v1_10_20/config_03.yaml",
+      "sha256": "f9ee954bd7e4b1e4300cdaf5d73acc6bd74f6ceb615fa4e6dbe661ec0063db75",
+      "bytes": 4504,
+      "assignment": {
+        "vehicle_1": "gan",
+        "vehicle_2": "grip_plus_plus",
+        "vehicle_3": "lstm",
+        "vehicle_4": "grip_plus_plus",
+        "vehicle_5": "grip_plus_plus"
+      },
+      "assignment_id": "random_02"
+    },
+    {
+      "id": "config_04",
+      "path": "data/configs/OPV2V/experiments/test_v1_10_20/config_04.yaml",
+      "sha256": "8dbf319578bb76665b340acf65d56a6df5911b33f11353d760f497b13fc8bd1e",
+      "bytes": 4429,
+      "assignment": {
+        "vehicle_1": "gcn",
+        "vehicle_2": "gat",
+        "vehicle_3": "lstm",
+        "vehicle_4": "lstm",
+        "vehicle_5": "lstm"
+      },
+      "assignment_id": "random_03"
+    },
+    {
+      "id": "config_05",
+      "path": "data/configs/OPV2V/experiments/test_v1_10_20/config_05.yaml",
+      "sha256": "3ed247fc9dffccbc68a5eee831baaf2e2da08ae324abd19089d33d371ea045c1",
+      "bytes": 4405,
+      "assignment": {
+        "vehicle_1": "gcn",
+        "vehicle_2": "gcn",
+        "vehicle_3": "lstm",
+        "vehicle_4": "gcn",
+        "vehicle_5": "gan"
+      },
+      "assignment_id": "random_04"
+    },
+    {
+      "id": "config_06",
+      "path": "data/configs/OPV2V/experiments/test_v1_10_20/config_06.yaml",
+      "sha256": "f5e7f35cf718cb53706409606f65f58c4bf30728472bd45f239e288e8be40531",
+      "bytes": 4426,
+      "assignment": {
+        "vehicle_1": "grip_plus_plus",
+        "vehicle_2": "gcn",
+        "vehicle_3": "gat",
+        "vehicle_4": "gan",
+        "vehicle_5": "gat"
+      },
+      "assignment_id": "random_05"
+    },
+    {
+      "id": "config_07",
+      "path": "data/configs/OPV2V/experiments/test_v1_10_20/config_07.yaml",
+      "sha256": "99b2c65f67f442eff60fd29d9c40281c2a6d5ed397ff3b1c90a2351e7499b213",
+      "bytes": 4609,
+      "assignment": {
+        "vehicle_1": "trajectron_plus_plus",
+        "vehicle_2": "trajectron_plus_plus",
+        "vehicle_3": "lstm",
+        "vehicle_4": "trajectron_plus_plus",
+        "vehicle_5": "trajectron_plus_plus"
+      },
+      "assignment_id": "random_06"
+    },
+    {
+      "id": "config_08",
+      "path": "data/configs/OPV2V/experiments/test_v1_10_20/config_08.yaml",
+      "sha256": "4c8a47215afc8abed71ca15fd6225857710386fb7f885ef6cd5f13c15cde3fc7",
+      "bytes": 4441,
+      "assignment": {
+        "vehicle_1": "gat",
+        "vehicle_2": "transformer",
+        "vehicle_3": "transformer",
+        "vehicle_4": "gan",
+        "vehicle_5": "gan"
+      },
+      "assignment_id": "random_07"
+    },
+    {
+      "id": "config_09",
+      "path": "data/configs/OPV2V/experiments/test_v1_10_20/config_09.yaml",
+      "sha256": "3fc0e33ad195174a02392dd2c3b28404859d852dcad2b334132eddc1afd0ca3a",
+      "bytes": 4453,
+      "assignment": {
+        "vehicle_1": "lstm",
+        "vehicle_2": "lstm",
+        "vehicle_3": "gat",
+        "vehicle_4": "lstm",
+        "vehicle_5": "transformer"
+      },
+      "assignment_id": "random_08"
+    },
+    {
+      "id": "config_10",
+      "path": "data/configs/OPV2V/experiments/test_v1_10_20/config_10.yaml",
+      "sha256": "35821032c10b3e5c90b355eb9bd0191385dc99abacf3c005e2a5fb9b6e8012d9",
+      "bytes": 4513,
+      "assignment": {
+        "vehicle_1": "gcn",
+        "vehicle_2": "transformer",
+        "vehicle_3": "trajectron_plus_plus",
+        "vehicle_4": "lstm",
+        "vehicle_5": "grip_plus_plus"
+      },
+      "assignment_id": "random_09"
+    },
+    {
+      "id": "config_11",
+      "path": "data/configs/OPV2V/experiments/test_v1_10_20/config_11.yaml",
+      "sha256": "2e822614d9a77f32611313fddd2eeedd8431dceeea7d726cd4e6f1ac7151e044",
+      "bytes": 4441,
+      "assignment": {
+        "vehicle_1": "lstm",
+        "vehicle_2": "gat",
+        "vehicle_3": "lstm",
+        "vehicle_4": "gcn",
+        "vehicle_5": "transformer"
+      },
+      "assignment_id": "random_10"
+    }
+  ],
+  "models": {
+    "gan": {
+      "layout": "track",
+      "checkpoint": {
+        "path": "checkpoints/OPV2V/10_20/gan_bivariate/best.pth",
+        "sha256": "63b868a9b3d1bf54808b7cabf506541bba9d77b96984e1fbd6c02db942e1e26e",
+        "bytes": 11533864
+      },
+      "certificate": {
+        "path": "/media/nadya/86bf701c-9a26-47cf-89c1-3a952cb40cc1/coltp_datasets/OPV2V/certificates/10_20/model/clean/gan.json",
+        "sha256": "a8e8763045bf3d6ef0e38361317afefbfd46773bccaa2aee0e73452751fa0fbf",
+        "bytes": 892803
+      }
+    },
+    "gat": {
+      "layout": "scene",
+      "checkpoint": {
+        "path": "checkpoints/OPV2V/10_20/gat_bivariate/best.pth",
+        "sha256": "6d5ff833c658fb01fd40dfd78cb3840a976280390d56584cd13f16a32b3a732b",
+        "bytes": 30871817
+      },
+      "certificate": {
+        "path": "/media/nadya/86bf701c-9a26-47cf-89c1-3a952cb40cc1/coltp_datasets/OPV2V/certificates/10_20/model/clean/gat.json",
+        "sha256": "56d69515575fa9de2f1c00aabba049c2402332bc1850b3fc4ec26064fbdec1c5",
+        "bytes": 685553
+      }
+    },
+    "gcn": {
+      "layout": "scene",
+      "checkpoint": {
+        "path": "checkpoints/OPV2V/10_20/gcn_bivariate/best.pth",
+        "sha256": "d16ee74ae61afa044b291db4bfc6126eb8e1cff41af04e744b2b9ce4e957cf66",
+        "bytes": 29278004
+      },
+      "certificate": {
+        "path": "/media/nadya/86bf701c-9a26-47cf-89c1-3a952cb40cc1/coltp_datasets/OPV2V/certificates/10_20/model/clean/gcn.json",
+        "sha256": "c6591fc8cb30cb8f2c8ddf6660645aee632c848a1c401e1cdf84a8588c41ee41",
+        "bytes": 721736
+      }
+    },
+    "grip_plus_plus": {
+      "layout": "scene",
+      "checkpoint": {
+        "path": "checkpoints/OPV2V/10_20/grip_plus_plus_bivariate/best.pth",
+        "sha256": "727c547ebecf52c9c7ba1c9fa684495e0059f2937e390c1dce440853bb906f8a",
+        "bytes": 5534812
+      },
+      "certificate": {
+        "path": "/media/nadya/86bf701c-9a26-47cf-89c1-3a952cb40cc1/coltp_datasets/OPV2V/certificates/10_20/model/clean/grip_plus_plus.json",
+        "sha256": "122955d94a86cb11a2b8314bd0b11dab8c8a76e0433163101424160a63cf0a28",
+        "bytes": 710249
+      }
+    },
+    "lstm": {
+      "layout": "track",
+      "checkpoint": {
+        "path": "checkpoints/OPV2V/10_20/lstm_bivariate_relative/best.pth",
+        "sha256": "666c982839a039f87189a7cdaade3260abbeede143d6131d9551f927b718e0b7",
+        "bytes": 27677812
+      },
+      "certificate": {
+        "path": "/media/nadya/86bf701c-9a26-47cf-89c1-3a952cb40cc1/coltp_datasets/OPV2V/certificates/10_20/model/clean/lstm.json",
+        "sha256": "11f1d37947b15999019c3fdd4602d2f6bc539f17462096d2789cf9db5867f1fe",
+        "bytes": 737510
+      }
+    },
+    "trajectron_plus_plus": {
+      "layout": "scene",
+      "checkpoint": {
+        "path": "checkpoints/OPV2V/10_20/trajectron_plus_plus_bivariate/best.pth",
+        "sha256": "d8d622ed28033128e698d8494ce924757b9376b298cd9268c403336aef639bb7",
+        "bytes": 1800343
+      },
+      "certificate": {
+        "path": "/media/nadya/86bf701c-9a26-47cf-89c1-3a952cb40cc1/coltp_datasets/OPV2V/certificates/10_20/model/clean/trajectron_plus_plus.json",
+        "sha256": "396f5e8f6c89c737042ae07550ce8afbf095490574788e14e69e9de5ba98986e",
+        "bytes": 863357
+      }
+    },
+    "transformer": {
+      "layout": "track",
+      "checkpoint": {
+        "path": "checkpoints/OPV2V/10_20/transformer_bivariate/best.pth",
+        "sha256": "f83f39b724b8568457899d75e5668e9b6265632073f825d7224475debd67f4e0",
+        "bytes": 16832450
+      },
+      "certificate": {
+        "path": "/media/nadya/86bf701c-9a26-47cf-89c1-3a952cb40cc1/coltp_datasets/OPV2V/certificates/10_20/model/clean/transformer.json",
+        "sha256": "434451ac9a0d443a75e3d33483518e4b2db03fbe9c923f7690efa72273368daa",
+        "bytes": 695356
+      }
+    }
+  },
+  "inputs": {
+    "preprocessed_files": [
+      {
+        "path": "data/preprocess/preprocessed/OPV2V/test/meta.txt",
+        "sha256": "2fd08180a0cc4e63a41804a7ec480870467d5f5026ff50b811f467c2524aa539",
+        "bytes": 652
+      },
+      {
+        "path": "data/preprocess/preprocessed/OPV2V/test/test_data.pkl",
+        "sha256": "8a72964044dab129f48ff7a4bc5d33af8e727138220fce5bffec9967756a79df",
+        "bytes": 19421899
+      }
+    ],
+    "detections": {
+      "root": "/media/nadya/86bf701c-9a26-47cf-89c1-3a952cb40cc1/coltp_datasets/OPV2V/detections/test",
+      "files": 7428,
+      "files_by_slot": {
+        "0": 2720,
+        "1": 2721,
+        "2": 1518,
+        "3": 302,
+        "4": 167
+      },
+      "sha256": "eb20c2ca6d6da89f8b326d7ce02e8810b2be5fbb6f74a212278c0e8d2f6ac40b",
+      "identity_policy": "Sorted relative POSIX path + NUL + file SHA256 + newline; JSON files under slots 0..4",
+      "distribution": "External input; saved detections must be supplied separately"
+    },
+    "distribution": "Preprocessed dataset, detections and checkpoints are not bundled in Git; certificates are stored alongside the physical datasets"
+  },
+  "source_files": [
+    {
+      "path": "__init__.py",
+      "sha256": "86c859a67c74feea6a0be92e046d8ae5a6037cdfd01945db1637dbac7f60109c",
+      "bytes": 109
+    },
+    {
+      "path": "calibration/__init__.py",
+      "sha256": "8315718e6c0025fb42716825aac94bb5e3c086db8d02b673b181c5299dfaeb46",
+      "bytes": 127
+    },
+    {
+      "path": "calibration/create_certificate.py",
+      "sha256": "848ec13059257c3141fe675237a223b83c9736058db4cef08018937d5b79e51a",
+      "bytes": 22556
+    },
+    {
+      "path": "calibration/data/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "calibration/data/gaussian.py",
+      "sha256": "448784d9977047d03e13819f6f0e7a6838e08ceea1d0380ccb4ac7d3a91e6210",
+      "bytes": 27031
+    },
+    {
+      "path": "calibration/data/load_calibration_set.py",
+      "sha256": "10b2adc6cb6a301288bb0bfa3756fb5a5dfb37b4e0a65b6e199c351cf101f2da",
+      "bytes": 7307
+    },
+    {
+      "path": "calibration/gt_cov_certificate.py",
+      "sha256": "985b80878e6fdb05881a70998659ba9ee0896e6e6642f8c63631a229d8d2e72d",
+      "bytes": 2987
+    },
+    {
+      "path": "calibration/lookup.py",
+      "sha256": "dd0147ec2bd5527d2e0505311428e3cb0bfcbdfc02bf80eb0b9b0dab315f0606",
+      "bytes": 14364
+    },
+    {
+      "path": "calibration/motion_cov_certificate.py",
+      "sha256": "3c06de1c15c1bbbf7d1dd7132a436a62144ec6d12d9532c37dfb5e1d7dbb0629",
+      "bytes": 13886
+    },
+    {
+      "path": "data/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "data/preprocess/__init__.py",
+      "sha256": "86c859a67c74feea6a0be92e046d8ae5a6037cdfd01945db1637dbac7f60109c",
+      "bytes": 109
+    },
+    {
+      "path": "data/preprocess/constants.py",
+      "sha256": "c41f7508fa55795d5ca39413c40d3902c20d2294f720ad4cd1f4d3399b8127c5",
+      "bytes": 848
+    },
+    {
+      "path": "data/preprocess/math_helper.py",
+      "sha256": "97e6cadbb0f422464ea120816828de4823ad16d596a0987dab25f9e17a43b61c",
+      "bytes": 4157
+    },
+    {
+      "path": "data/preprocess/occlusions.py",
+      "sha256": "08830431abb337c956d659f3f242ebd5865dc5b95e2c43058102b863100286d4",
+      "bytes": 5571
+    },
+    {
+      "path": "data/preprocess/preprocess_DeepAccident.py",
+      "sha256": "bb0ae8088d89c21fedf368c481ecb2624c8343ec731bea6f68ebe8c40184fafd",
+      "bytes": 17970
+    },
+    {
+      "path": "data/preprocess/preprocess_OPV2V.py",
+      "sha256": "e1c51fd19a04e47b5ce593536f183784055bced2fbca42bbd639f960852b385b",
+      "bytes": 13647
+    },
+    {
+      "path": "evaluation/__init__.py",
+      "sha256": "a31b590481dc81e0a4e78a7f1931cd1a88916398e9d3f788f79dca5138be7583",
+      "bytes": 345
+    },
+    {
+      "path": "evaluation/cleanup.py",
+      "sha256": "3d952e9b5c884d90910c8210bdcad8df4a9bd4fdbba2bd2e01849af9c4246332",
+      "bytes": 358
+    },
+    {
+      "path": "evaluation/evaluator.py",
+      "sha256": "213dbeecd674efc69fa23bc2a74dd2f16c60115017ed931a9678c73c894162cc",
+      "bytes": 56551
+    },
+    {
+      "path": "evaluation/gt_calibration.py",
+      "sha256": "e02ec7862957acb388bc55e1196c87a7f5b1d4e610d37505804131ae2ffb9913",
+      "bytes": 24905
+    },
+    {
+      "path": "evaluation/matching.py",
+      "sha256": "5988fd24d31587c510b556183a3d8589cc4f79d784aff78bafb0f37bb31222a3",
+      "bytes": 2560
+    },
+    {
+      "path": "evaluation/metrics/distance_metrics.py",
+      "sha256": "11ada9a5e1c269bcb3e94e59e77dbb5febbfb2160f5e9784c6de2ce75f99b94b",
+      "bytes": 3823
+    },
+    {
+      "path": "evaluation/metrics/uncertainty_metrics.py",
+      "sha256": "c86949bed80e2ab9e2235d9cc11d4276b22f87f31f9be023f68f65f735c9b04c",
+      "bytes": 14328
+    },
+    {
+      "path": "evaluation/paths.py",
+      "sha256": "c792579aa35ab50a0e80ffaebfe400098119742effb1ee69393ef1cdc6670f22",
+      "bytes": 729
+    },
+    {
+      "path": "evaluation/plotting/__init__.py",
+      "sha256": "88a07c67bcdef9880042b9344a21c0e31cb31da369767f7fcac23189f865d283",
+      "bytes": 1300
+    },
+    {
+      "path": "evaluation/plotting/plot_calibration.py",
+      "sha256": "beeb587dffee72220458773361c45bf2440285c661116438233228176956e028",
+      "bytes": 1972
+    },
+    {
+      "path": "evaluation/plotting/plot_delay.py",
+      "sha256": "e3e4f0d5915700fa5dab5ae936028d7de62a03709c290135b35bd322f66a7c53",
+      "bytes": 2207
+    },
+    {
+      "path": "evaluation/plotting/plot_message_size.py",
+      "sha256": "2a13620ac44422406c16c49e2ccebdb83658ad06c76fc0c508d8aa9b48b11b90",
+      "bytes": 2310
+    },
+    {
+      "path": "evaluation/plotting/plot_runtime.py",
+      "sha256": "1e42cfe43c8e88bca32ad23c076ad505af8d87aebf07165e1096424fb6583eec",
+      "bytes": 3079
+    },
+    {
+      "path": "evaluation/plotting/plot_uncertainty.py",
+      "sha256": "db3faee3e90f73fc1418d6302bea54b3f2cebf391417c6278152d0ee5053baa9",
+      "bytes": 4859
+    },
+    {
+      "path": "evaluation/uncertainty_accumulator.py",
+      "sha256": "9afc5d736077f7172a254991ecd43ad87e0b490cdda01232f52dcbe18fb5ade9",
+      "bytes": 18926
+    },
+    {
+      "path": "intelligent_vehicles/__init__.py",
+      "sha256": "20068d8dd8ebd76c827d8fcd59aa3d85fad44d64ccb5da9a4f6403cad182019c",
+      "bytes": 144
+    },
+    {
+      "path": "intelligent_vehicles/communication/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "intelligent_vehicles/communication/broadcaster.py",
+      "sha256": "d9a62465d2c89dbdf352d9f2d4f55a1b13c1552fd9fafafa978b55c4141154c5",
+      "bytes": 9712
+    },
+    {
+      "path": "intelligent_vehicles/communication/codec.py",
+      "sha256": "46b16d5a875cb7caddd3eb3f6863bc075410ababe954911c426408e64e12f476",
+      "bytes": 4184
+    },
+    {
+      "path": "intelligent_vehicles/communication/listener.py",
+      "sha256": "792bb44267265ad6f13eddfdc41af1fdfc0f534111903c136186652aa2793131",
+      "bytes": 13921
+    },
+    {
+      "path": "intelligent_vehicles/fusion/__init__.py",
+      "sha256": "197166cb6535512d624f7d44360363e3231423bdd3ecb0c85f282abdd0f9d327",
+      "bytes": 180
+    },
+    {
+      "path": "intelligent_vehicles/fusion/alignment/__init__.py",
+      "sha256": "9647d397ab0c401c3fd59204c4de4159cbdf729e8a7b9190aeee46cf70d7b455",
+      "bytes": 135
+    },
+    {
+      "path": "intelligent_vehicles/fusion/alignment/prediction_time_aligner.py",
+      "sha256": "4aabd99dcdeebfc519292acca89221ae5c6652124d5de3b57eae17c13c993ade",
+      "bytes": 10209
+    },
+    {
+      "path": "intelligent_vehicles/fusion/gp_fusion.py",
+      "sha256": "c5bb09a7deb3587f47080ebf3e6dc34c1e5af276590e9decac6e4167e27e4426",
+      "bytes": 17034
+    },
+    {
+      "path": "intelligent_vehicles/fusion/linear_fusion.py",
+      "sha256": "d3443918346e8225fa73ad148f1212adf924adcdf00e3f65abc0f6630e3b2076",
+      "bytes": 19078
+    },
+    {
+      "path": "intelligent_vehicles/initialize.py",
+      "sha256": "29463417809d9decf6c759a5b291fc78ea878a0ccb3432c44f7226ddf6fdf618",
+      "bytes": 6492
+    },
+    {
+      "path": "intelligent_vehicles/objectstore/__init__.py",
+      "sha256": "05c59ba55ecae057faff0cf2e434cdd63bf72247abc1f3f4b50fbeb3c58e8ac0",
+      "bytes": 202
+    },
+    {
+      "path": "intelligent_vehicles/objectstore/geometry.py",
+      "sha256": "558d9b3ed681ee968f33819436bfd11c87b02286527e5f0e8b6ecbbe376c2f38",
+      "bytes": 4099
+    },
+    {
+      "path": "intelligent_vehicles/objectstore/initialize.py",
+      "sha256": "d6badba6da3bd5e71e21d6f211f63d844bb8200c1ad59113adf8b13ac8fec98f",
+      "bytes": 232
+    },
+    {
+      "path": "intelligent_vehicles/objectstore/object_graph.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "intelligent_vehicles/objectstore/object_map.py",
+      "sha256": "60de19bb1faa6de5fc1e9d02002f84ac062edc997afcedfc497981decdf6b1b2",
+      "bytes": 16107
+    },
+    {
+      "path": "intelligent_vehicles/perception/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "intelligent_vehicles/perception/detectors/__init__.py",
+      "sha256": "501faeea5643bacab69f53ed5463d8fa9bb15ac0d67184470d5af034e3970322",
+      "bytes": 208
+    },
+    {
+      "path": "intelligent_vehicles/perception/detectors/centerpoint_wrapper.py",
+      "sha256": "a637e048bbde33e9e9296e49e12854d744605909f4623e80f525905ce89bab31",
+      "bytes": 2389
+    },
+    {
+      "path": "intelligent_vehicles/perception/detectors/gt_occ_wrapper.py",
+      "sha256": "2dc40c71429f2b92f0601b6fa248d0176cfad6c5ff67486b086b6f1ac9ab4440",
+      "bytes": 3115
+    },
+    {
+      "path": "intelligent_vehicles/perception/detectors/gt_wrapper.py",
+      "sha256": "f5fa29533e88fa3bbee1c1f6b6c31b34933668b2b7e39a8b1a2177d30f741c0c",
+      "bytes": 1326
+    },
+    {
+      "path": "intelligent_vehicles/perception/detectors/initialize.py",
+      "sha256": "e7e33a5703f5125a1c5c2cd205b61e3ed69c7b317053df0b295976555f090e4f",
+      "bytes": 927
+    },
+    {
+      "path": "intelligent_vehicles/perception/predictors/__init__.py",
+      "sha256": "b4dda79b1a3ae439df03b896e4fe257bcaeceb306c1a72225b9cabaabd940f2b",
+      "bytes": 412
+    },
+    {
+      "path": "intelligent_vehicles/perception/predictors/base_wrapper.py",
+      "sha256": "fe04620087562433d1bc3ab20909e5f3fe0382ed05aa0c77827d6396f1e1ccbd",
+      "bytes": 1304
+    },
+    {
+      "path": "intelligent_vehicles/perception/predictors/initialize.py",
+      "sha256": "9bfe4ad83a508af0ca3ebb31a6dcb48aa71d55a26d44bc90625dc24125248d3b",
+      "bytes": 640
+    },
+    {
+      "path": "intelligent_vehicles/perception/predictors/scene_wrapper.py",
+      "sha256": "87bdf2c27b0e6a6aa6f7563f5bdf0b663477da7d5d35fa1ef9503cc8c621f664",
+      "bytes": 2380
+    },
+    {
+      "path": "intelligent_vehicles/perception/predictors/track_wrapper.py",
+      "sha256": "52758cbcba2ec9405b300f0f49e2c70b2728b84b4608b25e81a6977b8c56714d",
+      "bytes": 1400
+    },
+    {
+      "path": "intelligent_vehicles/perception/trackers/__init__.py",
+      "sha256": "5912df9a24d65a6c703473087bf06aaa8d51cb99bb37c731a77bc4db8527a35a",
+      "bytes": 207
+    },
+    {
+      "path": "intelligent_vehicles/perception/trackers/distance_association_tracker.py",
+      "sha256": "e994c3660e7cf6eca6123b578e6c6d551067c0ff3afdee5e8005ebade69f19a9",
+      "bytes": 8655
+    },
+    {
+      "path": "intelligent_vehicles/perception/trackers/gt_tracker.py",
+      "sha256": "284d67e2294eeda87aae4cdaf9effdbaaec459189a18e71950914ec8c320d81d",
+      "bytes": 1622
+    },
+    {
+      "path": "intelligent_vehicles/perception/trackers/id_association_tracker.py",
+      "sha256": "6b83784750e1d1a76ec46d45d147f17b60c0a0880f41a3cd5f6d443d8b30cf23",
+      "bytes": 7913
+    },
+    {
+      "path": "intelligent_vehicles/perception/trackers/initialize.py",
+      "sha256": "e140c9825a38a95d4e932aa2ad8cf489bf35d8b3320ae820ca09d54ef63705ef",
+      "bytes": 1026
+    },
+    {
+      "path": "intelligent_vehicles/vehicles/__init__.py",
+      "sha256": "144ea49b17ed546bd36a83ad6cc44498fc0d734d553ded789ebfbeac499308c7",
+      "bytes": 333
+    },
+    {
+      "path": "intelligent_vehicles/vehicles/aggregating_iv.py",
+      "sha256": "5a57af3ddf322fa32a68a70de8c616e422b9e6ca204f5da1507bb63b5d83b37b",
+      "bytes": 17263
+    },
+    {
+      "path": "intelligent_vehicles/vehicles/basic_iv.py",
+      "sha256": "be10fcf32ffc5cb4cbfcd13258683a7c3fd8bcc6988f360ce55bf8581ae114b0",
+      "bytes": 14678
+    },
+    {
+      "path": "intelligent_vehicles/vehicles/broadcasting_iv.py",
+      "sha256": "d61fc10d62907661789f727d5033e5a94c39adfc47c3f20c509e561e66c9d816",
+      "bytes": 5766
+    },
+    {
+      "path": "intelligent_vehicles/vehicles/dataloader.py",
+      "sha256": "2d6b8ffcec9dc4542e56b12bf4454711f755bd08a061bede6b91108d1bf08ab2",
+      "bytes": 12685
+    },
+    {
+      "path": "intelligent_vehicles/vehicles/hybrid_iv.py",
+      "sha256": "c8fb83777638048f3cb31e5b96a62631bc1dc31de608fb361e7b71e865502754",
+      "bytes": 924
+    },
+    {
+      "path": "main.py",
+      "sha256": "8e52ce6fc0ca67c047981be2f83fff1e83dfeb7c04c9b7e5e951b6a226909428",
+      "bytes": 11933
+    },
+    {
+      "path": "parser.py",
+      "sha256": "a1084a47aa1cc813e0f8c7132fb6403d46d2f88b2320bea1e44fc47127d84233",
+      "bytes": 18727
+    },
+    {
+      "path": "tests/record_forecast_regressions.py",
+      "sha256": "ab1bdd27e3e9ffef64f3845a6eb02c490efc3253bf49a5d404dc9bd2ade3e050",
+      "bytes": 8386
+    },
+    {
+      "path": "tests/run_limited_main.py",
+      "sha256": "58a7b633ea3a49ec41cb2924f57091d54b3ac7f97f9b4e5a71bb047df10f40e0",
+      "bytes": 7092
+    },
+    {
+      "path": "tests/run_memory_limited.py",
+      "sha256": "6c9066fdf2e1ec5920b2fd6cc4779b2da9f62124b16cbe3f0ab906af0beac60a",
+      "bytes": 7269
+    },
+    {
+      "path": "tests/run_opv2v_table.py",
+      "sha256": "f6b29833a5ce96942e5d69739178f7b12bbc9aa31fe3e42cf7bd961022ceaaf4",
+      "bytes": 9337
+    },
+    {
+      "path": "tests/table_metrics.py",
+      "sha256": "c7c40d2d9ebe4b7e667170a866f09c49672583b5d49b963fa790dd0f398b760e",
+      "bytes": 13721
+    },
+    {
+      "path": "visualization/__init__.py",
+      "sha256": "77cbbee9a35d3e28f8548c6c3a0bc19cc782c78b6d761a5eb7561f634f9eb563",
+      "bytes": 133
+    },
+    {
+      "path": "visualization/bbox_visualize.py",
+      "sha256": "620b03e9bc37d0b5755b322a11f2eaf4551c6eb34d03d617691828117d308e9b",
+      "bytes": 8279
+    },
+    {
+      "path": "visualization/bev_visualize.py",
+      "sha256": "ad2a6b66f5951caf3806abc699a86e85238c375560c2c3239610172834f369be",
+      "bytes": 18300
+    },
+    {
+      "path": "visualization/geometry.py",
+      "sha256": "33038e90c25aa785e7ebd9304d18dd958bff33a265871945629199cfc867228f",
+      "bytes": 2392
+    },
+    {
+      "path": "visualization/preprocess_visualize.py",
+      "sha256": "63a8db798c2e781546a0fa86b180161d6bee79cd9619dffc2df64ec086b7e434",
+      "bytes": 3904
+    },
+    {
+      "path": "visualization/scene.py",
+      "sha256": "94ece9a2e9c710c109146bcbec8cd4c1599800bde4c5e2a595b365aa72c47710",
+      "bytes": 7492
+    },
+    {
+      "path": "visualization/trajectory_visualize.py",
+      "sha256": "05dd129c89f38b7b25ccf3d6cc9a077cc5bb3f27cc288d33798e41cb8d8fce99",
+      "bytes": 11714
+    },
+    {
+      "path": "visualization/utils.py",
+      "sha256": "62c61ee09555bc4dfc930e6993a11bfc9b3b48de780681c76d85c3d7642d884e",
+      "bytes": 2212
+    }
+  ],
+  "environment": {
+    "python": "3.8.20",
+    "implementation": "CPython",
+    "platform": "Linux-5.15.0-139-generic-x86_64-with-glibc2.17",
+    "packages": {
+      "action-tutorials-py": "0.14.4",
+      "addict": "2.4.0",
+      "ament-cmake-test": "1.1.6",
+      "ament-copyright": "0.10.7",
+      "ament-cppcheck": "0.10.7",
+      "ament-cpplint": "0.10.7",
+      "ament-flake8": "0.10.7",
+      "ament-index-python": "1.2.0",
+      "ament-lint": "0.10.7",
+      "ament-lint-cmake": "0.10.7",
+      "ament-package": "0.13.1",
+      "ament-pep257": "0.10.7",
+      "ament-uncrustify": "0.10.7",
+      "ament-xmllint": "0.10.7",
+      "angles": "1.14.0",
+      "anyio": "4.5.2",
+      "argon2-cffi": "25.1.0",
+      "argon2-cffi-bindings": "21.2.0",
+      "arrow": "1.3.0",
+      "asttokens": "3.0.0",
+      "async-lru": "2.0.4",
+      "attrs": "25.3.0",
+      "babel": "2.17.0",
+      "backcall": "0.2.0",
+      "beautifulsoup4": "4.13.4",
+      "bleach": "6.1.0",
+      "blinker": "1.8.2",
+      "Brotli": "1.0.9",
+      "certifi": "2024.8.30",
+      "cffi": "1.17.1",
+      "charset-normalizer": "3.3.2",
+      "click": "8.1.8",
+      "comm": "0.2.2",
+      "ConfigArgParse": "1.7",
+      "contourpy": "1.1.1",
+      "cv-bridge": "3.1.3",
+      "cycler": "0.12.1",
+      "dash": "3.0.0",
+      "debugpy": "1.8.16",
+      "decorator": "5.2.1",
+      "defusedxml": "0.7.1",
+      "demo-nodes-py": "0.14.4",
+      "domain-coordinator": "0.9.2",
+      "examples-rclpy-executors": "0.11.2",
+      "examples-rclpy-minimal-action-client": "0.11.2",
+      "examples-rclpy-minimal-action-server": "0.11.2",
+      "examples-rclpy-minimal-client": "0.11.2",
+      "examples-rclpy-minimal-publisher": "0.11.2",
+      "examples-rclpy-minimal-service": "0.11.2",
+      "examples-rclpy-minimal-subscriber": "0.11.2",
+      "exceptiongroup": "1.3.0",
+      "executing": "2.2.0",
+      "fastjsonschema": "2.21.1",
+      "filelock": "3.13.1",
+      "filterpy": "1.4.5",
+      "Flask": "3.0.3",
+      "fonttools": "4.56.0",
+      "foxglove-websocket": "0.1.2",
+      "fqdn": "1.5.1",
+      "gmpy2": "2.1.2",
+      "gpytorch": "1.11",
+      "h11": "0.16.0",
+      "httpcore": "1.0.9",
+      "httpx": "0.28.1",
+      "idna": "3.7",
+      "image-geometry": "3.1.3",
+      "importlib_metadata": "8.5.0",
+      "importlib_resources": "6.4.5",
+      "interactive-markers": "2.2.0",
+      "ipykernel": "6.29.5",
+      "ipython": "8.12.3",
+      "ipywidgets": "8.1.5",
+      "isoduration": "20.11.0",
+      "itsdangerous": "2.2.0",
+      "jaxtyping": "0.2.19",
+      "jedi": "0.19.2",
+      "Jinja2": "3.1.4",
+      "joblib": "1.4.2",
+      "json5": "0.12.1",
+      "jsonpointer": "3.0.0",
+      "jsonschema": "4.23.0",
+      "jsonschema-specifications": "2023.12.1",
+      "jupyter": "1.1.1",
+      "jupyter-console": "6.6.3",
+      "jupyter-events": "0.10.0",
+      "jupyter-lsp": "2.2.6",
+      "jupyter_client": "8.6.3",
+      "jupyter_core": "5.7.2",
+      "jupyter_server": "2.14.2",
+      "jupyter_server_terminals": "0.5.3",
+      "jupyterlab": "4.3.8",
+      "jupyterlab_pygments": "0.3.0",
+      "jupyterlab_server": "2.27.3",
+      "jupyterlab_widgets": "3.0.13",
+      "kiwisolver": "1.4.7",
+      "launch": "0.17.2",
+      "launch-ros": "0.14.5",
+      "launch-testing": "0.17.2",
+      "launch-testing-ros": "0.14.5",
+      "launch-xml": "0.17.2",
+      "launch-yaml": "0.17.2",
+      "linear-operator": "0.5.3",
+      "llvmlite": "0.41.1",
+      "MarkupSafe": "2.1.3",
+      "matplotlib": "3.7.5",
+      "matplotlib-inline": "0.1.7",
+      "mistune": "3.1.3",
+      "mkl-fft": "1.3.8",
+      "mkl-random": "1.2.4",
+      "mkl-service": "2.4.0",
+      "mpmath": "1.3.0",
+      "msgpack": "1.1.1",
+      "narwhals": "1.31.0",
+      "nbclient": "0.10.1",
+      "nbconvert": "7.16.6",
+      "nbformat": "5.10.4",
+      "nest-asyncio": "1.6.0",
+      "networkx": "3.1",
+      "notebook": "7.3.3",
+      "notebook_shim": "0.2.4",
+      "numba": "0.58.1",
+      "numpy": "1.24.4",
+      "open3d": "0.19.0",
+      "opencv-python": "4.11.0.86",
+      "osrf-pycommon": "2.0.0",
+      "overrides": "7.7.0",
+      "packaging": "24.2",
+      "pandas": "2.0.3",
+      "pandocfilters": "1.5.1",
+      "parso": "0.8.4",
+      "pexpect": "4.9.0",
+      "pickleshare": "0.7.5",
+      "pillow": "10.4.0",
+      "pip": "24.2",
+      "pkgutil_resolve_name": "1.3.10",
+      "platformdirs": "4.3.6",
+      "plotly": "6.0.1",
+      "prometheus_client": "0.21.1",
+      "prompt_toolkit": "3.0.50",
+      "psutil": "7.0.0",
+      "ptyprocess": "0.7.0",
+      "pure_eval": "0.2.3",
+      "pycparser": "2.22",
+      "Pygments": "2.19.1",
+      "pyparsing": "3.1.4",
+      "pyquaternion": "0.9.9",
+      "PySocks": "1.7.1",
+      "python-dateutil": "2.9.0.post0",
+      "python-json-logger": "3.3.0",
+      "python-qt-binding": "1.0.8",
+      "pytz": "2025.1",
+      "PyYAML": "6.0.2",
+      "pyzmq": "27.0.2",
+      "qt-dotgraph": "2.0.1",
+      "qt-gui": "2.0.1",
+      "qt-gui-cpp": "2.0.1",
+      "qt-gui-py-common": "2.0.1",
+      "quality-of-service-demo-py": "0.14.4",
+      "rclpy": "1.9.3",
+      "rcutils": "4.0.4",
+      "referencing": "0.35.1",
+      "requests": "2.32.3",
+      "resource-retriever": "2.5.0",
+      "retrying": "1.3.4",
+      "rfc3339-validator": "0.1.4",
+      "rfc3986-validator": "0.1.1",
+      "ros2action": "0.13.5",
+      "ros2bag": "0.9.2",
+      "ros2cli": "0.13.5",
+      "ros2component": "0.13.5",
+      "ros2doctor": "0.13.5",
+      "ros2interface": "0.13.5",
+      "ros2launch": "0.14.5",
+      "ros2lifecycle": "0.13.5",
+      "ros2multicast": "0.13.5",
+      "ros2node": "0.13.5",
+      "ros2param": "0.13.5",
+      "ros2pkg": "0.13.5",
+      "ros2run": "0.13.5",
+      "ros2service": "0.13.5",
+      "ros2topic": "0.13.5",
+      "rosbag2-py": "0.9.2",
+      "rosidl-adapter": "2.2.3",
+      "rosidl-cli": "2.2.3",
+      "rosidl-cmake": "2.2.3",
+      "rosidl-generator-c": "2.2.3",
+      "rosidl-generator-cpp": "2.2.3",
+      "rosidl-generator-py": "0.11.4",
+      "rosidl-parser": "2.2.3",
+      "rosidl-runtime-py": "0.9.1",
+      "rosidl-typesupport-c": "1.2.1",
+      "rosidl-typesupport-cpp": "1.2.1",
+      "rosidl-typesupport-fastrtps-c": "1.2.1",
+      "rosidl-typesupport-fastrtps-cpp": "1.2.1",
+      "rosidl-typesupport-introspection-c": "2.2.3",
+      "rosidl-typesupport-introspection-cpp": "2.2.3",
+      "rpds-py": "0.20.1",
+      "rpyutils": "0.2.0",
+      "rqt-action": "2.0.1",
+      "rqt-bag": "1.1.2",
+      "rqt-bag-plugins": "1.1.2",
+      "rqt-console": "2.0.2",
+      "rqt-graph": "1.2.2",
+      "rqt-gui": "1.1.2",
+      "rqt-gui-py": "1.1.2",
+      "rqt-msg": "1.1.0",
+      "rqt-plot": "1.1.1",
+      "rqt-publisher": "1.1.3",
+      "rqt-py-common": "1.1.2",
+      "rqt-py-console": "1.0.2",
+      "rqt-reconfigure": "1.0.8",
+      "rqt-service-caller": "1.0.5",
+      "rqt-shell": "1.0.2",
+      "rqt-srv": "1.0.3",
+      "rqt-top": "1.0.2",
+      "rqt-topic": "1.4.0",
+      "scikit-learn": "1.3.2",
+      "scipy": "1.10.1",
+      "seaborn": "0.13.2",
+      "Send2Trash": "1.8.3",
+      "setuptools": "75.1.0",
+      "six": "1.17.0",
+      "sniffio": "1.3.1",
+      "soupsieve": "2.7",
+      "sros2": "0.10.3",
+      "stack-data": "0.6.3",
+      "stringcase": "1.2.0",
+      "sympy": "1.13.3",
+      "teleop-twist-keyboard": "2.3.2",
+      "terminado": "0.18.1",
+      "tf2-geometry-msgs": "0.17.5",
+      "tf2-kdl": "0.17.5",
+      "tf2-py": "0.17.5",
+      "tf2-ros-py": "0.17.5",
+      "tf2-tools": "0.17.5",
+      "threadpoolctl": "3.5.0",
+      "tinycss2": "1.2.1",
+      "tomli": "2.2.1",
+      "topic-monitor": "0.14.4",
+      "torch": "2.0.0",
+      "torchaudio": "2.0.0",
+      "torchvision": "0.15.0",
+      "tornado": "6.4.2",
+      "tqdm": "4.67.1",
+      "traitlets": "5.14.3",
+      "triton": "2.0.0",
+      "typeguard": "4.4.0",
+      "types-python-dateutil": "2.9.0.20241206",
+      "typing_extensions": "4.11.0",
+      "tzdata": "2025.1",
+      "uri-template": "1.3.0",
+      "urllib3": "2.2.3",
+      "wcwidth": "0.2.13",
+      "webcolors": "24.8.0",
+      "webencodings": "0.5.1",
+      "websocket-client": "1.8.0",
+      "websockets": "13.1",
+      "Werkzeug": "3.0.6",
+      "wheel": "0.44.0",
+      "widgetsnbextension": "4.0.13",
+      "zipp": "3.20.2",
+      "zstandard": "0.23.0"
+    },
+    "trajzoo": {
+      "expected_sibling": "TrajZoo/trajzoo-code",
+      "git_revision": "7ce113b7dd0e2ae0dc8bb3a92f17f13b8c040559",
+      "inference_sources": [
+        "predictor.py",
+        "core/**/*.py"
+      ],
+      "inference_source_sha256": "5c091b005c756d00725473f4af198386637e18407f183af9f8241626788807aa",
+      "source_hash_policy": "Sorted relative POSIX path + NUL + file SHA256 + newline",
+      "inference_source_files": 235
+    }
+  },
+  "commands": {
+    "check": "python tests/run_opv2v_table.py --config data/configs/OPV2V/experiments/test_v1_10_20/config_01.yaml --check-only",
+    "run": "python tests/run_opv2v_table.py --config data/configs/OPV2V/experiments/test_v1_10_20/config_01.yaml --output-dir outputs/opv2v_test_v1_10_20/config_01",
+    "repeat": "Replace config_01 in both paths with config_02 through config_11; use a fresh output directory and run sequentially"
+  },
+  "outputs": [
+    "effective_config.yaml",
+    "run.json",
+    "table_metrics.json",
+    "table_row.tex",
+    "metrics.json",
+    "Sibling .resources.json with measured peak resources"
+  ],
+  "storage_path_migration": {
+    "date": "2026-11-13",
+    "reason": "Use the dataset detection folders directly; remove local detection aliases.",
+    "previous_manifest": {
+      "path": ".archive/2026-11-13_detection_paths/before/data/configs/OPV2V/experiments/test_v1_10_20/experiment.json",
+      "sha256": "f51b0aa70512de80408f0e239d7c533465e891ed8ff66f46f02a2a80b2268ce5",
+      "bytes": 38747
+    },
+    "change_scope": "Detection directory strings and dependent current configuration/source identities only.",
+    "completed_run_provenance": "Prior execution manifests and results retain their recorded identities; reruns require fresh output directories."
+  },
+  "certificate_implementation_revision": {
+    "date": "2026-11-13",
+    "supported_method": "motion_covariance",
+    "estimator_module": "calibration/motion_cov_certificate.py",
+    "archived_source_manifest": {
+      "path": ".archive/2026-11-13_single_certificate/before/data/configs/OPV2V/experiments/test_v1_10_20/experiment.json",
+      "sha256": "240d3521dd277a2f1a3aa1adcfc846b7e1e8c133a5c45634b50fe40598c9fac5",
+      "bytes": 39479
+    },
+    "behavior": "Retire other certificate methods; preserve current motion/covariance fitting and runtime calculations.",
+    "fitted_certificate_json_modified": false,
+    "completed_results": "Original recorded source/configuration identities retained; use fresh output directories for reruns."
+  },
+  "certificate_diagnostics_removal": {
+    "date": "2026-11-13",
+    "removed_module": "calibration/metrics.py",
+    "removed_command": "calibration.certificate evaluate",
+    "fitting_and_runtime_unchanged": true,
+    "previous_manifest": {
+      "path": ".archive/2026-11-13_remove_calibration_metrics/before/data/configs/OPV2V/experiments/test_v1_10_20/experiment.json",
+      "sha256": "440d94d8cc6b76d025d85fc610aa13ffd41d599ef2c1089d73d09e6a339ae6c2",
+      "bytes": 40134
+    },
+    "completed_results": "Original provenance retained; reruns require fresh output directories."
+  },
+  "certificate_package_flattening": {
+    "date": "2026-11-13",
+    "module": "calibration/motion_cov_certificate.py",
+    "helpers_included": true,
+    "fitting_and_runtime_calculations_unchanged": true,
+    "sparse_matrix_import": "Loaded only when fitting; runtime motion imports remain NumPy-only.",
+    "previous_manifest": {
+      "path": ".archive/2026-11-13_flatten_certificate/before/data/configs/OPV2V/experiments/test_v1_10_20/experiment.json",
+      "sha256": "79e1174bcb8a0a8d683addc533eca4aeffab1daf0ea7ef75e9cefe4fe2aa0820",
+      "bytes": 40565
+    },
+    "completed_results": "Original provenance retained; reruns require fresh output directories."
+  },
+  "certificate_filename_revision": {
+    "date": "2026-11-16",
+    "renamed_modules": {
+      "calibration/certificate.py": "calibration/create_certificate.py",
+      "calibration/runtime.py": "calibration/lookup.py"
+    },
+    "behavior_unchanged": true,
+    "previous_manifest": {
+      "path": ".archive/2026-11-16_certificate_filenames/before/data/configs/OPV2V/experiments/test_v1_10_20/experiment.json",
+      "sha256": "8ffec45b2d1f03b43bb77cdbe013dec60d7c4d6871a8b06997d6b7ddf1983371",
+      "bytes": 40823
+    },
+    "completed_results": "Original provenance retained; use fresh output directories for reruns."
+  },
+  "gaussian_module_revision": {
+    "date": "2026-11-16",
+    "module": "calibration/data/gaussian.py",
+    "combined_sources": [
+      "calibration/data/history_errors.py",
+      "calibration/data/history_noise.py"
+    ],
+    "behavior_unchanged": true,
+    "previous_manifest": {
+      "path": ".archive/2026-11-16_gaussian_module/before/data/configs/OPV2V/experiments/test_v1_10_20/experiment.json",
+      "sha256": "04429851df2c76a1f5959435b26e7d0e6cb286945e7940de9d44444eaa25bc2a",
+      "bytes": 41454
+    },
+    "completed_results": "Original provenance retained; use fresh output directories for reruns."
+  },
+  "calibration_loader_revision": {
+    "date": "2026-11-16",
+    "loader": "calibration/data/load_calibration_set.py",
+    "prediction_execution": "calibration/create_certificate.py",
+    "behavior_unchanged": true,
+    "previous_manifest": {
+      "path": ".archive/2026-11-16_calibration_loader/before/data/configs/OPV2V/experiments/test_v1_10_20/experiment.json",
+      "sha256": "a6a0711fd8376d8012cd24b3240308df4f9c470ed23226733d62b7ae9c3b054e",
+      "bytes": 41897
+    },
+    "completed_results": "Original provenance retained; use fresh output directories for reruns."
+  },
+  "gt_cov_fitting_revision": {
+    "date": "2026-11-16",
+    "new_module": "calibration/gt_cov_certificate.py",
+    "covariance_sources": [
+      "model",
+      "gt"
+    ],
+    "default_covariance_source": "model",
+    "evaluation_wiring_modified": false,
+    "existing_estimator_modified": false,
+    "previous_manifest": {
+      "path": ".archive/2026-11-16_gt_cov_fitting/before/data/configs/OPV2V/experiments/test_v1_10_20/experiment.json",
+      "sha256": "5acc52a11ae5fe142051906114f0b495d47283d3cb1019fc41d50c7db897cb7b",
+      "bytes": 42489
+    },
+    "completed_results": "Original provenance retained; use fresh output directories for reruns."
+  },
+  "certificate_storage_migration": {
+    "date": "2026-11-16",
+    "dataset_root": "/media/nadya/86bf701c-9a26-47cf-89c1-3a952cb40cc1/coltp_datasets",
+    "registry": "/media/nadya/86bf701c-9a26-47cf-89c1-3a952cb40cc1/coltp_datasets/certificates/index.json",
+    "certificate_bytes_unchanged": true,
+    "absolute_certificate_paths": true,
+    "no_local_certificate_copies": true,
+    "previous_manifest": {
+      "path": ".archive/2026-11-16_certificate_storage/before/data/configs/OPV2V/experiments/test_v1_10_20/experiment.json",
+      "sha256": "ed0491da4094105d376af9402f5460f9c594070de3cfb5f78288287ac2845faf",
+      "bytes": 43317
+    },
+    "completed_results": "Recorded original source/configuration provenance retained; use fresh output directories for reruns."
+  }
+}

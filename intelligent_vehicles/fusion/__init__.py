@@ -9,4 +9,3 @@ Created on Tue Jul 30 19:53:30 2024
 
 from .gp_fusion import GPFuser
 from .linear_fusion import LinearFusion
-from .linear_fusion_cross import LinearFusionCross

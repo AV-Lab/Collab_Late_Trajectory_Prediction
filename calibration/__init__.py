@@ -1,5 +1,5 @@
 """COLTP certificate estimation and sender-side runtime lookup."""
 
-from .runtime import Certificate
+from .lookup import Certificate
 
 __all__ = ["Certificate"]

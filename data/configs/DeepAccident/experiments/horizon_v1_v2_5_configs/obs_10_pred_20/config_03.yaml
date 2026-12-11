@@ -1,0 +1,74 @@
+# DeepAccident validation horizon comparison; config_03; 10 observed / 20 forecast steps at 10 Hz.
+# Frozen random seed42 selection shared with OPV2V; original assignment 5.
+# Physical V1 (ego_vehicle) is ego; V2 (ego_vehicle_behind) is the sole sharing vehicle.
+# V1 predictor: grip_plus_plus; V2 predictor: gcn.
+# Run from the repository root; native fitted clean K10 certificates use shared dataset storage.
+dataset:
+  name: DeepAccident
+  path: data/preprocess/preprocessed/DeepAccident
+  split: valid
+  fps: 10
+ego_vehicle: vehicle_1
+vehicles:
+  vehicle_1:
+    type: aggregating
+    parameters:
+      tracking_buffer_s: 2.0
+      observed_past_s: 1.0
+      prediction_horizon_s: 2.0
+      device: cuda:0
+    detector:
+      name: centerpoint
+      detections: /media/nadya/86bf701c-9a26-47cf-89c1-3a952cb40cc1/coltp_datasets/DeepAccident/detections/valid/0
+      reflect_lidar_y: false
+      max_distance_m: 50.0
+    tracker:
+      name: distance_association
+    predictor:
+      layout: scene
+      checkpoint: checkpoints/DeepAccident/10_20/grip_plus_plus_bivariate/best.pth
+      risk_input: model_cov
+      calibration_certificate: /media/nadya/86bf701c-9a26-47cf-89c1-3a952cb40cc1/coltp_datasets/DeepAccident/certificates/10_20/model/clean/grip_plus_plus.json
+    sensors:
+    - lidar01
+    listener:
+      topic: pred
+      drop: false
+    category_l:
+      alignment:
+        align: true
+        min_points: 10
+      fusion:
+        type: linear_fusion
+        gate_ratio: 1.0
+    category_s:
+      enabled: true
+      alignment:
+        align: true
+        min_points: 10
+      fusion:
+        type: gp_vector
+  vehicle_2:
+    type: broadcasting
+    parameters:
+      tracking_buffer_s: 2.0
+      observed_past_s: 1.0
+      prediction_horizon_s: 2.0
+      device: cuda:0
+    detector:
+      name: centerpoint
+      detections: /media/nadya/86bf701c-9a26-47cf-89c1-3a952cb40cc1/coltp_datasets/DeepAccident/detections/valid/1
+      reflect_lidar_y: false
+      max_distance_m: 50.0
+    tracker:
+      name: distance_association
+    predictor:
+      layout: scene
+      checkpoint: checkpoints/DeepAccident/10_20/gcn_bivariate/best.pth
+      risk_input: model_cov
+      calibration_certificate: /media/nadya/86bf701c-9a26-47cf-89c1-3a952cb40cc1/coltp_datasets/DeepAccident/certificates/10_20/model/clean/gcn.json
+    sensors:
+    - lidar01
+    broadcaster:
+      broadcasting_interval_s: 0.1
+      topic: pred

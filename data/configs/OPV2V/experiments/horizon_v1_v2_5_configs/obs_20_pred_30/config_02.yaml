@@ -1,0 +1,73 @@
+# OPV2V test horizon comparison; config_02; 20 observed / 30 forecast steps at 10 Hz.
+# Random seed 42, original random assignment 2 (config_03).
+# V1 ego: gan; V2 sole sharing vehicle: grip_plus_plus.
+# Run from the repository root; checkpoint/certificate paths are repository-relative.
+dataset:
+  name: OPV2V
+  path: data/preprocess/preprocessed/OPV2V
+  split: test
+  fps: 10
+ego_vehicle: vehicle_1
+vehicles:
+  vehicle_1:
+    type: aggregating
+    parameters:
+      tracking_buffer_s: 2.0
+      observed_past_s: 2.0
+      prediction_horizon_s: 3.0
+      device: cuda:0
+    detector:
+      name: centerpoint
+      detections: /media/nadya/86bf701c-9a26-47cf-89c1-3a952cb40cc1/coltp_datasets/OPV2V/detections/test/0
+      reflect_lidar_y: true
+      max_distance_m: 50.0
+    tracker:
+      name: distance_association
+    predictor:
+      layout: track
+      checkpoint: checkpoints/OPV2V/20_30/gan_bivariate/best.pth
+      risk_input: model_cov
+      calibration_certificate: /media/nadya/86bf701c-9a26-47cf-89c1-3a952cb40cc1/coltp_datasets/OPV2V/certificates/20_30/model/clean/gan.json
+    sensors:
+    - lidar01
+    listener:
+      topic: pred
+      drop: false
+    category_l:
+      alignment:
+        align: true
+        min_points: 10
+      fusion:
+        type: linear_fusion
+        gate_ratio: 1.0
+    category_s:
+      enabled: true
+      alignment:
+        align: true
+        min_points: 10
+      fusion:
+        type: gp_vector
+  vehicle_2:
+    type: broadcasting
+    parameters:
+      tracking_buffer_s: 2.0
+      observed_past_s: 2.0
+      prediction_horizon_s: 3.0
+      device: cuda:0
+    detector:
+      name: centerpoint
+      detections: /media/nadya/86bf701c-9a26-47cf-89c1-3a952cb40cc1/coltp_datasets/OPV2V/detections/test/1
+      reflect_lidar_y: true
+      max_distance_m: 50.0
+    tracker:
+      name: distance_association
+    predictor:
+      layout: scene
+      checkpoint: checkpoints/OPV2V/20_30/grip_plus_plus_bivariate/best.pth
+      risk_input: model_cov
+      calibration_certificate: /media/nadya/86bf701c-9a26-47cf-89c1-3a952cb40cc1/coltp_datasets/OPV2V/certificates/20_30/model/clean/grip_plus_plus.json
+    sensors:
+    - lidar01
+    broadcaster:
+      broadcasting_interval_s: 0.1
+      topic: pred

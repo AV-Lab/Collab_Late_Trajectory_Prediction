@@ -1,0 +1,558 @@
+{
+  "schema_version": 1,
+  "id": "valid_sharing_count_v1_trajectron_10_20",
+  "status": "configs_generated",
+  "prepared_at": "2026-11-13T07:21:56.413762+00:00",
+  "reference_experiment": {
+    "path": "data/configs/OPV2V/experiments/test_v1_10_20/experiment.json",
+    "sha256": "a65914e1d6fec2b36db4da70428115a149e2dc7f81399188b700ed8a4fffc7d3",
+    "bytes": 44433
+  },
+  "reference_template": {
+    "path": "data/configs/OPV2V/experiments/test_v1_10_20/config_07.yaml",
+    "sha256": "99b2c65f67f442eff60fd29d9c40281c2a6d5ed397ff3b1c90a2351e7499b213",
+    "bytes": 4609
+  },
+  "protocol": {
+    "seed": 42,
+    "listener_seed": 0,
+    "observed_steps": 10,
+    "prediction_steps": 20,
+    "assignment_policy": "Homogeneous Trajectron++; same checkpoint and certificate in every slot",
+    "detector": "Saved CenterPoint detections",
+    "detector_reflect_lidar_y": true,
+    "detector_range_m": 50.0,
+    "tracker": "distance_association",
+    "calibration": "clean motion_covariance",
+    "covariance_bins": 10,
+    "category_l_fusion": "linear_fusion",
+    "cross_error_bound": true,
+    "gate_ratio": 1.0,
+    "category_s_enabled": true,
+    "category_s_fusion": "gp_vector",
+    "category_s_execution": "sequential CPU",
+    "association_distance_m": 0.2,
+    "new_s_max_range_m": 50.0,
+    "new_s_max_l_rotated_bev_iou": 0.1,
+    "alignment_min_points": 10,
+    "evaluation_iou_threshold": 0.7,
+    "evaluation_iou_geometry": "axis_aligned_BEV",
+    "visualization": null,
+    "resources": {
+      "physical_gpu": 1,
+      "logical_device": "cuda:0",
+      "cpu_cores": 1,
+      "numerical_threads": 1,
+      "allocation_limit_bytes": 3221225472,
+      "rss_stop_bytes": 3758096384,
+      "torch_gpu_allocator_fraction": 0.25
+    },
+    "metrics": {
+      "triplet_order": [
+        "MSE_2D",
+        "ADE",
+        "FDE"
+      ],
+      "units": [
+        "m^2",
+        "m",
+        "m"
+      ],
+      "averaging": "Equal weight per GT-matched forecast appearance over its available capped future",
+      "local_population": "Accepted local fusion pairs and all GT-matched ego-local forecasts including unchanged fallback are retained separately; final table columns are deferred",
+      "overall_before": "All local forecasts",
+      "overall_after": "All final L and S forecasts",
+      "hit_rate": "Hit@0.5: FDE <= 0.5 m / all GT appearances; misses and empty futures are failures",
+      "false_positives": "Unmatched predictions / (matched + unmatched predictions); no past-GT exemptions"
+    },
+    "repeatability": "Seeds and assignments are fixed; asynchronous ZMQ arrival and hardware/runtime differences can change the associated population",
+    "dataset": "OPV2V",
+    "split": "valid",
+    "ego_vehicle": "vehicle_1",
+    "scene_policy": "all_validation_scenes",
+    "sharing_count_semantics": "maximum_available",
+    "sharing_vehicle_count_caps": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "sharing_vehicle_selection": "Fixed nested insertion-order slots V2, then V3, V4, V5, V6, V7",
+    "table_columns": "deferred by user",
+    "comparison_cohort": "deferred; retain all per-scene results"
+  },
+  "model": {
+    "layout": "scene",
+    "checkpoint": {
+      "path": "checkpoints/OPV2V/10_20/trajectron_plus_plus_bivariate/best.pth",
+      "sha256": "d8d622ed28033128e698d8494ce924757b9376b298cd9268c403336aef639bb7",
+      "bytes": 1800343
+    },
+    "certificate": {
+      "path": "/media/nadya/86bf701c-9a26-47cf-89c1-3a952cb40cc1/coltp_datasets/OPV2V/certificates/10_20/model/clean/trajectron_plus_plus.json",
+      "sha256": "396f5e8f6c89c737042ae07550ce8afbf095490574788e14e69e9de5ba98986e",
+      "bytes": 863357
+    }
+  },
+  "configs": [
+    {
+      "id": "sharing_00",
+      "path": "data/configs/OPV2V/experiments/valid_sharing_count_v1_trajectron_10_20/sharing_00.yaml",
+      "sha256": "22fe4c4edbc223aa32512b381a1ee6f8a7d3229a5783287654953b191298a1bf",
+      "bytes": 1342,
+      "sharing_vehicle_count_cap": 0,
+      "assignment": {
+        "vehicle_1": "trajectron_plus_plus"
+      },
+      "actual_sharing_counts_per_scene": {
+        "2021_08_20_21_48_35": 0,
+        "2021_08_21_17_30_41": 0,
+        "2021_08_22_13_37_16": 0,
+        "2021_08_22_22_01_17": 0,
+        "2021_08_23_10_51_24": 0,
+        "2021_08_23_13_17_21": 0,
+        "2021_08_23_19_42_07": 0,
+        "2021_09_09_19_27_35": 0,
+        "2021_09_11_00_33_16": 0
+      },
+      "exact_count_scenes": [
+        "2021_08_20_21_48_35",
+        "2021_08_21_17_30_41",
+        "2021_08_22_13_37_16",
+        "2021_08_22_22_01_17",
+        "2021_08_23_10_51_24",
+        "2021_08_23_13_17_21",
+        "2021_08_23_19_42_07",
+        "2021_09_09_19_27_35",
+        "2021_09_11_00_33_16"
+      ]
+    },
+    {
+      "id": "sharing_01",
+      "path": "data/configs/OPV2V/experiments/valid_sharing_count_v1_trajectron_10_20/sharing_01.yaml",
+      "sha256": "18bd3392c973832af7d333b1d7661bb86d6b99dd048181f8f47faf7a3b13b854",
+      "bytes": 2151,
+      "sharing_vehicle_count_cap": 1,
+      "assignment": {
+        "vehicle_1": "trajectron_plus_plus",
+        "vehicle_2": "trajectron_plus_plus"
+      },
+      "actual_sharing_counts_per_scene": {
+        "2021_08_20_21_48_35": 1,
+        "2021_08_21_17_30_41": 1,
+        "2021_08_22_13_37_16": 1,
+        "2021_08_22_22_01_17": 1,
+        "2021_08_23_10_51_24": 1,
+        "2021_08_23_13_17_21": 1,
+        "2021_08_23_19_42_07": 1,
+        "2021_09_09_19_27_35": 1,
+        "2021_09_11_00_33_16": 1
+      },
+      "exact_count_scenes": [
+        "2021_08_20_21_48_35",
+        "2021_08_21_17_30_41",
+        "2021_08_22_13_37_16",
+        "2021_08_22_22_01_17",
+        "2021_08_23_10_51_24",
+        "2021_08_23_13_17_21",
+        "2021_08_23_19_42_07",
+        "2021_09_09_19_27_35",
+        "2021_09_11_00_33_16"
+      ]
+    },
+    {
+      "id": "sharing_02",
+      "path": "data/configs/OPV2V/experiments/valid_sharing_count_v1_trajectron_10_20/sharing_02.yaml",
+      "sha256": "4fdf17cd67e71b3d29387c78a684257ea541449c406f9a96d955bf0482e7f909",
+      "bytes": 2960,
+      "sharing_vehicle_count_cap": 2,
+      "assignment": {
+        "vehicle_1": "trajectron_plus_plus",
+        "vehicle_2": "trajectron_plus_plus",
+        "vehicle_3": "trajectron_plus_plus"
+      },
+      "actual_sharing_counts_per_scene": {
+        "2021_08_20_21_48_35": 2,
+        "2021_08_21_17_30_41": 2,
+        "2021_08_22_13_37_16": 1,
+        "2021_08_22_22_01_17": 1,
+        "2021_08_23_10_51_24": 1,
+        "2021_08_23_13_17_21": 1,
+        "2021_08_23_19_42_07": 1,
+        "2021_09_09_19_27_35": 2,
+        "2021_09_11_00_33_16": 2
+      },
+      "exact_count_scenes": [
+        "2021_08_20_21_48_35",
+        "2021_08_21_17_30_41",
+        "2021_09_09_19_27_35",
+        "2021_09_11_00_33_16"
+      ]
+    },
+    {
+      "id": "sharing_03",
+      "path": "data/configs/OPV2V/experiments/valid_sharing_count_v1_trajectron_10_20/sharing_03.yaml",
+      "sha256": "1afc6093aad540d0afd28593c66e26e13fad2b3459677a955d997cce15942ea2",
+      "bytes": 3769,
+      "sharing_vehicle_count_cap": 3,
+      "assignment": {
+        "vehicle_1": "trajectron_plus_plus",
+        "vehicle_2": "trajectron_plus_plus",
+        "vehicle_3": "trajectron_plus_plus",
+        "vehicle_4": "trajectron_plus_plus"
+      },
+      "actual_sharing_counts_per_scene": {
+        "2021_08_20_21_48_35": 3,
+        "2021_08_21_17_30_41": 2,
+        "2021_08_22_13_37_16": 1,
+        "2021_08_22_22_01_17": 1,
+        "2021_08_23_10_51_24": 1,
+        "2021_08_23_13_17_21": 1,
+        "2021_08_23_19_42_07": 1,
+        "2021_09_09_19_27_35": 3,
+        "2021_09_11_00_33_16": 3
+      },
+      "exact_count_scenes": [
+        "2021_08_20_21_48_35",
+        "2021_09_09_19_27_35",
+        "2021_09_11_00_33_16"
+      ]
+    },
+    {
+      "id": "sharing_04",
+      "path": "data/configs/OPV2V/experiments/valid_sharing_count_v1_trajectron_10_20/sharing_04.yaml",
+      "sha256": "1c6fbd55026e3db198b6be669b5334ccbef05584057be762a59aa9621c71e017",
+      "bytes": 4578,
+      "sharing_vehicle_count_cap": 4,
+      "assignment": {
+        "vehicle_1": "trajectron_plus_plus",
+        "vehicle_2": "trajectron_plus_plus",
+        "vehicle_3": "trajectron_plus_plus",
+        "vehicle_4": "trajectron_plus_plus",
+        "vehicle_5": "trajectron_plus_plus"
+      },
+      "actual_sharing_counts_per_scene": {
+        "2021_08_20_21_48_35": 4,
+        "2021_08_21_17_30_41": 2,
+        "2021_08_22_13_37_16": 1,
+        "2021_08_22_22_01_17": 1,
+        "2021_08_23_10_51_24": 1,
+        "2021_08_23_13_17_21": 1,
+        "2021_08_23_19_42_07": 1,
+        "2021_09_09_19_27_35": 4,
+        "2021_09_11_00_33_16": 4
+      },
+      "exact_count_scenes": [
+        "2021_08_20_21_48_35",
+        "2021_09_09_19_27_35",
+        "2021_09_11_00_33_16"
+      ]
+    },
+    {
+      "id": "sharing_05",
+      "path": "data/configs/OPV2V/experiments/valid_sharing_count_v1_trajectron_10_20/sharing_05.yaml",
+      "sha256": "cbe90a3301d737acb95bad4d80d026aad13cdc6a9701dafaefcd88a8b7b97d5b",
+      "bytes": 5387,
+      "sharing_vehicle_count_cap": 5,
+      "assignment": {
+        "vehicle_1": "trajectron_plus_plus",
+        "vehicle_2": "trajectron_plus_plus",
+        "vehicle_3": "trajectron_plus_plus",
+        "vehicle_4": "trajectron_plus_plus",
+        "vehicle_5": "trajectron_plus_plus",
+        "vehicle_6": "trajectron_plus_plus"
+      },
+      "actual_sharing_counts_per_scene": {
+        "2021_08_20_21_48_35": 4,
+        "2021_08_21_17_30_41": 2,
+        "2021_08_22_13_37_16": 1,
+        "2021_08_22_22_01_17": 1,
+        "2021_08_23_10_51_24": 1,
+        "2021_08_23_13_17_21": 1,
+        "2021_08_23_19_42_07": 1,
+        "2021_09_09_19_27_35": 5,
+        "2021_09_11_00_33_16": 5
+      },
+      "exact_count_scenes": [
+        "2021_09_09_19_27_35",
+        "2021_09_11_00_33_16"
+      ]
+    },
+    {
+      "id": "sharing_06",
+      "path": "data/configs/OPV2V/experiments/valid_sharing_count_v1_trajectron_10_20/sharing_06.yaml",
+      "sha256": "3b2a1ba721d1ff4df2f4a21f95b58cf90a860f6af2686ac40a7b3e71f09cced3",
+      "bytes": 6196,
+      "sharing_vehicle_count_cap": 6,
+      "assignment": {
+        "vehicle_1": "trajectron_plus_plus",
+        "vehicle_2": "trajectron_plus_plus",
+        "vehicle_3": "trajectron_plus_plus",
+        "vehicle_4": "trajectron_plus_plus",
+        "vehicle_5": "trajectron_plus_plus",
+        "vehicle_6": "trajectron_plus_plus",
+        "vehicle_7": "trajectron_plus_plus"
+      },
+      "actual_sharing_counts_per_scene": {
+        "2021_08_20_21_48_35": 4,
+        "2021_08_21_17_30_41": 2,
+        "2021_08_22_13_37_16": 1,
+        "2021_08_22_22_01_17": 1,
+        "2021_08_23_10_51_24": 1,
+        "2021_08_23_13_17_21": 1,
+        "2021_08_23_19_42_07": 1,
+        "2021_09_09_19_27_35": 6,
+        "2021_09_11_00_33_16": 6
+      },
+      "exact_count_scenes": [
+        "2021_09_09_19_27_35",
+        "2021_09_11_00_33_16"
+      ]
+    }
+  ],
+  "resources": {
+    "physical_gpu": 1,
+    "logical_device": "cuda:0",
+    "cpu_cores": 1,
+    "numerical_threads": 1,
+    "allocation_limit_bytes": 3221225472,
+    "rss_stop_bytes": 3758096384,
+    "torch_gpu_allocator_fraction": 0.25
+  },
+  "dataset": {
+    "name": "OPV2V",
+    "path": "data/preprocess/preprocessed/OPV2V",
+    "split": "valid",
+    "fps": 10,
+    "meta": {
+      "path": "data/preprocess/preprocessed/OPV2V/valid/meta.txt",
+      "sha256": "f9771393ed7b413c129e8ca4ac9192277fdd6d13fb95bdadf4ab0a911402b6d7",
+      "bytes": 346
+    },
+    "preprocessed_data": {
+      "path": "data/preprocess/preprocessed/OPV2V/valid/valid_data.pkl",
+      "sha256": "9e21b52dac762baabf75966fdfa6b3a8fea2aa199b8d900ee0c80d5611b3f052",
+      "bytes": 34755977
+    },
+    "inventory": {
+      "path": "data/configs/OPV2V/experiments/valid_sharing_count_v1_trajectron_10_20/dataset_inventory.json",
+      "sha256": "f472126a456e6df1c36cedf8627d2b20d0b4d8fb6bdbc226d57edcddff7b368c",
+      "bytes": 252046
+    },
+    "scene_count": 9,
+    "max_physical_vehicles": 7,
+    "physical_slot_mapping": {
+      "vehicle_1": "vehicle_0",
+      "vehicle_2": "vehicle_1",
+      "vehicle_3": "vehicle_2",
+      "vehicle_4": "vehicle_3",
+      "vehicle_5": "vehicle_4",
+      "vehicle_6": "vehicle_5",
+      "vehicle_7": "vehicle_6"
+    },
+    "physical_vehicle_histogram": {
+      "5": 1,
+      "3": 1,
+      "2": 5,
+      "7": 2
+    },
+    "scenes": {
+      "2021_08_20_21_48_35": {
+        "physical_vehicles": 5,
+        "duration_seconds": 11.2
+      },
+      "2021_08_21_17_30_41": {
+        "physical_vehicles": 3,
+        "duration_seconds": 15.7
+      },
+      "2021_08_22_13_37_16": {
+        "physical_vehicles": 2,
+        "duration_seconds": 13.5
+      },
+      "2021_08_22_22_01_17": {
+        "physical_vehicles": 2,
+        "duration_seconds": 20.2
+      },
+      "2021_08_23_10_51_24": {
+        "physical_vehicles": 2,
+        "duration_seconds": 6.4
+      },
+      "2021_08_23_13_17_21": {
+        "physical_vehicles": 2,
+        "duration_seconds": 4.8
+      },
+      "2021_08_23_19_42_07": {
+        "physical_vehicles": 2,
+        "duration_seconds": 5.7
+      },
+      "2021_09_09_19_27_35": {
+        "physical_vehicles": 7,
+        "duration_seconds": 45.9
+      },
+      "2021_09_11_00_33_16": {
+        "physical_vehicles": 7,
+        "duration_seconds": 74.6
+      }
+    }
+  },
+  "outputs": "outputs/opv2v_valid_sharing_count_v1_trajectron_10_20",
+  "generator": {
+    "path": "tests/generate_opv2v_valid_sharing_count_configs.py",
+    "sha256": "092465dd601d02ca19b10a440a7aa822d813e1725086b437938b09a104216ba2",
+    "bytes": 17844
+  },
+  "certificate_reuse": "Byte-identical first-set certificate; no refitting or stronger predictor-training disjointness claim",
+  "certificate_fit_validation_disjointness": {
+    "verified": true,
+    "fit_source_groups": [
+      "2021_08_18_19_11_02",
+      "2021_08_18_21_38_28",
+      "2021_08_20_20_39_00",
+      "2021_08_20_21_00_19",
+      "2021_08_22_07_24_12",
+      "2021_08_23_11_06_41",
+      "2021_08_23_17_07_55",
+      "2021_08_23_20_47_11",
+      "2021_08_24_21_29_28"
+    ],
+    "validation_scenes": [
+      "2021_08_20_21_48_35",
+      "2021_08_21_17_30_41",
+      "2021_08_22_13_37_16",
+      "2021_08_22_22_01_17",
+      "2021_08_23_10_51_24",
+      "2021_08_23_13_17_21",
+      "2021_08_23_19_42_07",
+      "2021_09_09_19_27_35",
+      "2021_09_11_00_33_16"
+    ],
+    "overlap": [],
+    "predictor_training_disjointness_verified": false,
+    "history_kind_field_present": false
+  },
+  "no_table_export": true,
+  "storage_path_migration": {
+    "date": "2026-11-13",
+    "reason": "Use the dataset detection folders directly; remove local detection aliases.",
+    "previous_manifest": {
+      "path": ".archive/2026-11-13_detection_paths/before/data/configs/OPV2V/experiments/valid_sharing_count_v1_trajectron_10_20/experiment.json",
+      "sha256": "84a2632fb119ce39e6c02692466fa695b97562c24d83812b3b303e17cf9a1bca",
+      "bytes": 14496
+    },
+    "change_scope": "Detection directory strings and dependent current configuration/source identities only.",
+    "completed_run_provenance": "Prior execution manifests and results retain their recorded identities; reruns require fresh output directories."
+  },
+  "certificate_implementation_revision": {
+    "date": "2026-11-13",
+    "supported_method": "motion_covariance",
+    "estimator_module": "calibration/motion_cov_certificate.py",
+    "archived_source_manifest": {
+      "path": ".archive/2026-11-13_single_certificate/before/data/configs/OPV2V/experiments/valid_sharing_count_v1_trajectron_10_20/experiment.json",
+      "sha256": "d9b36bbe09728338b9c381e04dfb919b80f24e35be6d1685372346a444f250a9",
+      "bytes": 15194
+    },
+    "behavior": "Retire other certificate methods; preserve current motion/covariance fitting and runtime calculations.",
+    "fitted_certificate_json_modified": false,
+    "completed_results": "Original recorded source/configuration identities retained; use fresh output directories for reruns."
+  },
+  "certificate_diagnostics_removal": {
+    "date": "2026-11-13",
+    "removed_module": "calibration/metrics.py",
+    "removed_command": "calibration.certificate evaluate",
+    "fitting_and_runtime_unchanged": true,
+    "previous_manifest": {
+      "path": ".archive/2026-11-13_remove_calibration_metrics/before/data/configs/OPV2V/experiments/valid_sharing_count_v1_trajectron_10_20/experiment.json",
+      "sha256": "b51291efc1c3230d22205733c1aade850b36e57f42d50a14aacb18b473e3a22c",
+      "bytes": 16040
+    },
+    "completed_results": "Original provenance retained; reruns require fresh output directories."
+  },
+  "certificate_package_flattening": {
+    "date": "2026-11-13",
+    "module": "calibration/motion_cov_certificate.py",
+    "helpers_included": true,
+    "fitting_and_runtime_calculations_unchanged": true,
+    "sparse_matrix_import": "Loaded only when fitting; runtime motion imports remain NumPy-only.",
+    "previous_manifest": {
+      "path": ".archive/2026-11-13_flatten_certificate/before/data/configs/OPV2V/experiments/valid_sharing_count_v1_trajectron_10_20/experiment.json",
+      "sha256": "8cb8dcc5e931b63927aed3c6fcbe45dfd3d416fd64312d44a4974797d942c566",
+      "bytes": 16655
+    },
+    "completed_results": "Original provenance retained; reruns require fresh output directories."
+  },
+  "certificate_filename_revision": {
+    "date": "2026-11-16",
+    "renamed_modules": {
+      "calibration/certificate.py": "calibration/create_certificate.py",
+      "calibration/runtime.py": "calibration/lookup.py"
+    },
+    "behavior_unchanged": true,
+    "previous_manifest": {
+      "path": ".archive/2026-11-16_certificate_filenames/before/data/configs/OPV2V/experiments/valid_sharing_count_v1_trajectron_10_20/experiment.json",
+      "sha256": "e71b673f9ef60751ab7566353557631db087b320cb94303ca0bb53858af82757",
+      "bytes": 17283
+    },
+    "completed_results": "Original provenance retained; use fresh output directories for reruns."
+  },
+  "gaussian_module_revision": {
+    "date": "2026-11-16",
+    "module": "calibration/data/gaussian.py",
+    "combined_sources": [
+      "calibration/data/history_errors.py",
+      "calibration/data/history_noise.py"
+    ],
+    "behavior_unchanged": true,
+    "previous_manifest": {
+      "path": ".archive/2026-11-16_gaussian_module/before/data/configs/OPV2V/experiments/valid_sharing_count_v1_trajectron_10_20/experiment.json",
+      "sha256": "15ed0f9cef60e025dac04b2d014776b4433fb5177391c61b0352dea599e078f9",
+      "bytes": 17934
+    },
+    "completed_results": "Original provenance retained; use fresh output directories for reruns."
+  },
+  "calibration_loader_revision": {
+    "date": "2026-11-16",
+    "loader": "calibration/data/load_calibration_set.py",
+    "prediction_execution": "calibration/create_certificate.py",
+    "behavior_unchanged": true,
+    "previous_manifest": {
+      "path": ".archive/2026-11-16_calibration_loader/before/data/configs/OPV2V/experiments/valid_sharing_count_v1_trajectron_10_20/experiment.json",
+      "sha256": "aca099a07aebd3db98ba0344a9a9c9116098a00027c0b6b9583cf7e7cecd3dbf",
+      "bytes": 18578
+    },
+    "completed_results": "Original provenance retained; use fresh output directories for reruns."
+  },
+  "gt_cov_fitting_revision": {
+    "date": "2026-11-16",
+    "new_module": "calibration/gt_cov_certificate.py",
+    "covariance_sources": [
+      "model",
+      "gt"
+    ],
+    "default_covariance_source": "model",
+    "evaluation_wiring_modified": false,
+    "existing_estimator_modified": false,
+    "previous_manifest": {
+      "path": ".archive/2026-11-16_gt_cov_fitting/before/data/configs/OPV2V/experiments/valid_sharing_count_v1_trajectron_10_20/experiment.json",
+      "sha256": "a707b2d9e6e442bcf3598e38cd6953fcc2dcda398221de63788f5e6d7babb2ff",
+      "bytes": 19186
+    },
+    "completed_results": "Original provenance retained; use fresh output directories for reruns."
+  },
+  "certificate_storage_migration": {
+    "date": "2026-11-16",
+    "dataset_root": "/media/nadya/86bf701c-9a26-47cf-89c1-3a952cb40cc1/coltp_datasets",
+    "registry": "/media/nadya/86bf701c-9a26-47cf-89c1-3a952cb40cc1/coltp_datasets/certificates/index.json",
+    "certificate_bytes_unchanged": true,
+    "absolute_certificate_paths": true,
+    "no_local_certificate_copies": true,
+    "previous_manifest": {
+      "path": ".archive/2026-11-16_certificate_storage/before/data/configs/OPV2V/experiments/valid_sharing_count_v1_trajectron_10_20/experiment.json",
+      "sha256": "f8f4d2f65d9b16301ea61052228550a6d7878aa17fa0ab58f9bf4e95546ad460",
+      "bytes": 19872
+    },
+    "completed_results": "Recorded original source/configuration provenance retained; use fresh output directories for reruns."
+  }
+}

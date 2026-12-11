@@ -15,7 +15,7 @@ from intelligent_vehicles.communication.codec import (
     COVARIANCE_SCALE, PACKET_SCHEMA_VERSION, POSITION_QUANTIZATION_VARIANCE,
     POSITION_SCALE, RISK_UNIT, decode_covariances, validate_bound_pair,
 )
-from calibration.estimators.motion import MOTION_TAGS
+from calibration.motion_cov_certificate import MOTION_TAGS
 
 
 
@@ -150,16 +150,27 @@ class Listener:
             raise ValueError("Unsupported prediction packet schema_version.")
         if pkt.get("risk_unit") != RISK_UNIT:
             raise ValueError("Prediction packet requires squared-error risk bounds in m2.")
+        risk_input = pkt.get("risk_input", "model_cov")
+        if not isinstance(risk_input, str) or risk_input not in ("model_cov", "gt_cov", "gt_risk"):
+            raise ValueError("Packet risk_input must be model_cov, gt_cov or gt_risk.")
         certificate_id, method = pkt["certificate_id"], pkt["method"]
         if not ((certificate_id is None and method is None)
                 or (isinstance(certificate_id, str) and certificate_id.strip()
                     and isinstance(method, str) and method.strip())):
             raise ValueError("Certificate identity and method must be supplied together.")
+        if method is not None and method != "motion_covariance_raw_moment":
+            raise ValueError("Only motion_covariance certificate packets are supported.")
+        if risk_input == "gt_risk" and (certificate_id is not None or method is not None):
+            raise ValueError("GT-risk packets do not use a certificate.")
         ego = pkt["ego"]
         if len(ego) != 4 or not np.isfinite(ego).all():
             raise ValueError("Ego pose must contain four finite values.")
         predictions = [Listener._expand_entry(e) for e in pkt["pred"]]
-        motion_method = method in ("motion_bootstrap_raw_moment", "motion_covariance_raw_moment")
+        if risk_input == "gt_risk" and any(
+                bound is not None for prediction in predictions
+                for bound in prediction["prediction"]["bounds"]):
+            raise ValueError("GT-risk packet bounds must await receiver alignment.")
+        motion_method = method == "motion_covariance_raw_moment"
         if motion_method and any(
                 prediction["prediction"]["motion_tag"] is None
                 and any(bound is not None for bound in prediction["prediction"]["bounds"])
@@ -171,10 +182,12 @@ class Listener:
         for prediction in predictions:
             prediction["prediction"].update(
                 certificate_id=certificate_id, certificate_method=method, method=method,
+                risk_input=risk_input,
             )
         expanded = {
             "schema_version": PACKET_SCHEMA_VERSION,
             "risk_unit": RISK_UNIT,
+            "risk_input": risk_input,
             "certificate_id": certificate_id,
             "method": method,
             "sender": str(pkt["s"]),

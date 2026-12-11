@@ -1,0 +1,11 @@
+{
+  "status": "passed",
+  "configurations": 5,
+  "vehicles_per_config": 5,
+  "assignment_identical_across_conditions": true,
+  "checkpoint_certificate_identities_verified": true,
+  "parser_validation": "All five configurations pass the current parser",
+  "old_config_and_manifest_unchanged": true,
+  "torch_imported": false,
+  "inference_started": false
+}

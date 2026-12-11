@@ -1,29 +1,9 @@
 from typing import Dict, List, Tuple
-from concurrent.futures import ProcessPoolExecutor, wait
-from multiprocessing import get_context
 import numpy as np
 import torch
 from sklearn.gaussian_process import GaussianProcessRegressor
 from sklearn.gaussian_process.kernels import ConstantKernel as C, RationalQuadratic
 from threadpoolctl import threadpool_limits
-
-
-_FUSION_WORKER_FUSER = None
-_FUSION_WORKER_THREAD_LIMITS = None
-
-
-def _initialize_fusion_worker(default_dtype):
-    """Use one numerical thread throughout this CPU worker's lifetime."""
-    global _FUSION_WORKER_FUSER, _FUSION_WORKER_THREAD_LIMITS
-    torch.set_num_threads(1)
-    _FUSION_WORKER_THREAD_LIMITS = threadpool_limits(limits=1)
-    torch.set_default_dtype(default_dtype)
-    _FUSION_WORKER_FUSER = GPFuserVector()
-
-
-def _run_fusion_group(ego_ts, jobs):
-    """Execute complete independent nodes in a persistent CPU process."""
-    return _FUSION_WORKER_FUSER._fuse_group(ego_ts, jobs)
 
 
 class GPFuser:
@@ -165,23 +145,7 @@ class GPFuser:
 
 
 class GPFuserVector:
-    """Vector-valued GP fusion with a shared temporal and task kernel."""
-
-    def __init__(self, workers=1):
-        if not isinstance(workers, int) or isinstance(workers, bool) or workers < 1:
-            raise ValueError("workers must be a positive integer")
-        self.workers = workers
-        self._executor = None
-        self._closed = False
-
-    def close(self):
-        """Join worker processes; repeated cleanup is harmless."""
-        self._closed = True
-        if self._executor is not None:
-            try:
-                self._executor.shutdown(wait=True)
-            finally:
-                self._executor = None
+    """Sequential vector-valued GP fusion with a shared temporal/task kernel."""
 
     @staticmethod
     def _sanitize_covariances(covariances, eigenvalue_floor=1e-6):
@@ -439,14 +403,7 @@ class GPFuserVector:
         return fused
 
     def fuse(self, ego_ts, preds_with_pools):
-        """Distribute whole nodes and return the original ordered CPU schema.
-
-        Both execution modes reserve the same per-node seeds before any work.
-        This makes initialization independent of worker scheduling; it replaces
-        the historical interleaved global RNG initialization sequence.
-        """
-        if self._closed:
-            raise RuntimeError("Cannot use a closed GP fuser")
+        """Fuse eligible nodes sequentially with independent CPU RNG seeds."""
         eligible = [(obj_id, values) for obj_id, values in preds_with_pools.items()
                     if values[3] in (1, 2) and values[2]]
         if not eligible:
@@ -454,40 +411,12 @@ class GPFuserVector:
         seeds = torch.randint(0, 2**63 - 1, (len(eligible),),
                               dtype=torch.int64, device="cpu").tolist()
         jobs = [(obj_id, values, seed) for (obj_id, values), seed in zip(eligible, seeds)]
-        group_count = min(self.workers, len(jobs))
-        if group_count == 1:
-            previous_threads = torch.get_num_threads()
-            with threadpool_limits(limits=1):
-                try:
-                    if previous_threads != 1:
-                        torch.set_num_threads(1)
-                    return self._fuse_group(ego_ts, jobs)
-                finally:
-                    # Restore Torch first; the context then restores each
-                    # numerical library's original limit independently.
-                    if previous_threads != 1:
-                        torch.set_num_threads(previous_threads)
-
-        if self._executor is None:
-            self._executor = ProcessPoolExecutor(
-                max_workers=self.workers,
-                mp_context=get_context("spawn"),
-                initializer=_initialize_fusion_worker,
-                initargs=(torch.get_default_dtype(),),
-            )
-        futures = []
-        try:
-            for index in range(group_count):
-                futures.append(self._executor.submit(
-                    _run_fusion_group, ego_ts, jobs[index::group_count],
-                ))
-            wait(futures)
-            fused = {}
-            for future in futures:
-                fused.update(future.result())
-            return {obj_id: fused[obj_id] for obj_id, _ in eligible}
-        except BaseException:
-            for future in futures:
-                future.cancel()
-            wait(futures)
-            raise
+        previous_threads = torch.get_num_threads()
+        with threadpool_limits(limits=1):
+            try:
+                if previous_threads != 1:
+                    torch.set_num_threads(1)
+                return self._fuse_group(ego_ts, jobs)
+            finally:
+                if previous_threads != 1:
+                    torch.set_num_threads(previous_threads)

@@ -5,8 +5,9 @@ import yaml
 SUPPORTED_VEHICLE_TYPES = {"basic", "aggregating", "broadcasting", "hybrid"}
 SUPPORTED_DETECTORS = {"gt", "gt_occ", "centerpoint"}
 SUPPORTED_PREDICTOR_LAYOUTS = {"track", "scene"}
-SUPPORTED_TRACKERS = {"gt", "id_association", "metric_association", "distance_association"}
-SUPPORTED_FUSION_TYPES = {"gp", "gp_vector", "linear_fusion", "linear_fusion_cross"}
+SUPPORTED_RISK_INPUTS = {"model_cov", "gt_cov", "gt_risk"}
+SUPPORTED_TRACKERS = {"gt", "id_association", "distance_association"}
+SUPPORTED_FUSION_TYPES = {"gp", "gp_vector", "linear_fusion"}
 SPLITS = {"train", "valid", "test"}
 
 
@@ -63,33 +64,18 @@ def _validate_categories(vehicle_key, vehicle):
         if "fusion" not in branch:
             raise ValueError(f"{fusion_path}: required")
         fusion = _config_block(branch["fusion"], fusion_path,
-                               {"type", "workers", "gate_ratio", "cap", "max_mean_cov_trace_m2"})
+                               {"type", "gate_ratio"})
         kind = fusion.get("type")
         supported = SUPPORTED_FUSION_TYPES if category == "category_l" else {"gp", "gp_vector"}
         if not isinstance(kind, str) or kind not in supported:
             raise ValueError(f"{fusion_path}.type: must be one of {sorted(supported)}")
         allowed = {"type"}
-        if kind == "gp_vector":
-            allowed.add("workers")
-            fusion.setdefault("workers", 1)
-            _config_number(fusion["workers"], fusion_path + ".workers", integer=True)
-        elif kind in ("linear_fusion", "linear_fusion_cross"):
+        if kind == "linear_fusion":
             allowed.add("gate_ratio")
-            if kind == "linear_fusion":
-                allowed.update({"cap", "max_mean_cov_trace_m2"})
-                if "max_mean_cov_trace_m2" in fusion:
-                    _config_number(fusion["max_mean_cov_trace_m2"],
-                                   fusion_path + ".max_mean_cov_trace_m2")
             ratio = fusion.get("gate_ratio", 1.0)
             _config_number(ratio, fusion_path + ".gate_ratio")
             if ratio > 1:
                 raise ValueError(f"{fusion_path}.gate_ratio: must be at most 1")
-            if kind == "linear_fusion" and "cap" in fusion:
-                cap_path = fusion_path + ".cap"
-                cap = _config_block(fusion["cap"], cap_path, {"radius_m", "horizon_s"})
-                for name, default in (("radius_m", 2.0), ("horizon_s", 1.0)):
-                    cap.setdefault(name, default)
-                    _config_number(cap[name], cap_path + "." + name)
         _config_block(fusion, fusion_path, allowed)
 
 
@@ -250,6 +236,13 @@ def validate_vehicle_config(vehicle_key, vehicle_dict) -> dict:
         print(msg)
         raise ValueError(msg)
 
+    risk_input = predictor.setdefault("risk_input", "model_cov")
+    if not isinstance(risk_input, str) or risk_input not in SUPPORTED_RISK_INPUTS:
+        raise ValueError(
+            f"vehicles.{vehicle_key}.predictor.risk_input: "
+            "must be model_cov, gt_cov or gt_risk"
+        )
+
     layout = predictor.get("layout")
     if layout not in SUPPORTED_PREDICTOR_LAYOUTS:
         msg = (
@@ -408,16 +401,13 @@ def validate_dataset_block(dataset_block: dict) -> dict:
     return data
     
 
-def parse_config(config: dict, *, gt_control=None) -> dict:
+def parse_config(config: dict) -> dict:
     """
     Parses and validates a DeepAccident YAML configuration, returning
     a dictionary with all parameters (dataset, ego_vehicle, vehicles, etc.).
     
     Raises ValueError if any required field is missing or invalid.
     """
-
-    if gt_control not in (None, "exact-risk", "covariance"):
-        raise ValueError("gt_control must be 'exact-risk' or 'covariance'.")
 
     ########################## Validate dataset block
     if "dataset" not in config:
@@ -453,13 +443,13 @@ def parse_config(config: dict, *, gt_control=None) -> dict:
     # Certificates are owned and loaded by each vehicle, never by receivers.
     linear_fusion = any(
         vehicle["type"] == "aggregating"
-        and vehicle["category_l"]["fusion"]["type"] in ("linear_fusion", "linear_fusion_cross")
+        and vehicle["category_l"]["fusion"]["type"] == "linear_fusion"
         for vehicle in vehicles_dict.values()
     )
     for vehicle_id, vehicle in vehicles_dict.items():
         predictor = vehicle["predictor"]
         certificate_path = predictor.get("calibration_certificate")
-        required = (gt_control != "exact-risk" and linear_fusion
+        required = (predictor["risk_input"] != "gt_risk" and linear_fusion
                     and vehicle["type"] in ("aggregating", "broadcasting", "hybrid"))
         if required and certificate_path is None:
             raise ValueError(f"vehicles.{vehicle_id}.predictor.calibration_certificate: required for linear fusion")
