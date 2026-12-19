@@ -43,7 +43,39 @@ def inv_T(T: np.ndarray) -> np.ndarray:
     Ti[:3, 3] = -R.T @ t
     return Ti
 
-# ------------------------------- planar BEV geometry ------------------------------
+# --------------------------- LiDAR and BEV box geometry ---------------------------
+
+def points_in_box(points: np.ndarray, box: Iterable[float], margin: float = 0.0) -> np.ndarray:
+    """Mask points inside an inclusive yaw-oriented XYZ box in the same frame.
+
+    Box fields are centre XYZ, full length/width/height, and yaw in radians.
+    ``margin`` expands each half-dimension, for removing sensor-body returns.
+    """
+    x, y, z, length, width, height, yaw = box
+    offset = points[:, :3] - (x, y, z)
+    c, s = math.cos(yaw), math.sin(yaw)
+    return (
+        (np.abs(offset[:, 0] * c + offset[:, 1] * s) <= length / 2.0 + margin)
+        & (np.abs(-offset[:, 0] * s + offset[:, 1] * c) <= width / 2.0 + margin)
+        & (np.abs(offset[:, 2]) <= height / 2.0 + margin)
+    )
+
+
+def count_points_in_boxes(points: np.ndarray, boxes: np.ndarray) -> np.ndarray:
+    """Count single-scan LiDAR returns in each box, including its faces."""
+    from scipy.spatial import cKDTree
+
+    counts = np.zeros(len(boxes), dtype=np.int64)
+    if len(points) == 0 or len(boxes) == 0:
+        return counts
+    xyz = np.asarray(points[:, :3], dtype=np.float64)
+    tree = cKDTree(xyz)
+    for index, box in enumerate(boxes):
+        # A containing cube limits exact rotated-box checks to nearby points.
+        radius = np.nextafter(np.linalg.norm(box[3:6]) / 2.0, np.inf)
+        nearby = tree.query_ball_point(box[:3], radius, p=np.inf)
+        counts[index] = np.count_nonzero(points_in_box(xyz[nearby], box))
+    return counts
 
 def rot2d(theta: float) -> np.ndarray:
     c, s = math.cos(theta), math.sin(theta)

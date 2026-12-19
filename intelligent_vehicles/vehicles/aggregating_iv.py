@@ -20,10 +20,10 @@ from copy import deepcopy
 import time
 
 
-_RUNTIME_HEADER = (
+_RUNTIME_HEADER_PREFIX = (
     "individual_ms,collaborative_ms,fusion_ms,fused_nodes,fusion_workers,"
     "category_l_ms,category_l_candidates,category_l_fused_nodes,category_l_workers,"
-    "category_s_ms,category_s_candidates,category_s_fused_nodes,category_s_workers\n"
+    "category_s_ms,category_s_candidates,category_s_fused_nodes,category_s_workers,"
 )
 
 
@@ -68,18 +68,14 @@ class AggregatingIV(BasicIV):
             k=k, mu=mu, var=var,
             drop=listener_config["drop"]
         )
-        self.category_s_enabled = category_config["category_s"].get("enabled", True)
-        local_config = category_config["category_l"]["fusion"]
-        shared_config = category_config["category_s"].get("fusion", {})
-        local_fuser = self._create_fuser(local_config)
-        same_gp = (
-            self.category_s_enabled
-            and local_config["type"] in ("gp", "gp_vector")
-            and local_config["type"] == shared_config["type"]
-        )
+        if (self.certificate is None and self.risk_input != "gt_risk"
+                and getattr(self, "gt_control_mode", None) != "exact-risk"):
+            raise ValueError("Linear fusion requires this vehicle's local certificate.")
+        shared = category_config["category_s"]
+        self.category_s_enabled = shared.get("enabled", True)
         self.fusers = {
-            "category_l": local_fuser,
-            "category_s": (local_fuser if same_gp else self._create_fuser(shared_config))
+            "category_l": LinearFusion(self.name, **category_config["category_l"]["fusion"]),
+            "category_s": self._create_shared_fuser(shared["fusion"]["type"])
                           if self.category_s_enabled else None,
         }
         self.aligners = {
@@ -106,18 +102,13 @@ class AggregatingIV(BasicIV):
         except Exception:
             pass
 
-    def _create_fuser(self, config):
-        if config["type"] == "gp":
+    @staticmethod
+    def _create_shared_fuser(kind):
+        if kind == "gp":
             return GPFuser()
-        if config["type"] == "gp_vector":
+        if kind == "gp_vector":
             return GPFuserVector()
-        if config["type"] == "linear_fusion":
-            if (self.certificate is None and getattr(self, "risk_input", "model_cov") != "gt_risk"
-                    and getattr(self, "gt_control_mode", None) != "exact-risk"):
-                raise ValueError("Linear fusion requires this vehicle's local certificate.")
-            return LinearFusion(ego_source_id=self.name,
-                                gate_ratio=config.get("gate_ratio", 1.0))
-        raise ValueError(f"Unsupported fusion type: {config['type']}")
+        raise ValueError(f"Unsupported Category S fusion type: {kind}")
 
     def fuse_pools(self, ego_ts, pools):
         """Time each complete category fusion batch."""
@@ -140,6 +131,8 @@ class AggregatingIV(BasicIV):
                 "fused_nodes": len(outputs),
                 "workers": 1,
             }
+            if isinstance(fuser, LinearFusion):
+                self._fusion_runtime[category].update(fuser.statistics)
             fused.update(outputs)
         return {node_id: fused[node_id] for node_id in pools if node_id in fused}
 
@@ -255,24 +248,28 @@ class AggregatingIV(BasicIV):
 
     def _record_runtime(self, individual_ms, collaborative_ms, fusion_ms, fused_nodes, category_runtime):
         """Append measured category costs and candidate/output counts per frame."""
+        fields = LinearFusion.STATISTIC_FIELDS
         write_header = not self.runtime_path.exists() or self.runtime_path.stat().st_size == 0
+        if write_header or not self._runtime_header_checked:
+            header = _RUNTIME_HEADER_PREFIX + ",".join("category_l_" + field for field in fields) + "\n"
         if not self._runtime_header_checked and not write_header:
             with self.runtime_path.open() as file:
-                if file.readline() != _RUNTIME_HEADER:
+                if file.readline() != header:
                     raise ValueError(
                         f"Runtime CSV header mismatch: {self.runtime_path}. "
                         "Move the existing log before starting a new run."
                     )
         with self.runtime_path.open("a") as file:
             if write_header:
-                file.write(_RUNTIME_HEADER)
+                file.write(header)
             workers = max(values["workers"] for values in category_runtime.values())
             category_fields = ",".join(
-                f"{values['fusion_ms']:.3f},{values['candidate_nodes']},{values['fused_nodes']},{values['workers']}"
+                f"{values['fusion_ms']:.6f},{values['candidate_nodes']},{values['fused_nodes']},{values['workers']}"
                 for values in (category_runtime["category_l"], category_runtime["category_s"])
             )
-            file.write(f"{individual_ms:.3f},{collaborative_ms:.3f},{fusion_ms:.3f},"
-                       f"{fused_nodes},{workers},{category_fields}\n")
+            statistics = ",".join(str(category_runtime["category_l"].get(field, 0)) for field in fields)
+            file.write(f"{individual_ms:.6f},{collaborative_ms:.6f},{fusion_ms:.6f},"
+                       f"{fused_nodes},{workers},{category_fields},{statistics}\n")
         self._runtime_header_checked = True
 
     def update_prediction_map(self, topic, payload, ego_timestamp_ms, ego_timestamps):

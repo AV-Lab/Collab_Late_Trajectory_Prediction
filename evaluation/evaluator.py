@@ -38,7 +38,7 @@ FORECAST_CHANGE_RELATIVE_TOLERANCE = 1e-9
 
 
 def _runtime_summary(runtime_dir=None):
-    """Average fusion costs over frames with sharing candidates, per category."""
+    """Summarize active-cycle and all-cycle fusion costs, per category."""
     runtime_dir = Path(RUNTIME_TMP_DIR if runtime_dir is None else runtime_dir)
     summaries = {}
     categories = ("category_l", "category_s")
@@ -48,13 +48,16 @@ def _runtime_summary(runtime_dir=None):
     for path in sorted(runtime_dir.glob("*.csv")):
         frames = 0
         individual_sum = collaborative_sum = 0.0
-        fusion = {category: {"ms": 0.0, "active": 0, "candidates": 0, "fused": 0, "workers": set()}
+        fusion = {category: {"ms": 0.0, "total_ms": 0.0, "active": 0,
+                             "candidates": 0, "fused": 0, "workers": set()}
                   for category in ("overall", *categories)}
         with path.open(newline="") as stream:
             reader = csv.DictReader(stream)
             columns = set(reader.fieldnames or ())
             if columns and not required.issubset(columns):
                 raise ValueError(f"Missing runtime columns in {path}")
+            interval_counts = {field: 0 for field in ("eligible_intervals", "accepted_intervals")
+                               if f"category_l_{field}" in columns}
             for row in reader:
                 if None in row or any(value is None for value in row.values()):
                     raise ValueError(f"Runtime row does not match its header in {path}")
@@ -83,20 +86,29 @@ def _runtime_summary(runtime_dir=None):
                         raise ValueError(f"Invalid fusion runtime values in {path}")
                     totals = fusion[category]
                     totals["workers"].add(workers)
+                    totals["total_ms"] += duration
                     if candidates > 0:
                         totals["active"] += 1
                         totals["candidates"] += candidates
                         totals["fused"] += outputs
                         totals["ms"] += duration
+                for field in interval_counts:
+                    value = int(row[f"category_l_{field}"])
+                    if value < 0:
+                        raise ValueError(f"Interval counts must be nonnegative in {path}")
+                    interval_counts[field] += value
         breakdown = {
             category: {
                 "fusion_mean_ms": totals["ms"] / totals["active"] if totals["active"] else None,
+                "fusion_total_ms": totals["total_ms"],
+                "fusion_mean_ms_all_cycles": totals["total_ms"] / frames if frames else None,
                 "active_fusion_frames": totals["active"],
                 "mean_candidate_nodes_active": totals["candidates"] / totals["active"] if totals["active"] else None,
                 "mean_fused_nodes_active": totals["fused"] / totals["active"] if totals["active"] else None,
                 "fusion_workers": sorted(totals["workers"]),
             } for category, totals in fusion.items()
         }
+        breakdown["category_l"].update(interval_counts)
         summaries[path.stem] = {
             "frames": frames,
             "predictor_mean_ms": individual_sum / frames if frames else None,
@@ -1170,7 +1182,8 @@ class Evaluator:
             width = max(12, max(map(len, runtime)))
             print("\n================ RUNTIME: MEAN MILLISECONDS ================")
             print(f"{'Vehicle':<{width}} {'Workers':>7} {'Frames':>7} {'Predictor':>11} "
-                  f"{'Collaborative':>13} {'Fusion active':>13} {'Active frames':>13} {'Nodes/active':>12}")
+                  f"{'Collaborative':>13} {'Fusion active':>13} {'Fusion all':>11} "
+                  f"{'Active frames':>13} {'Nodes/active':>12}")
             for vehicle, values in runtime.items():
                 workers = ",".join(map(str, values["fusion_workers"])) or "n/a"
                 active = values["active_fusion_frames"]
@@ -1178,8 +1191,10 @@ class Evaluator:
                       f"{self._metric(values['predictor_mean_ms']):>11} "
                       f"{self._metric(values['collaborative_mean_ms']):>13} "
                       f"{self._metric(values['fusion_mean_ms']):>13} "
+                      f"{self._metric(values['fusion_mean_ms_all_cycles']):>11} "
                       f"{active if active is not None else 'n/a':>13} "
                       f"{self._metric(values['mean_fused_nodes_active']):>12}")
             print("Predictor/collaborative: all frames; collaborative includes ego prediction plus collaboration.")
-            print("Fusion: active frames contain sharing candidates; startup and dispatch/wait included.")
+            print("Fusion active: frames with sharing candidates; Fusion all: every recorded prediction cycle.")
+            print("Fusion costs include startup and dispatch/wait.")
             print("Original pass only; GT-control replay excluded. Nodes/active counts fusion outputs.")

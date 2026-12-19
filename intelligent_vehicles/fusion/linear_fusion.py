@@ -1,10 +1,11 @@
-"""Category L interval fusion with a worst-case cross-source error bound.
+"""Category L fusion with a worst-case cross-source error bound.
 
-Inverse mean upper risks give constant scalar weights per availability interval.
-The gate requires mean_t (sum_r alpha_r sqrt(U_r(t)))**2 < gate_ratio * mean_t L_ego(t).
+Standard fusion uses one set of weights over the common forecast prefix.
+The gate requires mean_t (sum_r alpha_r sqrt(U_r(t)))**2 < mean_t L_ego(t).
 This includes worst-case cross-error contributions without pair-specific
-calibration. The expected-MSE bound assumes valid conditional marginal risk
-bounds and their transfer to aligned forecasts. Accepted corrections are uncapped.
+calibration. The bound assumes valid conditional marginal error bounds after
+alignment and covers only the fused timestamps. A constant-velocity extension
+has no certificate.
 """
 
 from collections.abc import Mapping
@@ -34,30 +35,30 @@ class _PreparedPoint:
 
 
 class LinearFusion:
-    """Fuse aligned Category L pools, preserving ego on rejected intervals.
+    """Fuse all peers meeting the minimum continuous coverage from ego step one.
 
-    One coherent packet is selected per sharing source before gating. Intervals
-    are consecutive ego timestamps with the same available source set. Input
-    means and covariances are already aligned; this class does no interpolation.
     Rejected nodes are omitted so the prediction map retains the original ego.
-    ``decisions[node_id]`` contains the selected packets and interval records.
     """
 
-    def __init__(self, ego_source_id, *, gate_ratio=1.0, rtol=1e-10, atol=1e-12):
+    STATISTIC_FIELDS = ("eligible_intervals", "accepted_intervals")
+
+    def __init__(self, ego_source_id, *, min_coverage_ratio=0.85, rtol=1e-10, atol=1e-12):
         if not self._valid_source_id(ego_source_id):
             raise ValueError("ego_source_id must be a nonempty string.")
+        if not self._valid_factor(min_coverage_ratio) or not 0 < min_coverage_ratio <= 1:
+            raise ValueError("min_coverage_ratio must be finite and in (0, 1].")
         if not self._valid_factor(rtol) or not self._valid_factor(atol):
             raise ValueError("rtol and atol must be finite nonnegative scalars.")
-        if not self._valid_factor(gate_ratio) or not 0 < gate_ratio <= 1:
-            raise ValueError("gate_ratio must be finite and in (0, 1].")
         self.ego_source_id = ego_source_id
-        self.gate_ratio = float(gate_ratio)
+        self.min_coverage_ratio = float(min_coverage_ratio)
         self.rtol, self.atol = float(rtol), float(atol)
         self.decisions = {}
+        self.statistics = dict.fromkeys(self.STATISTIC_FIELDS, 0)
 
     def fuse(self, ego_ts, local_pools):
-        """Return accepted full trajectories; untouched timestamps stay ego."""
+        """Return full trajectories for accepted nodes and record each decision."""
         self.decisions = {}
+        self.statistics = dict.fromkeys(self.STATISTIC_FIELDS, 0)
         queries = self._time_index(ego_ts)
         outputs = {}
         for node_id, (origin, ego, packets, node_type) in local_pools.items():
@@ -120,13 +121,10 @@ class LinearFusion:
             horizon_ms=point.get("native_horizon_ms"), is_native=point.get("is_native"),
         )
 
-    def _passes_gate(self, risk_upper_bound, ego_risk_lower_bound):
-        """Require U < gate_ratio * L0 with a floating-point margin."""
-        threshold = self.gate_ratio * ego_risk_lower_bound
-        margin = self.atol + self.rtol * max(
-            abs(threshold), abs(risk_upper_bound),
-        )
-        return threshold - risk_upper_bound > margin
+    def _passes_gate(self, fused_upper, ego_lower):
+        """Require the fused upper bound to beat the ego lower bound beyond round-off."""
+        margin = self.atol + self.rtol * max(abs(ego_lower), abs(fused_upper))
+        return ego_lower - fused_upper > margin
 
     @staticmethod
     def _time_index(timestamps):
@@ -184,41 +182,105 @@ class LinearFusion:
         prepared = self._select_packets(
             packets, queries, times, origin, ego, means, cov_keys, decision,
         )
+        lengths = self._eligible_prefix_lengths(times, prepared, decision)
+        if not lengths:
+            if prepared:
+                decision["reason"] = "insufficient_coverage"
+            return None, decision
+
+        interval, updates = self._fuse_prefix(times, prepared, ego, means, decision, lengths)
+        decision["intervals"].append(interval)
+        self.statistics["eligible_intervals"] += 1
+        if updates is None:
+            decision["reason"] = "no_interval_passed"
+            return None, decision
+
+        self.statistics["accepted_intervals"] += 1
         output = deepcopy(ego)
-        for interval_times, sharing_sources in self._partition(times, prepared):
-            sources = [self.ego_source_id, *sharing_sources]
-            interval = {
-                "query_times_s": [t / 1000. for t in interval_times],
-                "source_ids": sources,
-                "weights": {self.ego_source_id: 1.} if not sharing_sources else {},
-                "U": None, "L0": None, "gate_passed": False,
-                "gate_ratio": self.gate_ratio, "gate_threshold": None,
-                "cap": None, "capped_points": 0,
-                "risk_applies_to": "uncapped_candidate",
-                "reason": "ego_only" if not sharing_sources else "not_evaluated",
-                "risk_per_point": [],
-            }
-            decision["intervals"].append(interval)
-            if not sharing_sources or not self._evaluate_interval(interval_times, prepared, interval):
+        for t, mean, covariance, correction in updates:
+            output["pred"][means[t]] = mean.tolist()
+            output["cov"][cov_keys.get(t, means[t])] = (
+                covariance.tolist() if covariance is not None else None
+            )
+            decision["max_correction_m"] = max(decision["max_correction_m"], correction)
+        decision.update(used_sharing=True, gate_passed=True, reason="accepted")
+        for key in ("bounds", "certificate_id", "certificate_method", "motion_tag", "risk_unit"):
+            output.pop(key, None)
+        return output, decision
+
+    def _eligible_prefix_lengths(self, times, prepared, decision):
+        """Keep peers with sufficient consecutive usable steps from the first ego step."""
+        decision["min_coverage_ratio"] = self.min_coverage_ratio
+        decision["cv_times_s"] = []
+        lengths = {}
+        for source, points in prepared.items():
+            size = next((i for i, t in enumerate(times) if t not in points), len(times))
+            ratio = size / len(times)
+            packet = decision["selected_packets"][source]
+            packet["prefix_steps"] = size
+            packet["coverage_ratio"] = ratio
+            if ratio < self.min_coverage_ratio:
+                decision["excluded_packets"].append({
+                    "index": packet["pool_index"], "reason": "insufficient_coverage",
+                    "coverage_ratio": ratio,
+                })
                 continue
-            updates = self._fused_points(interval_times, prepared, interval)
+            lengths[source] = size
+
+        return lengths
+
+    def _fuse_prefix(self, times, prepared, ego, means, decision, lengths):
+        """Gate the eligible peers' common prefix and stage the full trajectory."""
+        end = min(lengths.values())
+        prefix, tail = times[:end], times[end:]
+        interval = self._new_interval(prefix, sorted(lengths))
+        updates = None
+        if tail and end < 2:
+            interval["reason"] = "insufficient_velocity_history"
+        elif self._evaluate_interval(prefix, prepared, interval):
+            updates = self._fused_points(prefix, prepared, interval)
             if updates is None:
                 interval.update(gate_passed=False, reason="numerical_output_failure")
-                continue
-            for t, mean, covariance, correction in updates:
-                output["pred"][means[t]] = mean.tolist()
-                output["cov"][cov_keys.get(t, means[t])] = covariance.tolist()
-                decision["max_correction_m"] = max(decision["max_correction_m"], correction)
-            decision["used_sharing"] = True
-        decision["gate_passed"] = decision["used_sharing"]
-        if decision["used_sharing"]:
-            decision["reason"] = "accepted"
-            for key in ("bounds", "certificate_id", "certificate_method", "motion_tag", "risk_unit"):
-                output.pop(key, None)
-            return output, decision
-        if prepared:
-            decision["reason"] = "no_interval_passed"
-        return None, decision
+            elif tail:
+                try:
+                    updates.extend(self._constant_velocity_tail(updates, tail, ego, means))
+                except _NUMERICAL_ERRORS:
+                    interval.update(gate_passed=False, reason="invalid_velocity_extension")
+                    updates = None
+                else:
+                    interval["risk_applies_to"] = "fused_prefix_only"
+                    decision["cv_times_s"] = [t / 1000. for t in tail]
+        return interval, updates
+
+    @classmethod
+    def _constant_velocity_tail(cls, fused, tail, ego, means):
+        """Estimate velocity over the last three fused positions using actual times."""
+        start_t, start_xy, _, _ = fused[-min(3, len(fused))]
+        last_t, last_xy, _, _ = fused[-1]
+        extension = []
+        with np.errstate(over="raise", invalid="raise", divide="raise"):
+            velocity_per_ms = (last_xy - start_xy) / (last_t - start_t)
+            for t in tail:
+                xy = last_xy + (t - last_t) * velocity_per_ms
+                correction = float(np.linalg.norm(xy - cls._validate_mean(ego["pred"][means[t]])))
+                if not np.isfinite(xy).all() or not np.isfinite(correction):
+                    raise FloatingPointError("Nonfinite constant-velocity extension.")
+                # No calibrated covariance is available for extrapolated positions.
+                extension.append((t, xy, None, correction))
+        return extension
+
+    def _new_interval(self, times, sharing_sources):
+        return {
+            "query_times_s": [t / 1000. for t in times],
+            "source_ids": [self.ego_source_id, *sharing_sources],
+            "weights": {},
+            "U": None, "L0": None, "gate_passed": False,
+            "gate_threshold": None,
+            "cap": None, "capped_points": 0,
+            "risk_applies_to": "uncapped_candidate",
+            "reason": "not_evaluated",
+            "risk_per_point": [],
+        }
 
     def _select_packets(self, packets, queries, times, origin, ego, means,
                         cov_keys, decision):
@@ -308,18 +370,8 @@ class LinearFusion:
             raise ValueError("no_certified_support")
         return points
 
-    @staticmethod
-    def _partition(times, prepared):
-        intervals = []
-        for t in times:
-            sources = tuple(sorted(source for source, points in prepared.items() if t in points))
-            if not intervals or sources != intervals[-1][1]:
-                intervals.append(([t], sources))
-            else:
-                intervals[-1][0].append(t)
-        return intervals
-
-    def _evaluate_interval(self, times, prepared, interval):
+    def _interval_bounds(self, times, prepared, interval):
+        """Record the aligned bounds and return upper values and mean ego lower bound."""
         sources = interval["source_ids"]
         rows = interval["risk_per_point"]
         for t in times:
@@ -341,21 +393,29 @@ class LinearFusion:
                        for source in sources[1:]},
                 },
             })
+        upper = np.array([[row["upper_by_source"][source] for source in sources]
+                          for row in rows])
+        lower = float(np.mean([row["ego_lower"] for row in rows]))
+        return upper, lower
+
+    @staticmethod
+    def _inverse_error_weights(upper):
+        averages = upper.mean(axis=0)
+        if not np.isfinite(averages).all() or np.any(averages < 0.):
+            raise FloatingPointError("Negative or nonfinite source risk.")
+        zero = averages == 0.
+        if zero.any():
+            return zero.astype(np.float64) / zero.sum()
+        inverse_relative = averages.min() / averages
+        return inverse_relative / inverse_relative.sum()
+
+    def _evaluate_interval(self, times, prepared, interval):
+        sources = interval["source_ids"]
         try:
             with np.errstate(over="raise", invalid="raise", divide="raise"):
-                risks = np.array([[row["upper_by_source"][source] for source in sources]
-                                  for row in rows])
-                averages = risks.mean(axis=0)
-                if not np.isfinite(averages).all() or np.any(averages < 0.):
-                    raise FloatingPointError("Negative or nonfinite source risk.")
-                zero = averages == 0.
-                if zero.any():
-                    weights = zero.astype(np.float64) / zero.sum()
-                else:
-                    inverse_relative = averages.min() / averages
-                    weights = inverse_relative / inverse_relative.sum()
+                risks, lower = self._interval_bounds(times, prepared, interval)
+                weights = self._inverse_error_weights(risks)
                 upper = self._upper_bound(risks, weights)
-                lower = float(np.mean([row["ego_lower"] for row in rows]))
                 if not np.isfinite([upper, lower]).all():
                     raise FloatingPointError("Nonfinite mean risk.")
         except FloatingPointError:
@@ -364,7 +424,7 @@ class LinearFusion:
         accepted = self._passes_gate(upper, lower)
         interval.update(weights=dict(zip(sources, map(float, weights))),
                         U=upper, L0=lower, gate_passed=accepted,
-                        gate_threshold=self.gate_ratio * lower,
+                        gate_threshold=lower,
                         reason="accepted" if accepted else "interval_bound_failed")
         return accepted
 

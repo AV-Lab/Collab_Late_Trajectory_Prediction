@@ -37,7 +37,7 @@ import numpy as np
 import argparse
 
 from .constants import Constants
-from .math_helper import wrap_yaw
+from .math_helper import count_points_in_boxes, points_in_box, wrap_yaw
 from .occlusions import compute_l1_occlusion_for_frame
 
 
@@ -78,17 +78,18 @@ def _load_lidar_xyz(npz_path: str) -> Optional[np.ndarray]:
     if not os.path.isfile(npz_path):
         return None
     try:
-        data = np.load(npz_path, allow_pickle=True)
-        for k in ('points', 'xyz', 'lidar', 'data', 'arr_0'):
-            if k in data:
-                arr = np.asarray(data[k])
-                break
-        else:
-            key0 = list(data.keys())[0]
-            arr = np.asarray(data[key0])
+        with np.load(npz_path, allow_pickle=True) as data:
+            for k in ('points', 'xyz', 'lidar', 'data', 'arr_0'):
+                if k in data:
+                    arr = np.asarray(data[k])
+                    break
+            else:
+                key0 = list(data.keys())[0]
+                arr = np.asarray(data[key0])
         arr = np.reshape(arr, (-1, arr.shape[-1]))
         if arr.shape[-1] >= 3:
-            return arr[:, :3].astype(np.float64)
+            arr = arr.astype(np.float32)
+            return arr[np.isfinite(arr).all(axis=1), :3].astype(np.float64)
     except Exception:
         pass
     return None
@@ -109,6 +110,25 @@ def _filter_objects_by_radius(
         dy = o['y'] - ey
         if math.hypot(dx, dy) <= keep_radius:
             kept.append(o)
+    return kept
+
+
+def _filter_by_lidar_points(objs, ego_state, lidar_path):
+    """Filter raw LiDAR-frame GT using the detector's own-body removal rule."""
+    points = _load_lidar_xyz(lidar_path)
+    if points is None:
+        raise ValueError(f"Invalid LiDAR file: {lidar_path}")
+    fields = ("x", "y", "z", "length", "width", "height", "yaw")
+    own_box = [ego_state[field] for field in fields]
+    points = points[~points_in_box(points, own_box, margin=0.2)]
+    boxes = np.asarray([[obj[field] for field in fields] for obj in objs],
+                       dtype=np.float64).reshape(-1, 7)
+    counts = count_points_in_boxes(points, boxes)
+    kept = []
+    for obj, count in zip(objs, counts):
+        if count >= Constants.MIN_LIDAR_POINTS[obj["label"]]:
+            obj["num_lidar_points"] = int(count)
+            kept.append(obj)
     return kept
 
 
@@ -382,6 +402,15 @@ def preprocess_dataset(dataset_dir: str, prefix: str = "train") -> Path:
                     ego_st,
                     Constants.KEEP_RADIUS_M,
                 )
+                in_radius_ids = {obj['obj_id'] for obj in objs}
+                supported = _filter_by_lidar_points(
+                    [obj for obj in frame['labels'] if obj['obj_id'] in in_radius_ids],
+                    frame['ego_state'], frame['lidar'],
+                )
+                point_counts = {obj['obj_id']: obj['num_lidar_points'] for obj in supported}
+                objs = [obj for obj in objs if obj['obj_id'] in point_counts]
+                for obj in objs:
+                    obj['num_lidar_points'] = point_counts[obj['obj_id']]
                 after = len(objs)
                 kept_total += after
                 dropped_total += (before - after)
@@ -441,7 +470,12 @@ def preprocess_dataset(dataset_dir: str, prefix: str = "train") -> Path:
             "common_coordinates": True,
             "coordinate_source_profile": "deepaccident",
             "coordinate_transform_version": 1,
-            "preprocessing_version": 2,
+            "preprocessing_version": 3,
+            "gt_filter": {
+                "radius_m": Constants.KEEP_RADIUS_M,
+                "min_lidar_points": dict(Constants.MIN_LIDAR_POINTS),
+                "point_source": "own_single_scan_without_body",
+            },
         },
         "scenarios": scenarios,
     }

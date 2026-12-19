@@ -7,7 +7,7 @@ SUPPORTED_DETECTORS = {"gt", "gt_occ", "centerpoint"}
 SUPPORTED_PREDICTOR_LAYOUTS = {"track", "scene"}
 SUPPORTED_RISK_INPUTS = {"model_cov", "gt_cov", "gt_risk"}
 SUPPORTED_TRACKERS = {"gt", "id_association", "distance_association"}
-SUPPORTED_FUSION_TYPES = {"gp", "gp_vector", "linear_fusion"}
+SUPPORTED_CATEGORY_S_FUSION_TYPES = {"gp", "gp_vector"}
 SPLITS = {"train", "valid", "test"}
 
 
@@ -20,13 +20,11 @@ def _config_block(value, path, allowed):
     return value
 
 
-def _config_number(value, path, minimum=0, inclusive=False, integer=False):
+def _config_number(value, path, *, integer=False):
     valid_type = isinstance(value, int) if integer else isinstance(value, (int, float))
-    if (not valid_type or isinstance(value, bool) or not math.isfinite(value)
-            or (value < minimum if inclusive else value <= minimum)):
+    if not valid_type or isinstance(value, bool) or not math.isfinite(value) or value <= 0:
         kind = "integer" if integer else "number"
-        comparison = "at least" if inclusive else "greater than"
-        raise ValueError(f"{path}: must be a finite {kind} {comparison} {minimum}")
+        raise ValueError(f"{path}: must be a finite {kind} greater than 0")
 
 
 def _config_bool(value, path):
@@ -63,20 +61,19 @@ def _validate_categories(vehicle_key, vehicle):
         fusion_path = path + ".fusion"
         if "fusion" not in branch:
             raise ValueError(f"{fusion_path}: required")
-        fusion = _config_block(branch["fusion"], fusion_path,
-                               {"type", "gate_ratio"})
-        kind = fusion.get("type")
-        supported = SUPPORTED_FUSION_TYPES if category == "category_l" else {"gp", "gp_vector"}
-        if not isinstance(kind, str) or kind not in supported:
-            raise ValueError(f"{fusion_path}.type: must be one of {sorted(supported)}")
-        allowed = {"type"}
-        if kind == "linear_fusion":
-            allowed.add("gate_ratio")
-            ratio = fusion.get("gate_ratio", 1.0)
-            _config_number(ratio, fusion_path + ".gate_ratio")
+        if category == "category_l":
+            fusion = _config_block(branch["fusion"], fusion_path, {"min_coverage_ratio"})
+            ratio = fusion.setdefault("min_coverage_ratio", 0.85)
+            _config_number(ratio, fusion_path + ".min_coverage_ratio")
             if ratio > 1:
-                raise ValueError(f"{fusion_path}.gate_ratio: must be at most 1")
-        _config_block(fusion, fusion_path, allowed)
+                raise ValueError(f"{fusion_path}.min_coverage_ratio: must be at most 1")
+            # Linear fusion checks continuous coverage after alignment.
+            branch["alignment"] = dict(alignment, min_points=1)
+        else:
+            fusion = _config_block(branch["fusion"], fusion_path, {"type"})
+            kind = fusion.get("type")
+            if not isinstance(kind, str) or kind not in SUPPORTED_CATEGORY_S_FUSION_TYPES:
+                raise ValueError(f"{fusion_path}.type: must be one of {sorted(SUPPORTED_CATEGORY_S_FUSION_TYPES)}")
 
 
 def load_config(yaml_path: str) -> dict:
@@ -343,7 +340,7 @@ def validate_vehicle_config(vehicle_key, vehicle_dict) -> dict:
 
 #_________________________________________________________________________________________________
 
-    # Each aggregation category owns its alignment, gate and fusion settings.
+    # Each aggregation category owns its alignment and fusion settings.
     if must_have_fusion:
         _validate_categories(vehicle_key, vehicle_dict)
 
@@ -441,15 +438,11 @@ def parse_config(config: dict) -> dict:
         raise ValueError(msg)
 
     # Certificates are owned and loaded by each vehicle, never by receivers.
-    linear_fusion = any(
-        vehicle["type"] == "aggregating"
-        and vehicle["category_l"]["fusion"]["type"] == "linear_fusion"
-        for vehicle in vehicles_dict.values()
-    )
+    has_aggregator = any(vehicle["type"] == "aggregating" for vehicle in vehicles_dict.values())
     for vehicle_id, vehicle in vehicles_dict.items():
         predictor = vehicle["predictor"]
         certificate_path = predictor.get("calibration_certificate")
-        required = (predictor["risk_input"] != "gt_risk" and linear_fusion
+        required = (predictor["risk_input"] != "gt_risk" and has_aggregator
                     and vehicle["type"] in ("aggregating", "broadcasting", "hybrid"))
         if required and certificate_path is None:
             raise ValueError(f"vehicles.{vehicle_id}.predictor.calibration_certificate: required for linear fusion")

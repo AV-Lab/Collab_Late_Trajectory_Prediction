@@ -18,7 +18,8 @@ from typing import Dict, List, Tuple
 import numpy as np
 import yaml
 
-from .math_helper import carla_pose_to_T, carla_rotation_matrix, inv_T, wrap_yaw
+from .math_helper import (carla_pose_to_T, carla_rotation_matrix,
+                          count_points_in_boxes, inv_T, wrap_yaw)
 from .occlusions import compute_l1_occlusion_for_frame
 from .constants import Constants
 
@@ -169,6 +170,57 @@ def _filter_by_radius(
     return out
 
 
+def _filter_by_lidar_points(objs, frame_yaml, lidar_path, calibration):
+    """Keep supported GT boxes using only this vehicle's body-masked scan."""
+    if not objs:
+        return []
+    import open3d as o3d
+
+    cloud = o3d.io.read_point_cloud(str(lidar_path))
+    points = np.asarray(cloud.points, dtype=np.float32)
+    finite = np.isfinite(points).all(axis=1)
+    if cloud.has_colors():
+        finite &= np.isfinite(np.asarray(cloud.colors)[:, 0])
+    own_body = (
+        (points[:, 0] >= -1.95) & (points[:, 0] <= 2.95)
+        & (np.abs(points[:, 1]) <= 1.1)
+    )
+    points = points[finite & ~own_body]
+
+    # Undo only the world reflection. Raw PCD points retain native CARLA axes.
+    if frame_yaml.get("lidar_pose") is not None:
+        lidar_to_world = carla_pose_to_T(frame_yaml["lidar_pose"])
+    else:
+        lidar_to_world = (
+            WORLD_Y_REFLECTION
+            @ np.asarray(calibration["ego_to_world"])
+            @ np.asarray(calibration["lidar_to_ego"])
+        )
+    rotation = lidar_to_world[:3, :3]
+    translation = lidar_to_world[:3, 3]
+    vehicles = {int(oid): vehicle for oid, vehicle in frame_yaml["vehicles"].items()}
+    boxes = []
+    for obj in objs:
+        vehicle = vehicles[obj["obj_id"]]
+        extent = np.asarray(vehicle["extent"], dtype=np.float64)
+        object_rotation = carla_rotation_matrix(*map(float, vehicle["angle"]))
+        offset = vehicle.get("center")
+        offset = np.asarray(offset if offset is not None else [0.0, 0.0, extent[2]])
+        centre_world = np.asarray(vehicle["location"]) + object_rotation @ offset
+        centre = rotation.T @ (centre_world - translation)
+        relative_rotation = rotation.T @ object_rotation
+        yaw = math.atan2(relative_rotation[1, 0], relative_rotation[0, 0])
+        boxes.append([*centre, *(2.0 * extent), yaw])
+
+    counts = count_points_in_boxes(points, np.asarray(boxes, dtype=np.float64))
+    kept = []
+    for obj, count in zip(objs, counts):
+        if count >= Constants.MIN_LIDAR_POINTS[obj["label"]]:
+            obj["num_lidar_points"] = int(count)
+            kept.append(obj)
+    return kept
+
+
 # ───────────────────────────────────────────────────────── main preprocessing ───────────────────────────────────────────────────────── #
 
 def preprocess_dataset(dataset_root: str, prefix: str) -> Path:
@@ -176,7 +228,7 @@ def preprocess_dataset(dataset_root: str, prefix: str) -> Path:
     Process a single split (train/valid/test) into <split>_data.pkl.
 
     - World states and calibration use waymo_v1, radians and meters/m/s.
-    - Objects are filtered by radius 50 m around ego.
+    - Objects must be within 50 m and have enough own-scan LiDAR returns.
     - Occlusion scores are computed using the same code/flags as DeepAccident.
     """
     split_dir = Path(dataset_root).expanduser().resolve() / prefix
@@ -254,6 +306,8 @@ def preprocess_dataset(dataset_root: str, prefix: str) -> Path:
                 labels = _filter_by_radius(
                     labels_full, ego_state, Constants.KEEP_RADIUS_M
                 )
+                calibration = _build_calibration(frame_yaml)
+                labels = _filter_by_lidar_points(labels, frame_yaml, lidar_path, calibration)
 
                 # occlusion (DeepAccident-identical settings)
                 occ_map, _ = compute_l1_occlusion_for_frame(
@@ -267,9 +321,6 @@ def preprocess_dataset(dataset_root: str, prefix: str) -> Path:
                 )
                 for o in labels:
                     o["occ_l1"] = float(occ_map[o["obj_id"]])
-
-                # calibration
-                calibration = _build_calibration(frame_yaml)
 
                 scenarios[scenario_name][agent][timestamp] = {
                     "images": {},
@@ -324,7 +375,12 @@ def preprocess_dataset(dataset_root: str, prefix: str) -> Path:
             "common_coordinates": True,
             "coordinate_source_profile": "opv2v",
             "coordinate_transform_version": 1,
-            "preprocessing_version": 2,
+            "preprocessing_version": 3,
+            "gt_filter": {
+                "radius_m": Constants.KEEP_RADIUS_M,
+                "min_lidar_points": dict(Constants.MIN_LIDAR_POINTS),
+                "point_source": "own_single_scan_without_body",
+            },
         },
         "scenarios": scenarios,
     }
