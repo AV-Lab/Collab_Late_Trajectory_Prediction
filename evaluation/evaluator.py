@@ -642,7 +642,7 @@ class Evaluator:
             for tracklet in tracklets
         }
 
-        # Paired covariance experiments reuse one association on identical boxes.
+        # Reuse the associations shared with the viewer or replay recorder.
         matches, missed_ids, false_indices = associations if associations is not None else match_predictions(
             predictions, ground_truth, self.iou_threshold,
         )
@@ -974,7 +974,7 @@ class Evaluator:
             for category, totals in sorted(by_category.items())
         }
 
-    def evaluate(self, *, gt_control=None, print_results=True):
+    def evaluate(self, *, print_results=True):
         if self._scenario is not None:
             raise RuntimeError("end_scenario() must be called before evaluate().")
 
@@ -1028,8 +1028,6 @@ class Evaluator:
             "sample_unit": "Forecast point per evaluated input appearance; repeated inputs count again",
             "metadata": self._metadata(), "groups": input_groups,
         }
-        if gt_control is not None:
-            results["gt_control"] = gt_control
         results["runtime"] = (
             _runtime_summary() if self.output_dir == OUTPUTS_DIR and self.generate_plots else {}
         )
@@ -1108,54 +1106,46 @@ class Evaluator:
     def _print_results(self, results):
         if self.vehicle_label is not None:
             print(f"\nVehicle: {self.vehicle_label}")
-        variants = [("", results)]
-        if "gt_control" in results:
-            variants = [(" / without GT calibration", results), (" / with GT calibration", results["gt_control"])]
-            print("GT calibration: per-point future-GT covariance, Category I ego and sharing inputs; Category II sharing inputs.")
-        system_rows = [("Ego-observed: before", results["ego_observed_before"])]
-        for key, label in (("ego_observed_after", "Ego-observed: after"),
-                           ("overall", "Overall (includes Category II)")):
-            system_rows.extend((label + suffix, values[key]) for suffix, values in variants)
-        self._print_metric_tables("SYSTEM", system_rows)
+        self._print_metric_tables("SYSTEM", [
+            ("Ego-observed: before", results["ego_observed_before"]),
+            ("Ego-observed: after", results["ego_observed_after"]),
+            ("Overall (includes Category II)", results["overall"]),
+        ])
 
         print("\n================ FUSION BREAKDOWN ================")
-        width = max(32, len("Category II: fused") + max(len(suffix) for suffix, _ in variants))
-        print(f"{'Group':<{width}} {'ADE(m)':>9} {'FDE(m)':>9} {'MSE_2D(m²)':>13} "
+        print(f"{'Group':<32} {'ADE(m)':>9} {'FDE(m)':>9} {'MSE_2D(m²)':>13} "
               f"{'ADE gain (%)':>14} {'FDE gain (%)':>14} {'MSE_2D gain (%)':>17}")
+        gain = results["fusion_gains"]["category_I"]
         for source, label in (("category_I_ego", "Category I: ego"),
                               ("category_I_fused", "Category I: fused"),
                               ("category_II_fused", "Category II: fused")):
-            for suffix, variant in variants if source in ("category_I_fused", "category_II_fused") else [("", results)]:
-                values = variant["by_source"][source]
-                gain = variant["fusion_gains"]["category_I"]
-                gain_text = [self._metric(gain[metric + "_gain_percent"])
-                             if source == "category_I_fused" else "--" for metric in ("ADE", "FDE", "MSE_2D")]
-                print(f"{label + suffix:<{width}} {self._metric(values['ADE']):>9} {self._metric(values['FDE']):>9} "
-                      f"{self._metric(values['MSE_2D']):>13} "
-                      f"{gain_text[0]:>14} {gain_text[1]:>14} {gain_text[2]:>17}")
+            values = results["by_source"][source]
+            gain_text = [self._metric(gain[metric + "_gain_percent"])
+                         if source == "category_I_fused" else "--" for metric in ("ADE", "FDE", "MSE_2D")]
+            print(f"{label:<32} {self._metric(values['ADE']):>9} {self._metric(values['FDE']):>9} "
+                  f"{self._metric(values['MSE_2D']):>13} "
+                  f"{gain_text[0]:>14} {gain_text[1]:>14} {gain_text[2]:>17}")
 
         print("\n================ PAIRED LOCAL FORECAST CHANGES ================")
         print(f"{'Group':<32} {'Forecasts':>10} {'MSE worsened':>14} {'Worsened (%)':>14}")
-        for suffix, variant in variants:
-            for group in ("all", "accepted", "fallback"):
-                values = variant["forecast_regressions"][group]
-                mse_changes = values["changes"]["MSE_2D"]
-                rate = mse_changes["worsened_percent"]
-                percentage = "n/a" if rate is None else f"{rate:.2f}%"
-                print(f"{group + suffix:<32} {values['count']:>10} "
-                      f"{mse_changes['worsened']:>14} {percentage:>14}")
+        for group in ("all", "accepted", "fallback"):
+            values = results["forecast_regressions"][group]
+            mse_changes = values["changes"]["MSE_2D"]
+            rate = mse_changes["worsened_percent"]
+            percentage = "n/a" if rate is None else f"{rate:.2f}%"
+            print(f"{group:<32} {values['count']:>10} "
+                  f"{mse_changes['worsened']:>14} {percentage:>14}")
 
         input_rows = []
         for row in results["input_calibration"]["groups"]:
             group = row["group"]
-            labels = [("all ego inputs", False), ("Category I ego inputs", True)] if group == "ego" else [
-                ({"category_I": "Category I", "category_II": "Category II"}[group] + " sharing inputs", False)]
-            for label, category_i_ego in labels:
-                for suffix, variant in variants:
-                    values = variant["by_source"]["category_I_ego"] if category_i_ego else next(
-                        item for item in variant["input_calibration"]["groups"]
-                        if (item["vehicle"], item["group"]) == (row["vehicle"], group))
-                    input_rows.append((row["vehicle"] + ": " + label + suffix, values))
+            vehicle = row["vehicle"]
+            if group == "ego":
+                input_rows.append((f"{vehicle}: all ego inputs", row))
+                input_rows.append((f"{vehicle}: Category I ego inputs", results["by_source"]["category_I_ego"]))
+            else:
+                label = {"category_I": "Category I", "category_II": "Category II"}[group]
+                input_rows.append((f"{vehicle}: {label} sharing inputs", row))
         self._print_uncertainty_table("INPUT CALIBRATION", input_rows)
 
         category_rows = list(results["by_category"].items())
@@ -1197,4 +1187,4 @@ class Evaluator:
             print("Predictor/collaborative: all frames; collaborative includes ego prediction plus collaboration.")
             print("Fusion active: frames with sharing candidates; Fusion all: every recorded prediction cycle.")
             print("Fusion costs include startup and dispatch/wait.")
-            print("Original pass only; GT-control replay excluded. Nodes/active counts fusion outputs.")
+            print("Nodes/active counts fusion outputs.")
