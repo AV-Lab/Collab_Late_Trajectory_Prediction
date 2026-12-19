@@ -257,7 +257,6 @@ class BasicIV:
         self.observed_past_s = parameters["observed_past_s"]
         self.prediction_horizon_s = parameters["prediction_horizon_s"]
         self.device = parameters["device"]
-        self.gt_control_mode = parameters.get("gt_control")
 
         self.tracking_buffer = round(self.tracking_buffer_s * self.fps)
         self.observed_past = round(self.observed_past_s * self.fps)

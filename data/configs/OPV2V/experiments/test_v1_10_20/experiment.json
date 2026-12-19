@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "id": "opv2v_test_v1_10_20",
-  "prepared_utc_date": "2026-11-10",
-  "status": "prepared_not_run",
+  "prepared_utc_date": "2026-12-19",
+  "status": "prepared",
   "dataset": {
     "name": "OPV2V",
     "split": "test",
@@ -117,7 +117,6 @@
     ]
   },
   "protocol": {
-    "seed": 42,
     "listener_seed": 0,
     "observed_steps": 10,
     "prediction_steps": 20,
@@ -129,28 +128,21 @@
     "tracker": "distance_association",
     "calibration": "clean motion_covariance",
     "covariance_bins": 10,
-    "category_l_fusion": "linear_fusion",
+    "category_l_min_coverage_ratio": 0.85,
     "cross_error_bound": true,
-    "gate_ratio": 1.0,
     "category_s_enabled": true,
     "category_s_fusion": "gp_vector",
     "category_s_execution": "sequential CPU",
     "association_distance_m": 0.2,
     "new_s_max_range_m": 50.0,
     "new_s_max_l_rotated_bev_iou": 0.1,
-    "alignment_min_points": 10,
+    "alignment_min_points": {
+      "category_l": 1,
+      "category_s": 10
+    },
     "evaluation_iou_threshold": 0.7,
     "evaluation_iou_geometry": "axis_aligned_BEV",
     "visualization": null,
-    "resources": {
-      "physical_gpu": 1,
-      "logical_device": "cuda:0",
-      "cpu_cores": 1,
-      "numerical_threads": 1,
-      "allocation_limit_bytes": 3221225472,
-      "rss_stop_bytes": 3758096384,
-      "torch_gpu_allocator_fraction": 0.25
-    },
     "metrics": {
       "triplet_order": [
         "MSE_2D",
@@ -169,14 +161,14 @@
       "hit_rate": "Hit@0.5: FDE <= 0.5 m / all GT appearances; misses and empty futures are failures",
       "false_positives": "Unmatched predictions / (matched + unmatched predictions); no past-GT exemptions"
     },
-    "repeatability": "Seeds and assignments are fixed; asynchronous ZMQ arrival and hardware/runtime differences can change the associated population"
+    "repeatability": "Fixed assignments. Each config runs independently with main.py defaults. Model sampling and asynchronous message arrival may vary between runs."
   },
   "configs": [
     {
       "id": "config_01",
       "path": "data/configs/OPV2V/experiments/test_v1_10_20/config_01.yaml",
-      "sha256": "37165efe14661b6bce9a59045ceb23de314400bf4c1971b0118d5929c446b1f3",
-      "bytes": 4452,
+      "sha256": "97c542920d647dc81e6d64312a216acfae34ba4be873ef5970488ca173c9df49",
+      "bytes": 4410,
       "assignment": {
         "vehicle_1": "lstm",
         "vehicle_2": "lstm",
@@ -189,8 +181,8 @@
     {
       "id": "config_02",
       "path": "data/configs/OPV2V/experiments/test_v1_10_20/config_02.yaml",
-      "sha256": "0e47dd6bff3cfaf4802d8e7f307ab1938438350ac7fd134376586dadb165944f",
-      "bytes": 4507,
+      "sha256": "7e24b7fc91b6ae49aae44468f02fddae4bd912b2c7841d2b50941d5d6c194ed5",
+      "bytes": 4465,
       "assignment": {
         "vehicle_1": "grip_plus_plus",
         "vehicle_2": "lstm",
@@ -203,8 +195,8 @@
     {
       "id": "config_03",
       "path": "data/configs/OPV2V/experiments/test_v1_10_20/config_03.yaml",
-      "sha256": "f9ee954bd7e4b1e4300cdaf5d73acc6bd74f6ceb615fa4e6dbe661ec0063db75",
-      "bytes": 4504,
+      "sha256": "f1731c7ded3413aa6eab4f8284254072427cdfc197c1fe9dfd14b00463501b0c",
+      "bytes": 4462,
       "assignment": {
         "vehicle_1": "gan",
         "vehicle_2": "grip_plus_plus",
@@ -217,8 +209,8 @@
     {
       "id": "config_04",
       "path": "data/configs/OPV2V/experiments/test_v1_10_20/config_04.yaml",
-      "sha256": "8dbf319578bb76665b340acf65d56a6df5911b33f11353d760f497b13fc8bd1e",
-      "bytes": 4429,
+      "sha256": "121aba02a23bc72b8bd67a9fae0497cca4c8bc1c0c1ac9f6f7eff002fdacfbdb",
+      "bytes": 4387,
       "assignment": {
         "vehicle_1": "gcn",
         "vehicle_2": "gat",
@@ -231,8 +223,8 @@
     {
       "id": "config_05",
       "path": "data/configs/OPV2V/experiments/test_v1_10_20/config_05.yaml",
-      "sha256": "3ed247fc9dffccbc68a5eee831baaf2e2da08ae324abd19089d33d371ea045c1",
-      "bytes": 4405,
+      "sha256": "8b51567b51bb50d0342149c8c4f2ff380ca76cbc71bdf7d245428949d200fa0b",
+      "bytes": 4363,
       "assignment": {
         "vehicle_1": "gcn",
         "vehicle_2": "gcn",
@@ -245,8 +237,8 @@
     {
       "id": "config_06",
       "path": "data/configs/OPV2V/experiments/test_v1_10_20/config_06.yaml",
-      "sha256": "f5e7f35cf718cb53706409606f65f58c4bf30728472bd45f239e288e8be40531",
-      "bytes": 4426,
+      "sha256": "8d85fb2045ce6ff20811dcb5de7e44300c36d92499485a2d1162bff224de87b2",
+      "bytes": 4384,
       "assignment": {
         "vehicle_1": "grip_plus_plus",
         "vehicle_2": "gcn",
@@ -259,8 +251,8 @@
     {
       "id": "config_07",
       "path": "data/configs/OPV2V/experiments/test_v1_10_20/config_07.yaml",
-      "sha256": "99b2c65f67f442eff60fd29d9c40281c2a6d5ed397ff3b1c90a2351e7499b213",
-      "bytes": 4609,
+      "sha256": "66d8b5c7e933da35c0a34156d6ed6f309e762c1912136fafbddb1634ee6d2965",
+      "bytes": 4567,
       "assignment": {
         "vehicle_1": "trajectron_plus_plus",
         "vehicle_2": "trajectron_plus_plus",
@@ -273,8 +265,8 @@
     {
       "id": "config_08",
       "path": "data/configs/OPV2V/experiments/test_v1_10_20/config_08.yaml",
-      "sha256": "4c8a47215afc8abed71ca15fd6225857710386fb7f885ef6cd5f13c15cde3fc7",
-      "bytes": 4441,
+      "sha256": "8590cba2b727f69361ee08956f393d592ebf1e0e58dca7a784c4d738480d77ba",
+      "bytes": 4399,
       "assignment": {
         "vehicle_1": "gat",
         "vehicle_2": "transformer",
@@ -287,8 +279,8 @@
     {
       "id": "config_09",
       "path": "data/configs/OPV2V/experiments/test_v1_10_20/config_09.yaml",
-      "sha256": "3fc0e33ad195174a02392dd2c3b28404859d852dcad2b334132eddc1afd0ca3a",
-      "bytes": 4453,
+      "sha256": "4abd6e72b98d5585949c63be594e84de82a4f61f7a497129b30d326d6ecf2faa",
+      "bytes": 4411,
       "assignment": {
         "vehicle_1": "lstm",
         "vehicle_2": "lstm",
@@ -301,8 +293,8 @@
     {
       "id": "config_10",
       "path": "data/configs/OPV2V/experiments/test_v1_10_20/config_10.yaml",
-      "sha256": "35821032c10b3e5c90b355eb9bd0191385dc99abacf3c005e2a5fb9b6e8012d9",
-      "bytes": 4513,
+      "sha256": "578eb4b16960324bc8a000b943e5d240ae6bd59ff07be1906b7d77b83d38ea1c",
+      "bytes": 4471,
       "assignment": {
         "vehicle_1": "gcn",
         "vehicle_2": "transformer",
@@ -315,8 +307,8 @@
     {
       "id": "config_11",
       "path": "data/configs/OPV2V/experiments/test_v1_10_20/config_11.yaml",
-      "sha256": "2e822614d9a77f32611313fddd2eeedd8431dceeea7d726cd4e6f1ac7151e044",
-      "bytes": 4441,
+      "sha256": "598b9db3786ae23c1a2da0a2e84230183a3cc2ef7804c3d3cfa90f7244ed8ddd",
+      "bytes": 4399,
       "assignment": {
         "vehicle_1": "lstm",
         "vehicle_2": "gat",
@@ -429,8 +421,8 @@
       },
       {
         "path": "data/preprocess/preprocessed/OPV2V/test/test_data.pkl",
-        "sha256": "8a72964044dab129f48ff7a4bc5d33af8e727138220fce5bffec9967756a79df",
-        "bytes": 19421899
+        "sha256": "8fb2a8b6c1583c41d85a79e5df586a69a4618fb6e72206500840b9546bab1623",
+        "bytes": 19040211
       }
     ],
     "detections": {
@@ -462,18 +454,13 @@
     },
     {
       "path": "calibration/create_certificate.py",
-      "sha256": "848ec13059257c3141fe675237a223b83c9736058db4cef08018937d5b79e51a",
-      "bytes": 22556
+      "sha256": "d0cd51793a873786e2cb01532abe854c6029054c691dfd1ee0ea388728cac6e9",
+      "bytes": 20240
     },
     {
       "path": "calibration/data/__init__.py",
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "bytes": 0
-    },
-    {
-      "path": "calibration/data/gaussian.py",
-      "sha256": "448784d9977047d03e13819f6f0e7a6838e08ceea1d0380ccb4ac7d3a91e6210",
-      "bytes": 27031
     },
     {
       "path": "calibration/data/load_calibration_set.py",
@@ -507,13 +494,13 @@
     },
     {
       "path": "data/preprocess/constants.py",
-      "sha256": "c41f7508fa55795d5ca39413c40d3902c20d2294f720ad4cd1f4d3399b8127c5",
-      "bytes": 848
+      "sha256": "0f0a3eb39fbcdfa540d9c959e4903f4149cd5c38e1d36bfe889384a5a89c3667",
+      "bytes": 976
     },
     {
       "path": "data/preprocess/math_helper.py",
-      "sha256": "97e6cadbb0f422464ea120816828de4823ad16d596a0987dab25f9e17a43b61c",
-      "bytes": 4157
+      "sha256": "6131a0dee235dcc4b8f0f5c6a84a2159b2def117548576a51d0d101b7ffa8a18",
+      "bytes": 5596
     },
     {
       "path": "data/preprocess/occlusions.py",
@@ -522,13 +509,13 @@
     },
     {
       "path": "data/preprocess/preprocess_DeepAccident.py",
-      "sha256": "bb0ae8088d89c21fedf368c481ecb2624c8343ec731bea6f68ebe8c40184fafd",
-      "bytes": 17970
+      "sha256": "dbf7626e5a8b5778b820d6385df5a543633f1bafd58032805340e1a5b7d101d0",
+      "bytes": 19738
     },
     {
       "path": "data/preprocess/preprocess_OPV2V.py",
-      "sha256": "e1c51fd19a04e47b5ce593536f183784055bced2fbca42bbd639f960852b385b",
-      "bytes": 13647
+      "sha256": "0ce61c0145ac3fc89d6d93984cf7a4f019905bbd1224ab158a95bbccdb429942",
+      "bytes": 16137
     },
     {
       "path": "evaluation/__init__.py",
@@ -542,13 +529,13 @@
     },
     {
       "path": "evaluation/evaluator.py",
-      "sha256": "213dbeecd674efc69fa23bc2a74dd2f16c60115017ed931a9678c73c894162cc",
-      "bytes": 56551
+      "sha256": "e3aa0b96967777a6ebc7ff3147cbc5f00bf7994cad916459609c642d1af53ba9",
+      "bytes": 57493
     },
     {
       "path": "evaluation/gt_calibration.py",
-      "sha256": "e02ec7862957acb388bc55e1196c87a7f5b1d4e610d37505804131ae2ffb9913",
-      "bytes": 24905
+      "sha256": "b0cbea9b0572b4066f77ed678396791ba61ce40d9edfd76215c2348831855c76",
+      "bytes": 24866
     },
     {
       "path": "evaluation/matching.py",
@@ -652,13 +639,13 @@
     },
     {
       "path": "intelligent_vehicles/fusion/linear_fusion.py",
-      "sha256": "d3443918346e8225fa73ad148f1212adf924adcdf00e3f65abc0f6630e3b2076",
-      "bytes": 19078
+      "sha256": "c78cc58cf18b833ca5d164f0d80e5690600502495e558e4653b06cb00c93faa1",
+      "bytes": 21647
     },
     {
       "path": "intelligent_vehicles/initialize.py",
-      "sha256": "29463417809d9decf6c759a5b291fc78ea878a0ccb3432c44f7226ddf6fdf618",
-      "bytes": 6492
+      "sha256": "e9be1fe4b0754d163a9d88b934c07fab8b49f2a1f432bb3c628f71c6138bfa87",
+      "bytes": 6879
     },
     {
       "path": "intelligent_vehicles/objectstore/__init__.py",
@@ -772,8 +759,8 @@
     },
     {
       "path": "intelligent_vehicles/vehicles/aggregating_iv.py",
-      "sha256": "5a57af3ddf322fa32a68a70de8c616e422b9e6ca204f5da1507bb63b5d83b37b",
-      "bytes": 17263
+      "sha256": "f2dfd32bf7b6f1587f79863297b7969f0fbc4834482730b21ba64cb3903e3436",
+      "bytes": 17175
     },
     {
       "path": "intelligent_vehicles/vehicles/basic_iv.py",
@@ -797,38 +784,13 @@
     },
     {
       "path": "main.py",
-      "sha256": "8e52ce6fc0ca67c047981be2f83fff1e83dfeb7c04c9b7e5e951b6a226909428",
-      "bytes": 11933
+      "sha256": "5c6e7e0028b8ba978e85dbbc251c9e9cdcfa1e45e6df93726e9ff0029ddcfa2b",
+      "bytes": 13253
     },
     {
       "path": "parser.py",
-      "sha256": "a1084a47aa1cc813e0f8c7132fb6403d46d2f88b2320bea1e44fc47127d84233",
-      "bytes": 18727
-    },
-    {
-      "path": "tests/record_forecast_regressions.py",
-      "sha256": "ab1bdd27e3e9ffef64f3845a6eb02c490efc3253bf49a5d404dc9bd2ade3e050",
-      "bytes": 8386
-    },
-    {
-      "path": "tests/run_limited_main.py",
-      "sha256": "58a7b633ea3a49ec41cb2924f57091d54b3ac7f97f9b4e5a71bb047df10f40e0",
-      "bytes": 7092
-    },
-    {
-      "path": "tests/run_memory_limited.py",
-      "sha256": "6c9066fdf2e1ec5920b2fd6cc4779b2da9f62124b16cbe3f0ab906af0beac60a",
-      "bytes": 7269
-    },
-    {
-      "path": "tests/run_opv2v_table.py",
-      "sha256": "f6b29833a5ce96942e5d69739178f7b12bbc9aa31fe3e42cf7bd961022ceaaf4",
-      "bytes": 9337
-    },
-    {
-      "path": "tests/table_metrics.py",
-      "sha256": "c7c40d2d9ebe4b7e667170a866f09c49672583b5d49b963fa790dd0f398b760e",
-      "bytes": 13721
+      "sha256": "0278b75f1beb7c1b26d9e53f00d9c6fed63c347db7fd840e62e2a6a768f936a7",
+      "bytes": 18549
     },
     {
       "path": "visualization/__init__.py",
@@ -1152,17 +1114,15 @@
     }
   },
   "commands": {
-    "check": "python tests/run_opv2v_table.py --config data/configs/OPV2V/experiments/test_v1_10_20/config_01.yaml --check-only",
-    "run": "python tests/run_opv2v_table.py --config data/configs/OPV2V/experiments/test_v1_10_20/config_01.yaml --output-dir outputs/opv2v_test_v1_10_20/config_01",
+    "run": "python main.py --config data/configs/OPV2V/experiments/test_v1_10_20/config_01.yaml --output-dir outputs/opv2v_test_v1_10_20/standard_085_20261219/config_01",
     "repeat": "Replace config_01 in both paths with config_02 through config_11; use a fresh output directory and run sequentially"
   },
   "outputs": [
-    "effective_config.yaml",
-    "run.json",
-    "table_metrics.json",
-    "table_row.tex",
     "metrics.json",
-    "Sibling .resources.json with measured peak resources"
+    "input_calibration.json",
+    "run.log",
+    "plots/",
+    "tmp/"
   ],
   "storage_path_migration": {
     "date": "2026-11-13",

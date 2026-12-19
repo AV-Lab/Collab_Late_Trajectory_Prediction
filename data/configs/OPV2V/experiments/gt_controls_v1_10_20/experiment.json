@@ -87,8 +87,8 @@
       "certificates": {},
       "config": {
         "path": "data/configs/OPV2V/experiments/gt_controls_v1_10_20/gt_risk.yaml",
-        "sha256": "65ee51cf04cb8a14511815ec171aa8fc97b03c020f684ccb87154c3a0f5f6297",
-        "bytes": 3825
+        "sha256": "a9498c3f3781d26287a2d5dfb120ead9458f25e5a0431508aa6ef010309cd29c",
+        "bytes": 3783
       }
     },
     {
@@ -125,8 +125,8 @@
       },
       "config": {
         "path": "data/configs/OPV2V/experiments/gt_controls_v1_10_20/gt_cov_clean.yaml",
-        "sha256": "77c0c60321900b48bdae12c7bde56fe192b0334582b577f290b52e153493aa1f",
-        "bytes": 4548
+        "sha256": "1e71b6c4ba1b833bc40c155073ae734baa294eabbb33314dbe78c50b4e3e536c",
+        "bytes": 4506
       }
     },
     {
@@ -136,35 +136,35 @@
       "certificate_history": "gaussian",
       "certificates": {
         "vehicle_1": {
-          "path": "/media/nadya/86bf701c-9a26-47cf-89c1-3a952cb40cc1/coltp_datasets/OPV2V/certificates/10_20/gt/gaussian/grip_plus_plus.json",
+          "path": "../uncertainty_Callibration/certificates/OPV2V/10_20/gt/grip_plus_plus.json",
           "sha256": "51c0e1d8e32d4e3fae998d6bc91ab155783c235bf3c32feaafc06d42b5f9caaf",
           "bytes": 811007
         },
         "vehicle_2": {
-          "path": "/media/nadya/86bf701c-9a26-47cf-89c1-3a952cb40cc1/coltp_datasets/OPV2V/certificates/10_20/gt/gaussian/trajectron_plus_plus.json",
+          "path": "../uncertainty_Callibration/certificates/OPV2V/10_20/gt/trajectron_plus_plus.json",
           "sha256": "ebc0e2e94f44ace2ecd94ff9760d4690d9fafab8fc2cedf11b8eefaa591d0dbc",
           "bytes": 911364
         },
         "vehicle_3": {
-          "path": "/media/nadya/86bf701c-9a26-47cf-89c1-3a952cb40cc1/coltp_datasets/OPV2V/certificates/10_20/gt/gaussian/gan.json",
+          "path": "../uncertainty_Callibration/certificates/OPV2V/10_20/gt/gan.json",
           "sha256": "c84d8b224cb9c11e1b4d4afc8f66fe34a1b6d884445afded7d6a7ab244e2e021",
           "bytes": 919385
         },
         "vehicle_4": {
-          "path": "/media/nadya/86bf701c-9a26-47cf-89c1-3a952cb40cc1/coltp_datasets/OPV2V/certificates/10_20/gt/gaussian/gan.json",
+          "path": "../uncertainty_Callibration/certificates/OPV2V/10_20/gt/gan.json",
           "sha256": "c84d8b224cb9c11e1b4d4afc8f66fe34a1b6d884445afded7d6a7ab244e2e021",
           "bytes": 919385
         },
         "vehicle_5": {
-          "path": "/media/nadya/86bf701c-9a26-47cf-89c1-3a952cb40cc1/coltp_datasets/OPV2V/certificates/10_20/gt/gaussian/gat.json",
+          "path": "../uncertainty_Callibration/certificates/OPV2V/10_20/gt/gat.json",
           "sha256": "686d551f3ffa1ef0997a8dcbc43dc457706e9ca071c9a2251331db99ca9d0748",
           "bytes": 809308
         }
       },
       "config": {
-        "path": "data/configs/OPV2V/experiments/gt_controls_v1_10_20/gt_cov_gaussian.yaml",
-        "sha256": "c41386dbe40a02c0a4867fe5640ee91239b2f6c15dcdae94a85ab714c58cdbbb",
-        "bytes": 4566
+        "path": "../uncertainty_Callibration/data/configs/OPV2V/experiments/gt_controls_v1_10_20/gt_cov_gaussian.yaml",
+        "sha256": "2f022a62bdf8aadadba788a58e5690b27a088bb552e2fea9c25580d706bf9215",
+        "bytes": 4294
       }
     },
     {
@@ -201,8 +201,8 @@
       },
       "config": {
         "path": "data/configs/OPV2V/experiments/gt_controls_v1_10_20/model_cov_clean.yaml",
-        "sha256": "e99a8396fc769fd1e639f9963cc76092cdd54334acf4b2cfd902f92221078de4",
-        "bytes": 4581
+        "sha256": "6b5a0f39b477774204d9a3cfb64041f56d43ccd69abad617bbb22332fef5038a",
+        "bytes": 4539
       }
     },
     {
@@ -212,35 +212,35 @@
       "certificate_history": "gaussian",
       "certificates": {
         "vehicle_1": {
-          "path": "/media/nadya/86bf701c-9a26-47cf-89c1-3a952cb40cc1/coltp_datasets/OPV2V/certificates/10_20/model/gaussian/grip_plus_plus.json",
+          "path": "../uncertainty_Callibration/certificates/OPV2V/10_20/model/grip_plus_plus.json",
           "sha256": "69978231c220e3150e6f0fa52c719ce0e839044cd8f8e2c905406890a9ca6d4e",
           "bytes": 810226
         },
         "vehicle_2": {
-          "path": "/media/nadya/86bf701c-9a26-47cf-89c1-3a952cb40cc1/coltp_datasets/OPV2V/certificates/10_20/model/gaussian/trajectron_plus_plus.json",
+          "path": "../uncertainty_Callibration/certificates/OPV2V/10_20/model/trajectron_plus_plus.json",
           "sha256": "0d934071f0ab14889d8cad86b38f062fca36043a7775522ea1f8d9d5fbb280a2",
           "bytes": 909932
         },
         "vehicle_3": {
-          "path": "/media/nadya/86bf701c-9a26-47cf-89c1-3a952cb40cc1/coltp_datasets/OPV2V/certificates/10_20/model/gaussian/gan.json",
+          "path": "../uncertainty_Callibration/certificates/OPV2V/10_20/model/gan.json",
           "sha256": "39cb1c90f33612c3bd8bb0203f649036480cbd12f3f643ea977bd9331d81f18a",
           "bytes": 901365
         },
         "vehicle_4": {
-          "path": "/media/nadya/86bf701c-9a26-47cf-89c1-3a952cb40cc1/coltp_datasets/OPV2V/certificates/10_20/model/gaussian/gan.json",
+          "path": "../uncertainty_Callibration/certificates/OPV2V/10_20/model/gan.json",
           "sha256": "39cb1c90f33612c3bd8bb0203f649036480cbd12f3f643ea977bd9331d81f18a",
           "bytes": 901365
         },
         "vehicle_5": {
-          "path": "/media/nadya/86bf701c-9a26-47cf-89c1-3a952cb40cc1/coltp_datasets/OPV2V/certificates/10_20/model/gaussian/gat.json",
+          "path": "../uncertainty_Callibration/certificates/OPV2V/10_20/model/gat.json",
           "sha256": "0627cd7842f6d314d184840cf154c07da8b722de49108d1e99d47e2eed32a324",
           "bytes": 732317
         }
       },
       "config": {
-        "path": "data/configs/OPV2V/experiments/gt_controls_v1_10_20/model_cov_gaussian.yaml",
-        "sha256": "498566cea5271a65357a2f6109e261b0c8380d552ca087404e37da60927e7685",
-        "bytes": 4599
+        "path": "../uncertainty_Callibration/data/configs/OPV2V/experiments/gt_controls_v1_10_20/model_cov_gaussian.yaml",
+        "sha256": "4e506dee6065a87276a84ca9adc0e260a98973a5765fd78da35cb8e00c1014c5",
+        "bytes": 4327
       }
     }
   ],
@@ -251,11 +251,13 @@
     "available_peer_policy": "Fixed nested V2--V5 slots; each scene uses its available vehicles",
     "detector": "Saved CenterPoint predictions",
     "tracker": "distance_association",
-    "category_l_fusion": "linear_fusion",
-    "gate_ratio": 1.0,
+    "category_l_min_coverage_ratio": 0.85,
     "category_s_fusion": "gp_vector",
     "category_s_enabled": true,
-    "alignment_min_points": 10,
+    "alignment_min_points": {
+      "category_l": 1,
+      "category_s": 10
+    },
     "evaluation_iou_threshold": 0.7,
     "inference_seed": 42,
     "listener_seed": 0,
@@ -274,13 +276,13 @@
   },
   "reference_template": {
     "path": "data/configs/OPV2V/experiments/test_v1_10_20/config_01.yaml",
-    "sha256": "37165efe14661b6bce9a59045ceb23de314400bf4c1971b0118d5929c446b1f3",
-    "bytes": 4452
+    "sha256": "6972eb95eb4aff247956eec54bd78b3210fc042cc38ae6a68291ccd01855cf53",
+    "bytes": 4428
   },
   "reference_manifest": {
     "path": "data/configs/OPV2V/experiments/test_v1_10_20/experiment.json",
-    "sha256": "a65914e1d6fec2b36db4da70428115a149e2dc7f81399188b700ed8a4fffc7d3",
-    "bytes": 44433
+    "sha256": "31e171b65e2e24939bc8e21b60cab7310101318734a3fd5d027b29ae8523b399",
+    "bytes": 43014
   },
   "inputs": {
     "preprocessed_files": [
@@ -308,8 +310,8 @@
     },
     {
       "path": "calibration/create_certificate.py",
-      "sha256": "848ec13059257c3141fe675237a223b83c9736058db4cef08018937d5b79e51a",
-      "bytes": 22556
+      "sha256": "d0cd51793a873786e2cb01532abe854c6029054c691dfd1ee0ea388728cac6e9",
+      "bytes": 20240
     },
     {
       "path": "calibration/data/__init__.py",
@@ -317,9 +319,14 @@
       "bytes": 0
     },
     {
-      "path": "calibration/data/gaussian.py",
-      "sha256": "448784d9977047d03e13819f6f0e7a6838e08ceea1d0380ccb4ac7d3a91e6210",
-      "bytes": 27031
+      "path": "../uncertainty_Callibration/gaussian.py",
+      "sha256": "cca7883027062a59a0ee099a6a6b7dd962e5a739fefe3adf11f62e76b0f890b5",
+      "bytes": 27381
+    },
+    {
+      "path": "../uncertainty_Callibration/create_certificate.py",
+      "sha256": "291382a4ea021144371b7ff59443a50107c0bccd2555c0d5cf8fc1419aa0e0d2",
+      "bytes": 4201
     },
     {
       "path": "calibration/data/load_calibration_set.py",

@@ -6,7 +6,7 @@ CoLTP framework - Collaborative Multi-Agent Trajectory Prediction with Late Fusi
 - Production inference and fusion: `main.py`, `intelligent_vehicles/`, and `evaluation/`.
 - Production certificate fitting and lookup: `calibration/`.
 - Saved runtime configurations: `data/configs/`.
-- Certificate storage beside the datasets: [`data/CERTIFICATES.txt`](data/CERTIFICATES.txt).
+- Certificate storage and registry: [`data/CERTIFICATES.txt`](data/CERTIFICATES.txt).
 - Saved evaluation and calibration detections: [`data/DETECTIONS.txt`](data/DETECTIONS.txt).
 - Held-out calibration datasets: [`data/CALIBRATION.txt`](data/CALIBRATION.txt).
 
@@ -49,6 +49,31 @@ The production evaluator saves `metrics.json` and runtime measurements under
 accepted outputs and fallback outputs. Category S has no ego-only counterpart.
 Production creates the output directory when a new run starts.
 
+### Replay a prediction run in 2D
+
+Add `--save-replay` to a `main.py` command to record each prediction cycle
+without opening a viewer. The output directory gains a `replay/` folder with
+one compressed JSON Lines file per scenario. Each line includes the original
+ego forecast, aligned peer forecasts, fused outputs where available, tracked
+histories, ground truth, matching labels and Category L decisions. The
+zero-based `cycle_index` identifies the data row in the ego runtime CSV
+across scenarios. The `frame_index` starts at zero within each scenario.
+Recording occurs after the timed prediction and fusion stages. LiDAR display
+uses the saved scan path and requires access to the original scans.
+
+Use the same Python environment and TrajZoo path as for inference. For the
+mixed-horizon OPV2V runs, open the viewer or export a single frame with
+these commands.
+
+```bash
+log=outputs/opv2v_mixed_horizon_lstm_v1/config_01/replay/2021_08_18_19_48_05.jsonl.gz
+python -m visualization.replay "$log"
+python -m visualization.replay "$log" --frame 11
+```
+
+The second command saves PNG, PDF, SVG and view metadata under
+`visualizations/<scenario>/<timestamp_ms>/` in the run directory.
+
 ### Excluded dataset
 
 We excluded V2V4Real from our COLTP evaluation because our audit identified
@@ -72,24 +97,27 @@ removed from the active project.
 `calibration/motion_cov_certificate.py` implements the single
 `motion_covariance` certificate method, including motion classification, input
 validation and whole-trajectory bootstrap resampling.
-`calibration/data/` contains calibration-set loading and Gaussian history-error
-parameter fitting/sampling. `calibration/create_certificate.py` runs predictor
-inference and coordinates fitting; runtime lookup lives in `calibration/lookup.py`. See
-[`calibration/README.txt`](calibration/README.txt) for the file responsibilities.
+`calibration/data/load_calibration_set.py` reads the calibration set.
+`calibration/create_certificate.py` fits certificates on the original histories.
+Runtime lookup lives in `calibration/lookup.py`. The sibling repository
+[`uncertainty_Callibration`](../uncertainty_Callibration/README.md) owns Gaussian
+history fitting, parameters, certificates and associated evaluation configs.
+It uses the same estimator and predictor adapters. CoLTP can fit clean
+certificates and run the standard experiments independently.
 
 Put TrajZoo's `trajzoo-code` on `PYTHONPATH`. Calibration archives and checkpoints
 must use the shared Waymo coordinate convention. Observation length, future
 horizon and sampling rate come from their metadata; the same commands apply to
 OPV2V and DeepAccident.
 
-Certificates are stored with their datasets. See [`data/CERTIFICATES.txt`](data/CERTIFICATES.txt)
+Clean certificates are stored with their datasets. See [`data/CERTIFICATES.txt`](data/CERTIFICATES.txt)
 for the shared registry and absolute paths. In the fitting examples, replace
 `DATASET` and `MODEL` with the selected dataset and predictor, and use `20_30/`
 for the twenty-observed/thirty-forecast setting. Existing artifacts are never overwritten.
 
 Fit the motion/covariance certificate (the default method, with 10 trace-quantile
 bins by default). `--covariance-source model` is the default and uses the
-predictor's reported covariance; `--histories clean` is also the default:
+predictor's reported covariance.
 
 ```bash
 python -m calibration.create_certificate fit --method motion_covariance --cov-bins 10 --checkpoint /path/to/best.pth --dataset /path/to/heldout.pkl --device cpu --output /media/nadya/86bf701c-9a26-47cf-89c1-3a952cb40cc1/coltp_datasets/DATASET/certificates/10_20/model/clean/MODEL.json
@@ -106,44 +134,17 @@ covariance calibration.
 Fit that source into a separate output file:
 
 ```bash
-python -m calibration.create_certificate fit --covariance-source gt --histories clean --checkpoint /path/to/best.pth --dataset /path/to/heldout.pkl --device cpu --output /media/nadya/86bf701c-9a26-47cf-89c1-3a952cb40cc1/coltp_datasets/DATASET/certificates/10_20/gt/clean/MODEL.json
+python -m calibration.create_certificate fit --covariance-source gt --checkpoint /path/to/best.pth --dataset /path/to/heldout.pkl --device cpu --output /media/nadya/86bf701c-9a26-47cf-89c1-3a952cb40cc1/coltp_datasets/DATASET/certificates/10_20/gt/clean/MODEL.json
 ```
 
 The saved artifact records the covariance source and GT proxy definition and
 epsilon, alongside checkpoint and calibration provenance. Fitting refuses to
-overwrite an existing output. `--covariance-source model|gt` and
-`--histories clean|gaussian` are independent choices; GT-cov fitting can also use
-Gaussian-corrupted input histories with the noise parameters below.
+overwrite an existing output.
 
 Each vehicle selects `predictor.risk_input: model_cov`, `gt_cov` or `gt_risk`.
 GT-cov computes the matching native-step proxy before alignment and certificate
 lookup. GT-risk bypasses certificate lookup and supplies exact squared-error
 bounds at the receiver after alignment.
-
-For Gaussian-corrupted input histories, first measure paired clean/tracked histories from
-held-out physical scenes for that dataset and detector/tracker setup. Each
-paired frame contains `contexts.clean`, `contexts.tracked`, and current
-tracked-to-clean identity `matches`; future GT is not needed for this step.
-The accompanying `history.json` declares the history grid, calibration split,
-source identity and detector/tracker settings. The collector also accepts the
-existing matched-history captures.
-
-```bash
-python -m calibration.data.gaussian --histories /path/to/paired_histories --output data/noise/DATASET/10_20/noise_parameters.json
-python -m calibration.create_certificate fit --method motion_covariance --histories gaussian --noise-model data/noise/DATASET/10_20/noise_parameters.json --checkpoint /path/to/best.pth --dataset /path/to/heldout.pkl --device cpu --output /media/nadya/86bf701c-9a26-47cf-89c1-3a952cb40cc1/coltp_datasets/DATASET/certificates/10_20/model/gaussian/MODEL.json
-```
-
-Replace `DATASET` with `OPV2V` or `DeepAccident`. Use `10_20/` for ten
-observed steps and `20_30/` for twenty observed steps. Saved Gaussian profiles
-are stored under `data/noise/<dataset>/<setting>/`.
-
-Noise parameters retain category/observed-length frequencies, measured bias and
-full temporal XY covariance. Sampling changes observed XY, including the current
-point, while retaining clean scene membership and GT futures. One joint draw is
-used per agent/window. Short histories remain short; motion fitting excludes
-windows without a motion tag. Both input-history conditions use COLTP's runtime
-predictor adapters. Gaussian parameter-fitting uncertainty is outside
-the certificate bootstrap.
 
 Fitting uses 2,000 whole-trajectory bootstrap draws, seed 42, and the
 95th percentile spectral-norm deviation of the raw, uncentred error moment.
@@ -155,25 +156,54 @@ approximate group-moment estimates; their conditional transfer to selected
 deployment forecasts remains an assumption.
 
 Each vehicle loads its own certificate using `predictor.calibration_certificate`
-and transmits selected per-step lower/upper risks. The certificate uses
-`category_l.fusion.type: linear_fusion`: one inverse-upper-risk weight per
-source and availability interval. For interval timestamps $T$, the cross-error
-bound and gate are
+and transmits lower and upper error bounds at each forecast step.
+Category L uses linear fusion with a single coverage threshold.
+
+```yaml
+category_l:
+  alignment:
+    align: true
+  fusion:
+    min_coverage_ratio: 0.85
+```
+
+A peer must provide usable aligned positions, covariances and error bounds
+continuously from the first ego forecast step. `min_coverage_ratio` is the
+required fraction of the ego horizon and must lie in $(0,1]$. The default
+of 0.85 requires at least 17 of 20 steps or 26 of 30 steps.
+
+Let $A_T$ contain ego and all eligible peers, and let $T$ be their common
+forecast prefix. Each source receives one weight proportional to the inverse
+of its mean upper error bound over $T$. If one or more means are zero,
+those sources share the full weight equally. The gate accepts the fused
+prefix when
 
 $$
 U_{\rm fused}=\frac{1}{|T|}\sum_{t\in T}
-\left(\sum_r\alpha_r\sqrt{U_r(t)}\right)^2
-<\texttt{gate\_ratio}\,\frac{1}{|T|}\sum_{t\in T}L_{\rm ego}(t).
+\left(\sum_{r\in A_T}\alpha_r\sqrt{U_r(t)}\right)^2
+<\frac{1}{|T|}\sum_{t\in T}L_{\rm ego}(t).
 $$
 
-Cauchy–Schwarz bounds the cross-error terms and allows arbitrary dependence
-between source errors. The expected squared-error comparison requires valid
-conditional upper/lower risks on the selected forecasts and transfer through
-alignment; approximate calibration does not establish these assumptions or a
-guarantee for every realised trajectory. Receivers consume transmitted risks;
-they do not load peers' certificates.
+The gate rejects equality within numerical tolerance. If no peer qualifies
+or the gate rejects the full set, the ego forecast is retained. After
+acceptance, any remaining steps use constant velocity estimated from the
+last three fused positions (two if only two are available). The error bound
+covers the fused prefix only. Extrapolated positions have no calibrated
+covariance.
 
-Category S `gp_vector` fusion processes nodes sequentially with one CPU thread.
+For example, if three peers cover the first 20, 18 and 8 steps of a
+20-step ego forecast, the first two qualify. Fusion considers their first
+18 steps together. On acceptance, constant velocity supplies the final
+two steps.
+
+Cauchy–Schwarz bounds the cross-error terms and allows arbitrary dependence
+between source errors. The expected MSE comparison assumes the conditional
+error bounds remain valid after alignment and weighting. Empirical
+calibration alone cannot guarantee improvement for every realised trajectory.
+
+Category S retains its own `fusion.type` setting (`gp` or `gp_vector`).
+The vector GP processes nodes sequentially with one CPU thread.
+The predictor controls `gt_cov` and `gt_risk` use linear Category L fusion.
 
 `--device` selects CPU or a CUDA device; `--batch-size` limits track inference
 batches. Scene models preserve their complete scene context. Fitting saves the

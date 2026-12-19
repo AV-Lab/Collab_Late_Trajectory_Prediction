@@ -5,13 +5,13 @@
   "prepared_at": "2026-11-13T06:46:35.013338+00:00",
   "reference_experiment": {
     "path": "data/configs/OPV2V/experiments/test_v1_10_20/experiment.json",
-    "sha256": "a65914e1d6fec2b36db4da70428115a149e2dc7f81399188b700ed8a4fffc7d3",
-    "bytes": 44433
+    "sha256": "31e171b65e2e24939bc8e21b60cab7310101318734a3fd5d027b29ae8523b399",
+    "bytes": 43014
   },
   "reference_template": {
     "path": "data/configs/OPV2V/experiments/test_v1_10_20/config_07.yaml",
-    "sha256": "99b2c65f67f442eff60fd29d9c40281c2a6d5ed397ff3b1c90a2351e7499b213",
-    "bytes": 4609
+    "sha256": "a3bbd489fd9a7794a735ede8165457ec8db80b049ef55bb7fc93ed409c61cfbe",
+    "bytes": 4585
   },
   "protocol": {
     "seed": 42,
@@ -25,16 +25,18 @@
     "tracker": "distance_association",
     "calibration": "clean motion_covariance",
     "covariance_bins": 10,
-    "category_l_fusion": "linear_fusion",
+    "category_l_min_coverage_ratio": 0.85,
     "cross_error_bound": true,
-    "gate_ratio": 1.0,
     "category_s_enabled": true,
     "category_s_fusion": "gp_vector",
     "category_s_execution": "sequential CPU",
     "association_distance_m": 0.2,
     "new_s_max_range_m": 50.0,
     "new_s_max_l_rotated_bev_iou": 0.1,
-    "alignment_min_points": 10,
+    "alignment_min_points": {
+      "category_l": 1,
+      "category_s": 10
+    },
     "evaluation_iou_threshold": 0.7,
     "evaluation_iou_geometry": "axis_aligned_BEV",
     "visualization": null,
@@ -99,8 +101,8 @@
     {
       "id": "sharing_00",
       "path": "data/configs/OPV2V/experiments/sharing_count_v1_trajectron_10_20/sharing_00.yaml",
-      "sha256": "21d8f2341a56ff55ae728d9d1d22817ff1e88e19df3918db132cf8f5683b07e5",
-      "bytes": 1333,
+      "sha256": "eeeb78dadb9683e445e5876159099e62a8187af4234f3698cecddd8dac7041cf",
+      "bytes": 1291,
       "sharing_vehicle_count_cap": 0,
       "assignment": {
         "vehicle_1": "trajectron_plus_plus"
@@ -153,8 +155,8 @@
     {
       "id": "sharing_01",
       "path": "data/configs/OPV2V/experiments/sharing_count_v1_trajectron_10_20/sharing_01.yaml",
-      "sha256": "64f9872e2b51526b70172ffbb730f19b41866c3781d0f30ed24250756fd20514",
-      "bytes": 2141,
+      "sha256": "6c6a1efeb78f7477bc42bfd447d1d627dc980b365a4a318c9320acb05447ca04",
+      "bytes": 2099,
       "sharing_vehicle_count_cap": 1,
       "assignment": {
         "vehicle_1": "trajectron_plus_plus",
@@ -208,8 +210,8 @@
     {
       "id": "sharing_02",
       "path": "data/configs/OPV2V/experiments/sharing_count_v1_trajectron_10_20/sharing_02.yaml",
-      "sha256": "28ef56e67ddd64b290aaf93c736cfb2ccd75069783b023d8ece9edffdfb0316a",
-      "bytes": 2949,
+      "sha256": "b8dfa77b0bd66f9f71b06cb35abfc44383e698d3930926bcb0ea1402fcc78b98",
+      "bytes": 2907,
       "sharing_vehicle_count_cap": 2,
       "assignment": {
         "vehicle_1": "trajectron_plus_plus",
@@ -256,8 +258,8 @@
     {
       "id": "sharing_03",
       "path": "data/configs/OPV2V/experiments/sharing_count_v1_trajectron_10_20/sharing_03.yaml",
-      "sha256": "5f26341c653ed6e6f17e9356e11e2fcce12ead29617a66be76c8c7f78ebf516b",
-      "bytes": 3757,
+      "sha256": "8881a1ffcf5b86e3d4387b5e3c96735c9e407409fb073638bc6357e9b10f6d64",
+      "bytes": 3715,
       "sharing_vehicle_count_cap": 3,
       "assignment": {
         "vehicle_1": "trajectron_plus_plus",
@@ -295,8 +297,8 @@
     {
       "id": "sharing_04",
       "path": "data/configs/OPV2V/experiments/sharing_count_v1_trajectron_10_20/sharing_04.yaml",
-      "sha256": "855d2ac62e921eeed4da52f03b6e36ebe941c4ea7eea92d9dcb1461542eee096",
-      "bytes": 4565,
+      "sha256": "bd4ce482888b85e9e1083953fb490f958c2af18f793d88dff416d5dc4bea3cd1",
+      "bytes": 4523,
       "sharing_vehicle_count_cap": 4,
       "assignment": {
         "vehicle_1": "trajectron_plus_plus",

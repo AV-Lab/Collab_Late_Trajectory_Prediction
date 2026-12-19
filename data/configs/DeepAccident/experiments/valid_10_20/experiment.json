@@ -4,7 +4,7 @@
   "prepared_utc_date": "2026-11-10",
   "status": "complete",
   "reference_experiment": "data/configs/OPV2V/experiments/test_v1_10_20/experiment.json",
-  "reference_experiment_sha256": "a65914e1d6fec2b36db4da70428115a149e2dc7f81399188b700ed8a4fffc7d3",
+  "reference_experiment_sha256": "31e171b65e2e24939bc8e21b60cab7310101318734a3fd5d027b29ae8523b399",
   "dataset": {
     "name": "DeepAccident",
     "split": "valid",
@@ -548,16 +548,18 @@
     "tracker": "distance_association",
     "calibration": "clean motion_covariance",
     "covariance_bins": 10,
-    "category_l_fusion": "linear_fusion",
+    "category_l_min_coverage_ratio": 0.85,
     "cross_error_bound": true,
-    "gate_ratio": 1.0,
     "category_s_enabled": true,
     "category_s_fusion": "gp_vector",
     "category_s_execution": "sequential CPU",
     "association_distance_m": 0.2,
     "new_s_max_range_m": 50.0,
     "new_s_max_l_rotated_bev_iou": 0.1,
-    "alignment_min_points": 10,
+    "alignment_min_points": {
+      "category_l": 1,
+      "category_s": 10
+    },
     "evaluation_iou_threshold": 0.7,
     "evaluation_iou_geometry": "axis_aligned_BEV",
     "visualization": null,
@@ -665,7 +667,7 @@
       "id": "config_01",
       "table": "homogeneous",
       "path": "data/configs/DeepAccident/experiments/valid_10_20/homogeneous/config_01.yaml",
-      "sha256": "c0d6fbf46199928f45568e83355a610415f6422445733fab78e03a1ec03acd87",
+      "sha256": "4145fe03f2097dea6877c303a97ff886e26e70a37adfd78b807aea3ca4870b17",
       "assignment": {
         "vehicle_1": "lstm",
         "vehicle_2": "lstm",
@@ -681,7 +683,7 @@
       "id": "config_02",
       "table": "homogeneous",
       "path": "data/configs/DeepAccident/experiments/valid_10_20/homogeneous/config_02.yaml",
-      "sha256": "a47f9db704a2cfc149b813f39b0bf8fd5560f60079be544b8db689a9603c44ac",
+      "sha256": "2e422ab257f84118cef0deca3de0439144b475bdacdefea118018849674b7309",
       "assignment": {
         "vehicle_1": "lstm",
         "vehicle_2": "lstm",
@@ -697,7 +699,7 @@
       "id": "config_03",
       "table": "homogeneous",
       "path": "data/configs/DeepAccident/experiments/valid_10_20/homogeneous/config_03.yaml",
-      "sha256": "da2959b1d04f30c351a7aa4b3d965be2e57ae769fd1cbcd647fdda6490b220b0",
+      "sha256": "1f3fb764f340861ecf6150e5eda9c9519a293236f6b4daebc2176ccab1435283",
       "assignment": {
         "vehicle_1": "lstm",
         "vehicle_2": "lstm",
@@ -713,7 +715,7 @@
       "id": "config_04",
       "table": "homogeneous",
       "path": "data/configs/DeepAccident/experiments/valid_10_20/homogeneous/config_04.yaml",
-      "sha256": "8004e09eb433e8d41480ccb3be06b00529c5365cf8688c8ee685213b37f5d935",
+      "sha256": "46aa29a016815f492602e8d1826e598818458df09dd979a241a33fb59bdd1ac9",
       "assignment": {
         "vehicle_1": "lstm",
         "vehicle_2": "lstm",
@@ -729,7 +731,7 @@
       "id": "config_01",
       "table": "heterogeneous",
       "path": "data/configs/DeepAccident/experiments/valid_10_20/heterogeneous/config_01.yaml",
-      "sha256": "ba2552d3a11745b81e0546e59cfe58260012c51c9e5ada933ab7278549929d3a",
+      "sha256": "ad43b8f7a1f4792a84e2c28f8218b2b2260af4d1cce7ed3fce0bde9940d033dd",
       "assignment": {
         "vehicle_1": "grip_plus_plus",
         "vehicle_2": "lstm",
@@ -745,7 +747,7 @@
       "id": "config_02",
       "table": "heterogeneous",
       "path": "data/configs/DeepAccident/experiments/valid_10_20/heterogeneous/config_02.yaml",
-      "sha256": "970079c6f0efdc7ed07bc0bed135800cbf9ef3222e41f32fb69fdfe30f8c9613",
+      "sha256": "a669b449724738fda797b714ebf091efba94b5e87c248e962a69b4f05351b055",
       "assignment": {
         "vehicle_1": "gan",
         "vehicle_2": "grip_plus_plus",
@@ -761,7 +763,7 @@
       "id": "config_03",
       "table": "heterogeneous",
       "path": "data/configs/DeepAccident/experiments/valid_10_20/heterogeneous/config_03.yaml",
-      "sha256": "344dc93ed1334da84e72bdc5521433506fd726bd5302cd7bb22dd040202ccd92",
+      "sha256": "ba7be8f5b7333486fbf5df6cf1acbba99d4dcdd692e1cf6e89ced2c19d16b674",
       "assignment": {
         "vehicle_1": "gcn",
         "vehicle_2": "gat",
@@ -777,7 +779,7 @@
       "id": "config_04",
       "table": "heterogeneous",
       "path": "data/configs/DeepAccident/experiments/valid_10_20/heterogeneous/config_04.yaml",
-      "sha256": "3bed57552a3391c1b790ca1a1517e741e6c53d8e57420aa12cf65c795fb249f4",
+      "sha256": "6549e979d2d60277db2c566602b6e6568486dd18a78036866c6c897be3c65e8d",
       "assignment": {
         "vehicle_1": "gcn",
         "vehicle_2": "gcn",
@@ -793,7 +795,7 @@
       "id": "config_05",
       "table": "heterogeneous",
       "path": "data/configs/DeepAccident/experiments/valid_10_20/heterogeneous/config_05.yaml",
-      "sha256": "86484f37d73034eac19d09dad981ebd82306cf1f254a2b36aed14db7096552bc",
+      "sha256": "e05e736dd5696d662b050f0d3c3165e0d929c9fba37bf141dbe836bcdeee3b26",
       "assignment": {
         "vehicle_1": "grip_plus_plus",
         "vehicle_2": "gcn",
@@ -809,7 +811,7 @@
       "id": "config_06",
       "table": "heterogeneous",
       "path": "data/configs/DeepAccident/experiments/valid_10_20/heterogeneous/config_06.yaml",
-      "sha256": "b5284a8a321fc019b5827817a0ec2a5b5129157f1bca41444d261cc2e847a50b",
+      "sha256": "7e7e44d8188f2b1da0bdf721169f9453b94a026c52de8560c57268c6dfcccb6a",
       "assignment": {
         "vehicle_1": "trajectron_plus_plus",
         "vehicle_2": "trajectron_plus_plus",
@@ -825,7 +827,7 @@
       "id": "config_07",
       "table": "heterogeneous",
       "path": "data/configs/DeepAccident/experiments/valid_10_20/heterogeneous/config_07.yaml",
-      "sha256": "771abfa74b748a94c3c52567c9720d0dca81b30a7cd006a5d7df99ff5f9d1a2e",
+      "sha256": "60282e569c9f5316d15c9f5d8b012dd11d5d5184293af7b4c48c55077ef03cfe",
       "assignment": {
         "vehicle_1": "gat",
         "vehicle_2": "transformer",
@@ -841,7 +843,7 @@
       "id": "config_08",
       "table": "heterogeneous",
       "path": "data/configs/DeepAccident/experiments/valid_10_20/heterogeneous/config_08.yaml",
-      "sha256": "ba39957e3787fff7e1d62d6d89e265b278523df170e3121180ae3ea95e561001",
+      "sha256": "1a8bcda3497be616b891481c18d8aaf15a7f6c9d131077b6e57ac86f7de72f4f",
       "assignment": {
         "vehicle_1": "lstm",
         "vehicle_2": "lstm",
@@ -857,7 +859,7 @@
       "id": "config_09",
       "table": "heterogeneous",
       "path": "data/configs/DeepAccident/experiments/valid_10_20/heterogeneous/config_09.yaml",
-      "sha256": "c5048a45db4facf725b1919823faf7c706a866223e06377ecdbd3f0a1bd6c842",
+      "sha256": "83ca8da10ef965f6eb17a9686220668fa45e92afe56630ba2bcd5e1f253dd307",
       "assignment": {
         "vehicle_1": "gcn",
         "vehicle_2": "transformer",
@@ -873,7 +875,7 @@
       "id": "config_10",
       "table": "heterogeneous",
       "path": "data/configs/DeepAccident/experiments/valid_10_20/heterogeneous/config_10.yaml",
-      "sha256": "0f0c29d7e2d614d3c15d46efdbacabbc87efa1c062cbcaa847127dd597e30832",
+      "sha256": "4631b79cf66add5acd73cbe6eeebeb8e616872c8253504fc9f8a5cb00505c0c3",
       "assignment": {
         "vehicle_1": "lstm",
         "vehicle_2": "gat",
@@ -927,18 +929,13 @@
     },
     {
       "path": "calibration/create_certificate.py",
-      "sha256": "848ec13059257c3141fe675237a223b83c9736058db4cef08018937d5b79e51a",
-      "bytes": 22556
+      "sha256": "d0cd51793a873786e2cb01532abe854c6029054c691dfd1ee0ea388728cac6e9",
+      "bytes": 20240
     },
     {
       "path": "calibration/data/__init__.py",
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "bytes": 0
-    },
-    {
-      "path": "calibration/data/gaussian.py",
-      "sha256": "448784d9977047d03e13819f6f0e7a6838e08ceea1d0380ccb4ac7d3a91e6210",
-      "bytes": 27031
     },
     {
       "path": "calibration/data/load_calibration_set.py",

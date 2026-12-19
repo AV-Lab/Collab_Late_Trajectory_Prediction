@@ -84,10 +84,8 @@ vehicles:
     category_l:
       alignment:
         align: true
-        min_points: 10
       fusion:
-        type: linear_fusion
-        gate_ratio: 1.0
+        min_coverage_ratio: 0.85
     category_s:
       enabled: true
       alignment:

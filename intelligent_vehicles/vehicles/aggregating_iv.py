@@ -68,8 +68,7 @@ class AggregatingIV(BasicIV):
             k=k, mu=mu, var=var,
             drop=listener_config["drop"]
         )
-        if (self.certificate is None and self.risk_input != "gt_risk"
-                and getattr(self, "gt_control_mode", None) != "exact-risk"):
+        if self.certificate is None and self.risk_input != "gt_risk":
             raise ValueError("Linear fusion requires this vehicle's local certificate.")
         shared = category_config["category_s"]
         self.category_s_enabled = shared.get("enabled", True)
@@ -85,7 +84,6 @@ class AggregatingIV(BasicIV):
         }
         self.last_prediction_timestamp = None
         self.received_vehicle_poses = {}
-        self.fusion_observer = None
         RUNTIME_TMP_DIR.mkdir(parents=True, exist_ok=True)
         self.runtime_path = RUNTIME_TMP_DIR / f"{self.name}.csv"
         self._runtime_header_checked = False
@@ -171,9 +169,6 @@ class AggregatingIV(BasicIV):
         # Preserve the supplied inputs for evaluation before clearing pools.
         fusion_inputs = {node_id: deepcopy(values[2])
                          for node_id, values in pools.items() if values[2]}
-        if self.fusion_observer is not None:
-            self.fusion_observer(ego_ts, pools)
-
         fusion_start = time.perf_counter()
         fused_predictions = self.fuse_pools(ego_ts, pools)
         fusion_ms = (time.perf_counter() - fusion_start) * 1000.0
@@ -291,14 +286,6 @@ class AggregatingIV(BasicIV):
                     "timestamp_ms": broadcasting_timestamp,
                 }
             shared_predictions = payload["predictions"]
-
-            if getattr(self, "gt_control_mode", None) == "covariance":
-                for prediction in shared_predictions:
-                    forecast = prediction["prediction"]
-                    native = deepcopy({key: value for key, value in forecast.items()
-                                       if key != "gt_native_forecast"})
-                    native["category"] = prediction["category"]
-                    forecast["gt_native_forecast"] = native
 
             shared_predictions = PredictionTimeAligner.prepare(
                 shared_predictions,

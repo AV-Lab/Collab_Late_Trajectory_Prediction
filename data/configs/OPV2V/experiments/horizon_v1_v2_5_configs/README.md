@@ -28,7 +28,7 @@ Run configuration loading from the repository root. Dataset files, saved CenterP
 
 ## Fixed runtime conditions
 
-Both settings retain the same saved CenterPoint detections, 50 m detector range, distance-association tracker, 2.0 s tracking buffer, 0.1 s broadcast interval, listener without artificial drops, linear Category L fusion with gate ratio 1.0, 10 remaining aligned points, and enabled Category S GP fusion. Observation/prediction lengths and their corresponding checkpoint and certificate references are the intended differences. Resource settings remain physical GPU1, one CPU/thread, 3 GiB allocation limit, 3.5 GiB RSS stop, and a 0.25 Torch allocator fraction when execution is later prepared.
+Both settings retain the same saved CenterPoint detections, 50 m detector range, distance-association tracker, 2.0 s tracking buffer, 0.1 s broadcast interval, listener without artificial drops, linear Category L fusion with at least 85% continuous coverage, and Category S GP fusion with at least 10 aligned points. Observation/prediction lengths and their corresponding checkpoint and certificate references are the intended differences. Resource settings remain physical GPU1, one CPU/thread, 3 GiB allocation limit, 3.5 GiB RSS stop, and a 0.25 Torch allocator fraction when execution is later prepared.
 
 ## Reporting and execution
 

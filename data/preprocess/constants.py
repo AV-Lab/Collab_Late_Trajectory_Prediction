@@ -5,6 +5,12 @@ class Constants:
     OCCLUSION_VERTICAL_CHECK = True
     YAW_IN_DEGREES = False
     KEEP_RADIUS_M = 50.0
+    MIN_LIDAR_POINTS = {
+        "vehicle": 10,
+        "pedestrian": 5,
+        "cyclist": 5,
+        "motorcyclist": 5,
+    }
 
     # Association and evaluation defaults
     MATCHING_DISTANCE_M = 0.2

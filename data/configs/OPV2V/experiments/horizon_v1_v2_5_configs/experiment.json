@@ -5,8 +5,8 @@
   "status": "configs_generated_not_run",
   "reference_experiment": {
     "path": "data/configs/OPV2V/experiments/test_v1_10_20/experiment.json",
-    "sha256": "a65914e1d6fec2b36db4da70428115a149e2dc7f81399188b700ed8a4fffc7d3",
-    "bytes": 44433
+    "sha256": "31e171b65e2e24939bc8e21b60cab7310101318734a3fd5d027b29ae8523b399",
+    "bytes": 43014
   },
   "selection": {
     "seed": 42,
@@ -285,16 +285,18 @@
     "tracker": "distance_association",
     "calibration": "clean motion_covariance",
     "covariance_bins": 10,
-    "category_l_fusion": "linear_fusion",
+    "category_l_min_coverage_ratio": 0.85,
     "cross_error_bound": true,
-    "gate_ratio": 1.0,
     "category_s_enabled": true,
     "category_s_fusion": "gp_vector",
     "category_s_execution": "sequential CPU",
     "association_distance_m": 0.2,
     "new_s_max_range_m": 50.0,
     "new_s_max_l_rotated_bev_iou": 0.1,
-    "alignment_min_points": 10,
+    "alignment_min_points": {
+      "category_l": 1,
+      "category_s": 10
+    },
     "evaluation_iou_threshold": 0.7,
     "evaluation_iou_geometry": "axis_aligned_BEV",
     "visualization": null,
@@ -649,8 +651,8 @@
       "source_config_sha256": "b493db081da9e9cbdf783c5e1d5b75c8835ee41fdd4dd8e12d252d8666c4079d",
       "status": "generated_not_run",
       "path": "data/configs/OPV2V/experiments/horizon_v1_v2_5_configs/obs_10_pred_20/config_01.yaml",
-      "sha256": "18510dbdb432d09a636af902a732ceaa9636495218c345cf8b7efa7f5c7f977c",
-      "bytes": 2248
+      "sha256": "e5538a3e30941b5feb888eba7cf7cce07c65316e721922e29752bb27d36eec37",
+      "bytes": 2206
     },
     {
       "id": "obs_10_pred_20/config_02",
@@ -667,8 +669,8 @@
       "source_config_sha256": "dca8c9ee8a52523fafa5cd6c8bfda0b03acdd653a278701439f5a324940a3918",
       "status": "generated_not_run",
       "path": "data/configs/OPV2V/experiments/horizon_v1_v2_5_configs/obs_10_pred_20/config_02.yaml",
-      "sha256": "a3b7720009e2b3a87bb30d88efbbb95c0ff5e074d35559f4be6a50811bb573e3",
-      "bytes": 2236
+      "sha256": "75768ea9e1c543ee91a381be3e4cd7f5437ab7143506e0f3fe3e25b0e1b5cfac",
+      "bytes": 2194
     },
     {
       "id": "obs_10_pred_20/config_03",
@@ -685,8 +687,8 @@
       "source_config_sha256": "6335c80f5a9b382bbb8b0127f3438d90ea763a4457ba1c4b22ad5d4befb0599d",
       "status": "generated_not_run",
       "path": "data/configs/OPV2V/experiments/horizon_v1_v2_5_configs/obs_10_pred_20/config_03.yaml",
-      "sha256": "80530a6dfd25daa6edb6866ae119c306d31b7c344d17dd11aa1b3c15c40ad99c",
-      "bytes": 2236
+      "sha256": "daf7559a748846333e169ab8c4bb7a0531f09277529f7f30c91e533c3c556ed7",
+      "bytes": 2194
     },
     {
       "id": "obs_10_pred_20/config_04",
@@ -703,8 +705,8 @@
       "source_config_sha256": "f8b4a29939aec13e6f2780654197e78278ca11eb2676e7c91c70401a34658eaa",
       "status": "generated_not_run",
       "path": "data/configs/OPV2V/experiments/horizon_v1_v2_5_configs/obs_10_pred_20/config_04.yaml",
-      "sha256": "c83eedd198944d3d818ba909d95e5595d90f6a70cc0a3ef39e101e218e54484b",
-      "bytes": 2227
+      "sha256": "6c33090f9b359a720d9c263d16757f8cf0c0023cba6860a67f3dd6e0523b4f8f",
+      "bytes": 2185
     },
     {
       "id": "obs_10_pred_20/config_05",
@@ -721,8 +723,8 @@
       "source_config_sha256": "3aea00135e9ac3c0a4381c0b2a66ab1d19c39914d71e1bc9a9fc3f764d657f12",
       "status": "generated_not_run",
       "path": "data/configs/OPV2V/experiments/horizon_v1_v2_5_configs/obs_10_pred_20/config_05.yaml",
-      "sha256": "8bca609b8a680eeeadd36eded28ebe7ad9f8f42fccb5f93bc5df15cef5a6d810",
-      "bytes": 2216
+      "sha256": "e93fe90dc162e6b00959f29fb2d7edb12662c5e97bcc8951355fb0bc3f8bf63b",
+      "bytes": 2174
     },
     {
       "id": "obs_20_pred_30/config_01",
@@ -739,8 +741,8 @@
       "source_config_sha256": "b493db081da9e9cbdf783c5e1d5b75c8835ee41fdd4dd8e12d252d8666c4079d",
       "status": "generated_not_run",
       "path": "data/configs/OPV2V/experiments/horizon_v1_v2_5_configs/obs_20_pred_30/config_01.yaml",
-      "sha256": "bfdee902add63d2c4f56a1b56b77ddd8d82790e9eae3c582e30754fc4b4e0e45",
-      "bytes": 2248
+      "sha256": "a16e377c9dc90b877b116b46fe2f801918c4436180113434c5e5182ea4b355fd",
+      "bytes": 2206
     },
     {
       "id": "obs_20_pred_30/config_02",
@@ -757,8 +759,8 @@
       "source_config_sha256": "dca8c9ee8a52523fafa5cd6c8bfda0b03acdd653a278701439f5a324940a3918",
       "status": "generated_not_run",
       "path": "data/configs/OPV2V/experiments/horizon_v1_v2_5_configs/obs_20_pred_30/config_02.yaml",
-      "sha256": "a6e94b65db89a6f06c06e383402a68f7957b913c064e8d70d98031825ae7782f",
-      "bytes": 2236
+      "sha256": "c6ffcf0867c6c68c4557929de995bb3d0d9351504bd4b7c2e07acf83ea52555a",
+      "bytes": 2194
     },
     {
       "id": "obs_20_pred_30/config_03",
@@ -775,8 +777,8 @@
       "source_config_sha256": "6335c80f5a9b382bbb8b0127f3438d90ea763a4457ba1c4b22ad5d4befb0599d",
       "status": "generated_not_run",
       "path": "data/configs/OPV2V/experiments/horizon_v1_v2_5_configs/obs_20_pred_30/config_03.yaml",
-      "sha256": "65b1f2728c6f860c101d6e3ac1d58419ef61564f3d5bebb83c362bd3f461e7b1",
-      "bytes": 2236
+      "sha256": "8f7eace8539959b90f32bf381b0971ad6aac03415a8b131e0b0a57bf67730db5",
+      "bytes": 2194
     },
     {
       "id": "obs_20_pred_30/config_04",
@@ -793,8 +795,8 @@
       "source_config_sha256": "f8b4a29939aec13e6f2780654197e78278ca11eb2676e7c91c70401a34658eaa",
       "status": "generated_not_run",
       "path": "data/configs/OPV2V/experiments/horizon_v1_v2_5_configs/obs_20_pred_30/config_04.yaml",
-      "sha256": "81cb63d042a5bf419c613c805a0e897662b549b3ce38ecb37b60305f6733e909",
-      "bytes": 2227
+      "sha256": "9432caa428b7bb4e3e5f70c539b2531b431bc651d9c19b804d5a2f893bebc4cc",
+      "bytes": 2185
     },
     {
       "id": "obs_20_pred_30/config_05",
@@ -811,8 +813,8 @@
       "source_config_sha256": "3aea00135e9ac3c0a4381c0b2a66ab1d19c39914d71e1bc9a9fc3f764d657f12",
       "status": "generated_not_run",
       "path": "data/configs/OPV2V/experiments/horizon_v1_v2_5_configs/obs_20_pred_30/config_05.yaml",
-      "sha256": "0450de36bcb628eaa236c76f8bf8331806f17be02aa7ba767e851d2653b21018",
-      "bytes": 2216
+      "sha256": "fde2aa740a597028f1cf3926fc21bf23407ce5357aa66139c314c523a03e2eea",
+      "bytes": 2174
     }
   ],
   "environment": {

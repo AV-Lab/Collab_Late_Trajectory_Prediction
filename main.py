@@ -9,7 +9,6 @@ Created on Sat Mar 16 23:18:44 2024
 
 import argparse
 from contextlib import ExitStack
-import json
 import os
 from pathlib import Path
 
@@ -25,12 +24,8 @@ from parser import (load_config, parse_config)
 from intelligent_vehicles.initialize import initialize_vehicles, vehicle_slot
 
 from evaluation import Evaluator
-from evaluation.gt_calibration import GTCalibrationExperiment
-from evaluation.evaluator import _json_value
 from evaluation.matching import match_predictions
 from evaluation.paths import OUTPUTS_DIR
-import numpy as np
-import time
 import threading, zmq
 import warnings
 warnings.filterwarnings("ignore")
@@ -70,18 +65,7 @@ def parse_arguments():
                         help="Directory for metrics and plots.")
     parser.add_argument("--channel-root", default="ipc:///tmp/prediction",
                         help="ZMQ channel root; use a different root for parallel runs.")
-    parser.add_argument("--gt-calibration", action="store_true",
-                        help="Run the GP-only covariance diagnostic using Category S gp_vector "
-                             "for both categories, with and without pointwise GT calibration.")
     return parser.parse_args()
-
-
-def validate_gp_calibration(ego_config):
-    """The separate covariance diagnostic compares two vector GP runs."""
-    shared = ego_config.get("category_s", {})
-    if (ego_config["type"] != "aggregating" or not shared.get("enabled", True)
-            or shared.get("fusion", {}).get("type") != "gp_vector"):
-        raise ValueError("--gt-calibration requires an aggregating ego with Category S gp_vector enabled.")
 
 
 def attach_evaluation_timestamps(response, vehicle):
@@ -109,8 +93,6 @@ if __name__ == '__main__':
     print(f"Loading configuration from: {config_path}")
     configuration = parse_configuration(config_path)
     ego_config = configuration["vehicles"][configuration["ego_vehicle"]]
-    if args.gt_calibration:
-        validate_gp_calibration(ego_config)
     print("Config parsed successfully")
     if any(vehicle["type"] != "basic" for vehicle in configuration["vehicles"].values()):
         ensure_proxy_started(channel_root)
@@ -136,13 +118,6 @@ if __name__ == '__main__':
         past_len = ego_vehicle.predictor.observed_past
 
         local_fusion = ego_config.get("category_l", {}).get("fusion", {})
-        if args.gt_calibration:
-            # Both arms of this diagnostic must use the same vector GP.
-            print("GT calibration diagnostic uses gp_vector for both categories.")
-            ego_vehicle.fusers["category_l"] = ego_vehicle.fusers["category_s"]
-            ego_vehicle.aligners["category_l"].min_points = ego_vehicle.aligners["category_s"].min_points
-            local_fusion = ego_config["category_s"]["fusion"]
-
         evaluator = Evaluator(
             prediction_horizon=pred_len,
             observation_length=past_len,
@@ -150,27 +125,6 @@ if __name__ == '__main__':
             output_dir=args.output_dir,
             run_metadata={"category_l_fusion": dict(local_fusion)},
         )
-        control_evaluator = None
-        calibration_experiment = None
-        if args.gt_calibration:
-            calibration_experiment = GTCalibrationExperiment(
-                fuse_pools=ego_vehicle.fuse_pools, ego_vehicle=ego_vehicle.name,
-                prediction_horizon=pred_len, covariance_jitter=evaluator.covariance_jitter,
-            )
-            ego_vehicle.fusion_observer = calibration_experiment.capture
-            evaluator.run_metadata.update(condition="original", gt_calibration=False)
-            control_evaluator = Evaluator(
-                prediction_horizon=pred_len, observation_length=past_len,
-                sample_fps=ego_vehicle.predictor.fps,
-                iou_threshold=evaluator.iou_threshold, covariance_jitter=evaluator.covariance_jitter,
-                output_dir=args.output_dir / "gt_control",
-                run_metadata=dict(condition="gt_control", gt_calibration=True, category_l_fusion=dict(local_fusion),
-                                  gt_calibration_categories=["category_I", "category_II"],
-                                  gt_control_variance_floor_m2=1e-6),
-            )
-            audit_path = control_evaluator.output_dir / "covariance_changes.jsonl"
-            audit_path.parent.mkdir(parents=True, exist_ok=True)
-            audit_path.write_text("")
         if args.save_replay or args.viz == "2d":
             from visualization.scene import build_scene
         if args.save_replay:
@@ -213,8 +167,6 @@ if __name__ == '__main__':
             t_global = 0.0
             prediction_frame_index = 0
             evaluator.begin_scenario(scenario)
-            if control_evaluator is not None:
-                control_evaluator.begin_scenario(scenario)
         
             # run global_clock (sequential, ego advances time)
             while t_global < sim_time:
@@ -226,20 +178,11 @@ if __name__ == '__main__':
                 if response is not None:
                     attach_evaluation_timestamps(response, ego_vehicle)
                     associations = None
-                    if recorder is not None or args.viz == "2d" or control_evaluator is not None:
+                    if recorder is not None or args.viz == "2d":
                         associations = match_predictions(
                             response["predictions"], response["trajectories"], evaluator.iou_threshold,
                         )
                     forecasts = evaluator.compute(response, associations=associations)
-                    if control_evaluator is not None:
-                        controlled = calibration_experiment.build_response(
-                            response, associations[0],
-                        )
-                        control_evaluator.compute(controlled, associations=associations)
-                        with audit_path.open("a") as audit_file:
-                            for audit in controlled["gt_control_changes"]:
-                                audit.update(scenario=scenario, frame_index=prediction_frame_index)
-                                audit_file.write(json.dumps(_json_value(audit), allow_nan=False) + "\n")
                 
                     if recorder is not None or args.viz == "2d":
                         scene = build_scene(
@@ -274,14 +217,9 @@ if __name__ == '__main__':
                 t_global += dt
             
             evaluator.end_scenario()
-            if control_evaluator is not None:
-                control_evaluator.end_scenario()
             if args.viz == "2d" and visualizer.closed:
                 break
-        if control_evaluator is None:
-            evaluator.evaluate()
-        else:
-            evaluator.evaluate(gt_control=control_evaluator.evaluate(print_results=False))
+        evaluator.evaluate()
 
     finally:
         with ExitStack() as cleanup:

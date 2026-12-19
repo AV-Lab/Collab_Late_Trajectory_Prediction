@@ -101,26 +101,19 @@ def _history(obj):
 
 
 def collect_predictions(predictor, dataset, layout, batch_size=BATCH_SIZE, *,
-                        rows=None, noise_model=None, seed=SEED, stats=None):
+                        rows=None, history_transform=None):
     """Run the runtime adapters; keep GT separate and retain actual input histories.
 
-    ``rows`` may be supplied so motion assignment uses the sampled history.
-    Scene membership stays fixed. A short clean context retains its observed
-    length; full histories use the fitted category/length mixture.
+    Motion assignment uses the same observed XY as the predictor. An optional
+    transform receives only observed data and whether this agent is a target.
     """
     from intelligent_vehicles.perception.predictors.initialize import initialize_predictor
-    from calibration.data.gaussian import local_to_world, sample_gaussian_noise
 
     if layout not in ("track", "scene") or type(batch_size) is not int or batch_size < 1:
         raise ValueError("Require track/scene layout and a positive batch_size.")
     metadata = dataset["metadata"]
     obs_len, horizon, fps = (metadata[name] for name in ("obs_len", "pred_len", "sample_fps"))
-    if noise_model is not None and (noise_model.history_steps != obs_len
-                                   or not np.isclose(noise_model.sample_fps, fps, rtol=1e-9, atol=0)):
-        raise ValueError("Noise model history length/frequency does not match the checkpoint.")
     rows = calibration_rows(dataset) if rows is None else rows
-    stats = {} if stats is None else stats
-    rng = np.random.default_rng(seed)
     wrapper = initialize_predictor(dict(layout=layout, device=str(predictor.device), fps=fps,
         observed_past=obs_len, prediction_horizon=horizon), predictor=predictor)
     by_scene = {}
@@ -138,21 +131,10 @@ def collect_predictions(predictor, dataset, layout, batch_size=BATCH_SIZE, *,
             history = _history(obj)[-obs_len:]
             if not (obj["use_as_past"] or obj["use_as_context"]) or len(history) < 2:
                 continue
-            if noise_model is not None:
-                draw = sample_gaussian_noise(noise_model, [obj["agent_class"]],
-                    history_lengths=[len(history)] if len(history) < obs_len else None, rng=rng)
-                if draw["available"][0]:
-                    heading = obj["current_state"].get("heading")
-                    if heading is None or not np.isfinite(heading):
-                        raise ValueError("Gaussian histories require a finite current heading in radians.")
-                    length = int(draw["sampled_history_lengths"][0])
-                    history = history[-length:] + local_to_world(draw["residuals"][0, -length:], heading)
-                    stats["sampled_contexts"] = stats.get("sampled_contexts", 0) + 1
-                elif object_index in targets:
-                    raise ValueError("Noise model does not support calibration target category/history.")
-                else:
-                    stats["unsupported_contexts_kept_clean"] = stats.get("unsupported_contexts_kept_clean", 0) + 1
             target = targets.get(object_index)
+            if history_transform is not None:
+                history = history_transform(history, category=obj["agent_class"],
+                    heading=obj["current_state"].get("heading"), is_target=target is not None)
             if target is not None:
                 rows[target]["history"] = history.copy()
             # Runtime wrappers consume observed XY only; current is already the
@@ -259,15 +241,16 @@ def _training_groups(predictor):
 
 
 def create_certificate(checkpoint_path, dataset_path, output_path, method="motion_covariance", *, cov_bins=None,
-                       histories="clean", noise_model_path=None, device=None, batch_size=BATCH_SIZE,
-                       covariance_source="model"):
-    """Fit the motion/covariance certificate on complete calibration targets."""
+                       device=None, batch_size=BATCH_SIZE, covariance_source="model", history_transform=None):
+    """Fit on the archive's observed histories unless a transform is supplied.
+
+    A transform validates its input grid, declares its source groups and files,
+    and supplies fitting provenance and assumptions for the saved certificate.
+    """
     if method != "motion_covariance":
         raise ValueError("Unsupported certificate method: {}. Use motion_covariance.".format(method))
     if covariance_source not in ("model", "gt"):
         raise ValueError("covariance_source must be model or gt.")
-    if histories not in ("clean", "gaussian") or (histories == "gaussian") != (noise_model_path is not None):
-        raise ValueError("Gaussian histories require --noise-model; clean histories do not use it.")
     if type(batch_size) is not int or batch_size < 1:
         raise ValueError("batch_size must be a positive integer.")
     cov_bins = DEFAULT_COV_BINS if cov_bins is None else cov_bins
@@ -284,20 +267,14 @@ def create_certificate(checkpoint_path, dataset_path, output_path, method="motio
         raise ValueError("Certificate calibration overlaps predictor-training physical scenarios.")
     if training_view is not None:
         inputs["training_view"] = training_view
-    noise_model, noise_groups = None, set()
-    if histories == "gaussian":
-        from calibration.data.gaussian import load_gaussian_parameters
-        inputs["noise_model"] = _file_identity(noise_model_path)
-        noise_model = load_gaussian_parameters(noise_model_path)
-        metadata = noise_model.fit_metadata
-        noise_groups = set(metadata.get("source_group_ids", []))
-        if not noise_groups or metadata.get("evaluation_used_for_fitting") is not False:
-            raise ValueError("Noise model needs calibration-only physical source groups; fit with calibration.data.gaussian.")
-        if noise_groups & trained:
-            raise ValueError("History-noise calibration overlaps predictor-training physical scenarios.")
-    stats = {}
+    if history_transform is not None:
+        history_transform.validate(contract)
+        if history_transform.source_groups & trained:
+            raise ValueError("History calibration overlaps predictor-training physical scenarios.")
+        source_groups.update(history_transform.source_groups)
+        inputs.update(history_transform.inputs)
     means, covariances = collect_predictions(predictor, dataset, contract["layout"], batch_size,
-        rows=rows, noise_model=noise_model, stats=stats)
+        rows=rows, history_transform=history_transform)
     targets = np.stack([row["future"] for row in rows])
     categories = [row["category"] for row in rows]
     motion_tags = _motion_tags(rows, means, contract["obs_len"])
@@ -331,11 +308,11 @@ def create_certificate(checkpoint_path, dataset_path, output_path, method="motio
             "purpose": "calibration_fit", "selection": "complete scoring targets in supplied archive",
             "n_input": len(rows), "n_fit": int(known.sum()),
             "excluded_unavailable_motion": int((~known).sum()),
-            "source_group_ids": sorted(source_groups | noise_groups),
+            "source_group_ids": sorted(source_groups),
             "source_groups": "physical scenarios; all CAV views retain their shared source_group_id",
             "predictor_training_disjointness_verified": training_view is not None,
             "evaluation_used_for_fitting": False,
-            "inputs": inputs, "history_kind": histories, "history_statistics": stats,
+            "inputs": inputs, "history_kind": "clean", "history_statistics": {},
             "covariance_source": covariance_source,
             "prediction_adapter": "COLTP runtime track/scene wrapper; original native timestamps",
         },
@@ -350,13 +327,9 @@ def create_certificate(checkpoint_path, dataset_path, output_path, method="motio
             "target_pairing": "same calibration target and native forecast step",
             "interpretation": "realised-error-scale oracle; not conditional covariance calibration",
         }
-    if noise_model is not None:
-        result["fit_provenance"].update(noise_model=inputs["noise_model"], generation_seed=SEED,
-            one_sample_per_original_window=True, parameter_estimation_uncertainty_in_bootstrap=False)
-        result["assumptions"].update(input_scope="Gaussian-corrupted XY histories; clean scene membership and headings",
-            history_length_sampling="measured category/length mixture; short contexts retain their available length",
-            input_error_distribution="joint Gaussian with measured bias and full temporal covariance",
-            noise_model_estimation_uncertainty_covered=False)
+    if history_transform is not None:
+        result["fit_provenance"].update(history_transform.provenance)
+        result["assumptions"].update(history_transform.assumptions)
     counts = Counter(zip(categories, motion_tags))
     result.update({
         "risk_unit": "m2", "motion": MOTION_DEFINITION,
@@ -375,27 +348,31 @@ def create_certificate(checkpoint_path, dataset_path, output_path, method="motio
     return result
 
 
-def main(argv=None):
-    parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
-    commands = parser.add_subparsers(dest="command", required=True)
+def fit_parser(description):
+    """Build the common fit command and expose its options to external fitters."""
+    parser = argparse.ArgumentParser(description=description, allow_abbrev=False)
+    commands = parser.add_subparsers(required=True, metavar="{fit}")
     command = commands.add_parser("fit", allow_abbrev=False)
     command.add_argument("--method", choices=("motion_covariance",), default="motion_covariance")
     command.add_argument("--cov-bins", type=int,
                          help="Requested trace-quantile bins for motion_covariance (default: 10).")
-    command.add_argument("--histories", choices=("clean", "gaussian"), default="clean")
     command.add_argument("--covariance-source", choices=("model", "gt"), default="model",
                          help="Covariance used to fit trace bins: predictor output or GT-derived error proxy.")
-    command.add_argument("--noise-model", type=Path)
-    command.add_argument("--checkpoint", required=True, type=Path)
-    command.add_argument("--dataset", required=True, type=Path)
-    command.add_argument("--output", required=True, type=Path)
+    command.add_argument("--checkpoint", dest="checkpoint_path", required=True, type=Path)
+    command.add_argument("--dataset", dest="dataset_path", required=True, type=Path)
+    command.add_argument("--output", dest="output_path", required=True, type=Path)
     command.add_argument("--device", help="Predictor device, e.g. cpu or cuda:1.")
     command.add_argument("--batch-size", type=int, default=BATCH_SIZE)
-    args = parser.parse_args(argv)
-    create_certificate(args.checkpoint, args.dataset, args.output, args.method, cov_bins=args.cov_bins,
-                       histories=args.histories, noise_model_path=args.noise_model,
-                       device=args.device, batch_size=args.batch_size,
-                       covariance_source=args.covariance_source)
+    return parser, command
+
+
+def main(argv=None):
+    parser, command = fit_parser(__doc__)
+    # Accept the explicit clean setting used in earlier commands.
+    command.add_argument("--histories", choices=("clean",), help=argparse.SUPPRESS)
+    args = vars(parser.parse_args(argv))
+    args.pop("histories")
+    create_certificate(**args)
 
 
 if __name__ == "__main__":

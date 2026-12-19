@@ -5,18 +5,18 @@
   "status": "generated_validated_not_run",
   "reference_experiment": {
     "path": "data/configs/DeepAccident/experiments/valid_10_20/experiment.json",
-    "sha256": "113a553f76c612d77e3d0a70bb2c3a3b0abc948a5176be98f9f5b4d3aeefcd27",
-    "bytes": 59548
+    "sha256": "5ac8ed2bf8332d8b492b9dfa8b8c76837f811db1844e74b14dda42e763153a93",
+    "bytes": 59413
   },
   "source_runtime_config": {
     "path": "data/configs/DeepAccident/experiments/valid_10_20/homogeneous/config_01.yaml",
-    "sha256": "c0d6fbf46199928f45568e83355a610415f6422445733fab78e03a1ec03acd87",
-    "bytes": 3915
+    "sha256": "4145fe03f2097dea6877c303a97ff886e26e70a37adfd78b807aea3ca4870b17",
+    "bytes": 3873
   },
   "shared_selection_source": {
     "path": "data/configs/OPV2V/experiments/horizon_v1_v2_5_configs/experiment.json",
-    "sha256": "3462fe37f37d36c3103e97f57413faf077e10d294b8aa8865298e91282131cf9",
-    "bytes": 37920
+    "sha256": "2cb306864b42e99e45f6b13afb69194b22185fa77df48a76991263989f18b30f",
+    "bytes": 37949
   },
   "selection": {
     "seed": 42,
@@ -790,16 +790,18 @@
     "tracker": "distance_association",
     "calibration": "clean motion_covariance",
     "covariance_bins": 10,
-    "category_l_fusion": "linear_fusion",
+    "category_l_min_coverage_ratio": 0.85,
     "cross_error_bound": true,
-    "gate_ratio": 1.0,
     "category_s_enabled": true,
     "category_s_fusion": "gp_vector",
     "category_s_execution": "sequential CPU",
     "association_distance_m": 0.2,
     "new_s_max_range_m": 50.0,
     "new_s_max_l_rotated_bev_iou": 0.1,
-    "alignment_min_points": 10,
+    "alignment_min_points": {
+      "category_l": 1,
+      "category_s": 10
+    },
     "evaluation_iou_threshold": 0.7,
     "evaluation_iou_geometry": "axis_aligned_BEV",
     "visualization": null,
@@ -1152,8 +1154,8 @@
       "ego_vehicle": "vehicle_1",
       "status": "generated_not_run",
       "path": "data/configs/DeepAccident/experiments/horizon_v1_v2_5_configs/obs_10_pred_20/config_01.yaml",
-      "sha256": "f6d333b5325aa26ee5d20ffa2d50a3e8fb54ab171c3b55a763a74566e8a84b40",
-      "bytes": 2432
+      "sha256": "1eec64fe11829aacff54e78c418a004904ce84b57f9615bdbf67508f6319b9e0",
+      "bytes": 2390
     },
     {
       "id": "obs_10_pred_20/config_02",
@@ -1168,8 +1170,8 @@
       "ego_vehicle": "vehicle_1",
       "status": "generated_not_run",
       "path": "data/configs/DeepAccident/experiments/horizon_v1_v2_5_configs/obs_10_pred_20/config_02.yaml",
-      "sha256": "fe0ab57107a50d6d974be02dc5e895cddf84b8f967f1f86cf858738fdee7eebe",
-      "bytes": 2420
+      "sha256": "776fc507265776515519d56e9db38b0c8c323643e9465218831db5465ad6fbfd",
+      "bytes": 2378
     },
     {
       "id": "obs_10_pred_20/config_03",
@@ -1184,8 +1186,8 @@
       "ego_vehicle": "vehicle_1",
       "status": "generated_not_run",
       "path": "data/configs/DeepAccident/experiments/horizon_v1_v2_5_configs/obs_10_pred_20/config_03.yaml",
-      "sha256": "a84dc35fd3f103ec341c4fd8381071b42470781c8f63d3cfca1d41546a1bb2eb",
-      "bytes": 2420
+      "sha256": "9b318edb9cbb8619a92ce5f570ab92a74da4a2b0ad027fc8ae955ddcea507198",
+      "bytes": 2378
     },
     {
       "id": "obs_10_pred_20/config_04",
@@ -1200,8 +1202,8 @@
       "ego_vehicle": "vehicle_1",
       "status": "generated_not_run",
       "path": "data/configs/DeepAccident/experiments/horizon_v1_v2_5_configs/obs_10_pred_20/config_04.yaml",
-      "sha256": "006d5efb60615bf54f9cf8049c5aaa1431214ef70fb51041db536df4309b47f0",
-      "bytes": 2411
+      "sha256": "167a620a170d54b0221b5931888b69f03cad09dd893176e877fd6829dc4aed52",
+      "bytes": 2369
     },
     {
       "id": "obs_10_pred_20/config_05",
@@ -1216,8 +1218,8 @@
       "ego_vehicle": "vehicle_1",
       "status": "generated_not_run",
       "path": "data/configs/DeepAccident/experiments/horizon_v1_v2_5_configs/obs_10_pred_20/config_05.yaml",
-      "sha256": "84e2b7f33f064d107b3b9e499429b05b927cf4bb18971a6466a1e15bae5c2e22",
-      "bytes": 2400
+      "sha256": "6da16ca624c7d411ac501326d531d43ce1cf5ebe3fb4d959dc4c897ee4c47c82",
+      "bytes": 2358
     },
     {
       "id": "obs_20_pred_30/config_01",
@@ -1232,8 +1234,8 @@
       "ego_vehicle": "vehicle_1",
       "status": "generated_not_run",
       "path": "data/configs/DeepAccident/experiments/horizon_v1_v2_5_configs/obs_20_pred_30/config_01.yaml",
-      "sha256": "723432c83d6d946a3b5436d370822ac69f844d9a5b822120575f44a9106b6675",
-      "bytes": 2432
+      "sha256": "62450226d407f5590e9a44348ea0d650b97bdb0da316bbc68784cf1358784a18",
+      "bytes": 2390
     },
     {
       "id": "obs_20_pred_30/config_02",
@@ -1248,8 +1250,8 @@
       "ego_vehicle": "vehicle_1",
       "status": "generated_not_run",
       "path": "data/configs/DeepAccident/experiments/horizon_v1_v2_5_configs/obs_20_pred_30/config_02.yaml",
-      "sha256": "384e3928b88ce056cc64c6eb9bfd3e0db6171cefb2f8ad8e2fd2b02c8990b3d6",
-      "bytes": 2420
+      "sha256": "eb7c6b9e668b37bfe957e3d0ef083ea10a39228d09dc1fd5304c7934efe86ccf",
+      "bytes": 2378
     },
     {
       "id": "obs_20_pred_30/config_03",
@@ -1264,8 +1266,8 @@
       "ego_vehicle": "vehicle_1",
       "status": "generated_not_run",
       "path": "data/configs/DeepAccident/experiments/horizon_v1_v2_5_configs/obs_20_pred_30/config_03.yaml",
-      "sha256": "19c29476df1c130177fffb9ea2c4d72ee2c21132f9496201d12d71375dcb276c",
-      "bytes": 2420
+      "sha256": "d41e55f48f2b9c966214fa7da812732f456947aff19953d46c737400a1289c3d",
+      "bytes": 2378
     },
     {
       "id": "obs_20_pred_30/config_04",
@@ -1280,8 +1282,8 @@
       "ego_vehicle": "vehicle_1",
       "status": "generated_not_run",
       "path": "data/configs/DeepAccident/experiments/horizon_v1_v2_5_configs/obs_20_pred_30/config_04.yaml",
-      "sha256": "a46b827844043bb6ccdba48fe277d0e4c3131c36c25639be25a214cc0768855e",
-      "bytes": 2411
+      "sha256": "23ac97d60354005a7f7a48626eaa02badbde81968c2a00ac91d4c368a28e7b24",
+      "bytes": 2369
     },
     {
       "id": "obs_20_pred_30/config_05",
@@ -1296,8 +1298,8 @@
       "ego_vehicle": "vehicle_1",
       "status": "generated_not_run",
       "path": "data/configs/DeepAccident/experiments/horizon_v1_v2_5_configs/obs_20_pred_30/config_05.yaml",
-      "sha256": "5039c01f05a183fbdc3f9015a88b9d4daa06d0270da64a340222872290085b4f",
-      "bytes": 2400
+      "sha256": "ad423cda99a4d9b8744f58a047685dd1c6b0fc5f37398ac5dea630364f87b81e",
+      "bytes": 2358
     }
   ],
   "certificate_fit_audit": {
